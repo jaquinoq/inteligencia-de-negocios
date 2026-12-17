@@ -1,0 +1,864 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/11/2020 5:20:03 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{CB0E01DD-9EEA-4466-B9FB-AFBBB6E080EE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Financiero"
+  DTS:PackageType="5"
+  DTS:VersionBuild="45"
+  DTS:VersionGUID="{D9D42278-238D-4999-8E01-7F784F6F2FAD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Cuentas DW"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{11e53988-741b-488e-b8ad-2c0b52421539}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Cuentas DW"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_Plan_Cuentas.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Carga Cuentas STG"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{d6e5031c-eccb-4ecf-bff7-49347fdb61a2}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Cuentas STG"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_Plan_Cuentas (1).dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW AjustesManualesXLibroMayor"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Limpia y carga JDT1 segÃºn valores configurados en tabla Ctrl"
+      DTS:DTSID="{0d4ccd8b-bb57-4b59-a687-261dda6a6329}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW AjustesManualesXLibroMayor"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_AjustesManualesXLibroMayor.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW Gastos Detalle"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{6266D9C5-6F12-47FC-B1F0-F313E660925D}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Gastos Detalle"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_EstadoResultadosRealGASTOSDetalle.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW Proceso Comparativo Real"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{EE8AC836-0940-46F4-B520-8161817922A8}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Proceso Comparativo Real"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>ProcesosComparativoResultadosReal.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_BalanceGeneral"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{CBC04D26-A209-45E0-A15E-2971722B7F16}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_BalanceGeneral"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_BalanceGeneralN.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_CashManagement"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{674557D5-C937-4B08-81D9-55264967658D}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_CashManagement"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_CashManagement.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_EstadoResultadosCuentas"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{6db59a1f-da47-442b-a36d-bbad93fc3a4a}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_EstadoResultadosCuentas"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_EstadoResultadosNCuentas.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_IndicesFin2"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{3E0A6956-37F0-4D3D-8A21-E6E73D19A156}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_IndicesFin2"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_IndicesFin2.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Genera detalle (por contrapartida) de Gastos (Cuentas 6)"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:Disabled="True"
+      DTS:DTSID="{632507b6-d69f-4cc0-9a4a-37221d2af4f0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera detalle (por contrapartida) de Gastos (Cuentas 6)"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM DW_GCA..FactEstadoResultadosGENGastosDetalle WHERE IdEmpresa in (10,11,12,14,15,16,17)&#xA;USE STG_GCA;&#xA;--GENERA FactEstadoResultadosGENGastosDetalle para composiciÃƒÂ³n de gastos por contrapartida&#xA;--//Gastos '6%'&#xA;INSERT INTO DW_GCA..FactEstadoResultadosGENGastosDetalle&#xA;select &#xA;cast(concat(IdEmpresa,cuenta) as nvarchar(30)) IdCuenta,&#xA;IdEmpresa, &#xA;cast(isnull(&#xA;                (select IdSucursal from DW_GCA..DimCatalogoSucursales where TipoReferencia='NormasReparto' and  CodigoReferenciaSAP=concat(10, b.CentroCosto))&#xA;                ,isnull(&#xA;                               (select top 1 0 idSucursal from stg.NormasAgroCentral where centro_beneficio_SAP collate SQL_Latin1_General_CP850_CI_AS = b.CentroCosto) &#xA;                               ,0)&#xA;               ) as int) IdSucursal,&#xA;b.CentroCosto,&#xA;b.CentroCostoOriginal,&#xA;--cast((ISNULL((SELECT DisplayCuenta FROM DW_GCA..DimCatalogoCuentas X WHERE X.ACCTCODE=b.ContraAct AND X.IdEmpresa=B.IdEmpresa),(SELECT CONCAT(Nombre,' (',Codigo,')') FROM DW_GCA..DimClientes W WHERE W.IdEmpresa=B.IdEmpresa AND W.Codigo=B.CONTRAACT)) ) as nvarchar(100))ContraAct,&#xA;CONCAT(IdEmpresa,ContraAct),&#xA;cast('Resultado del ejercicio' as nvarchar(255))Nivel_1 ,&#xA;cast(isnull(Nivel_2,'') as nvarchar(255))Nivel_2,&#xA;cast(isnull(Nivel_3,'') as nvarchar(255))Nivel_3,&#xA;cast(isnull(Nivel_4,'') as nvarchar(255))Nivel_4,&#xA;cast(isnull(Nivel_5,'')+' ('+Cuenta+')'as nvarchar(255))Nivel_5,&#xA;cast('' as nvarchar(255))Nivel_6,&#xA;cast('' as nvarchar(255))Nivel_7,&#xA;cast(sum(monto) as decimal(38,6))Monto,&#xA;cast(format(datekey,'yyyyMM')+'01' as date) DateKey&#xA;from stg_gca.stg.EstadoResultadosGASTOSDetalle b&#xA;where --Nivel_1='Gastos' and Nivel_2='GASTOS DE ADMINISTRACIÃƒâ€œN' and &#xA;IdEmpresa in (10,11,12,14,15,16,17)&#xA;group by CentroCosto, b.CentroCostoOriginal, ContraAct,nivel_2, nivel_3, nivel_4,nivel_5,cuenta,format(datekey,'yyyyMM'), IdEmpresa" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Genera DimComparativoCuenta"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{6285F195-F431-4BCE-8A78-605965D0BF34}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera DimComparativoCuenta"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_DimComparativoCuentas.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Genera DimComparativoCuentas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:Disabled="True"
+      DTS:DTSID="{6526f356-98e6-4ca7-8b15-4cdd37d72637}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera DimComparativoCuentas"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="USE DW_GCA&#xA;--ALL&#xA;--AGRO-IMP&#xA;&#xA;TRUNCATE TABLE DimComparativoCuentas&#xA;&#xA;DECLARE @DimComparativoCuentas TABLE ([ORD] [int] NOT NULL, [Nivel_1] [varchar](20) NOT NULL, [Nivel_2] [nvarchar](255) NULL, [Nivel_3] [nvarchar](255) NULL, [Nivel_4] [nvarchar](255) NULL, [IdCuenta] [int] NULL);&#xA;&#xA;--DIMCOMPARATIVO CUENTAS&#xA;--Ventas&#xA;&#xA;INSERT INTO @DimComparativoCuentas&#xA;SELECT    1 'ORD'    &#xA;                ,'Ventas' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;--INTO DimComparativoCuentas&#xA;FROM    FactEstadoResultadosCuentas&#xA;WHERE    Nivel_4='INGRESOS'    /*AND PersonalKaxin='Si'  */  AND IdEmpresa=10&#xA;&#xA;UNION ALL&#xA;&#xA;--Costos&#xA;SELECT    2 'ORD'    &#xA;                ,'Costo' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentas&#xA;WHERE    Nivel_3='Costo'    /*AND PersonalKaxin='Si'  */  AND IdEmpresa=10&#xA;UNION ALL&#xA;--Utilidad Bruta&#xA;SELECT    3 'ORD'    &#xA;                ,'-Utilidad Bruta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,104999999&#xA;                &#xA;UNION ALL&#xA;--Gastos de Admin&#xA;SELECT    4 'ORD'    &#xA;                ,'Gastos de Admin' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentas&#xA;WHERE    Nivel_4='GASTOS DE ADMINISTRACIÃƒâ€œN'    /*AND PersonalKaxin='Si'  */  AND IdEmpresa=10&#xA;UNION ALL&#xA;--Gastos de OperaciÃƒÂ³n&#xA;SELECT    5 'ORD'    &#xA;                ,'Gastos de OperaciÃƒÂ³n' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentas&#xA;WHERE    Nivel_4='GASTOS DE OPERACIÃƒâ€œN'    /*AND PersonalKaxin='Si'  */  AND IdEmpresa=10&#xA;UNION ALL&#xA;--Gastos de Venta&#xA;SELECT    6 'ORD'    &#xA;                ,'Gastos de Venta' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentas&#xA;WHERE    Nivel_4='GASTOS DE VENTAS'    /*AND PersonalKaxin='Si'  */  AND IdEmpresa=10&#xA;&#xA;UNION ALL&#xA;--Utilidad Operativa&#xA;SELECT    7 'ORD'    &#xA;                ,'--Utilidad Operativa' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,106999999&#xA;&#xA;UNION ALL&#xA;--Otros Gastos&#xA;SELECT    8 'ORD'    &#xA;,'Otros Gastos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentas&#xA;WHERE    Nivel_2='Otros Gastos'    /*AND PersonalKaxin='Si'  */  AND IdEmpresa=10&#xA;UNION ALL&#xA;--Otros Ingresos&#xA;SELECT    9 'ORD'    &#xA;                ,'Otros Ingresos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentas&#xA;WHERE    Nivel_2='Otros Ingresos'    /*AND PersonalKaxin='Si'  */  AND IdEmpresa=10&#xA;UNION ALL&#xA;--Utilidad Neta&#xA;SELECT    10 'ORD'    &#xA;                ,'---Utilidad Neta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,108999999&#xA;                &#xA;&#xA;--DIMCOMPARATIVO CUENTAS&#xA;--Ventas&#xA;INSERT INTO @DimComparativoCuentas&#xA;SELECT    1 'ORD'    &#xA;                ,'Ventas' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='INGRESOS'    AND PersonalKaxin='Si'    AND IdEmpresa=11 &#xA;&#xA;UNION ALL&#xA;&#xA;--Costos&#xA;SELECT    2 'ORD'    &#xA;                ,'Costo' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_3='Costo'    AND PersonalKaxin='Si'    AND IdEmpresa=11 &#xA;UNION ALL&#xA;--Utilidad Bruta&#xA;SELECT    3 'ORD'    &#xA;                ,'-Utilidad Bruta' Nivel_1&#xA;   ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,114999999&#xA;                &#xA;UNION ALL&#xA;--Gastos de Admin&#xA;SELECT    4 'ORD'    &#xA;                ,'Gastos de Admin' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE ADMINISTRACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=11 &#xA;UNION ALL&#xA;--Gastos de OperaciÃƒÂ³n&#xA;SELECT    5 'ORD'    &#xA;                ,'Gastos de OperaciÃƒÂ³n' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE OPERACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=11 &#xA;UNION ALL&#xA;--Gastos de Venta&#xA;SELECT    6 'ORD'    &#xA;                ,'Gastos de Venta' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE VENTAS'    AND PersonalKaxin='Si'    AND IdEmpresa=11 &#xA;&#xA;UNION ALL&#xA;--Utilidad Operativa&#xA;SELECT    7 'ORD'    &#xA;                ,'--Utilidad Operativa' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,116999999&#xA;&#xA;UNION ALL&#xA;--Otros Gastos&#xA;SELECT    8 'ORD'    &#xA;,'Otros Gastos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Gastos'    AND PersonalKaxin='Si'    AND IdEmpresa=11 &#xA;UNION ALL&#xA;--Otros Ingresos&#xA;SELECT    9 'ORD'    &#xA;                ,'Otros Ingresos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Ingresos'    AND PersonalKaxin='Si'    AND IdEmpresa=11 &#xA;UNION ALL&#xA;--Utilidad Neta&#xA;SELECT    10 'ORD'    &#xA;                ,'---Utilidad Neta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,118999999&#xA;                &#xA;&#xA;--DIMCOMPARATIVO CUENTAS&#xA;--Ventas&#xA;INSERT INTO @DimComparativoCuentas&#xA;SELECT    1 'ORD'    &#xA;                ,'Ventas' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='INGRESOS'    AND PersonalKaxin='Si'    AND IdEmpresa=14 &#xA;&#xA;UNION ALL&#xA;&#xA;--Costos&#xA;SELECT    2 'ORD'    &#xA;                ,'Costo' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_3='Costo'    AND PersonalKaxin='Si'    AND IdEmpresa=14 &#xA;UNION ALL&#xA;--Utilidad Bruta&#xA;SELECT    3 'ORD'    &#xA;                ,'-Utilidad Bruta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;   ,NULL Nivel_4&#xA;    ,144999999&#xA;                &#xA;UNION ALL&#xA;--Gastos de Admin&#xA;SELECT    4 'ORD'    &#xA;                ,'Gastos de Admin' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE ADMINISTRACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=14&#xA;UNION ALL&#xA;--Gastos de OperaciÃƒÂ³n&#xA;SELECT    5 'ORD'    &#xA;                ,'Gastos de OperaciÃƒÂ³n' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE OPERACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=14 &#xA;UNION ALL&#xA;--Gastos de Venta&#xA;SELECT    6 'ORD'    &#xA;                ,'Gastos de Venta' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE VENTAS'    AND PersonalKaxin='Si'    AND IdEmpresa=14 &#xA;&#xA;UNION ALL&#xA;--Utilidad Operativa&#xA;SELECT    7 'ORD'    &#xA;                ,'--Utilidad Operativa' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,146999999&#xA;&#xA;UNION ALL&#xA;--Otros Gastos&#xA;SELECT    8 'ORD'    &#xA;,'Otros Gastos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Gastos'    AND PersonalKaxin='Si'    AND IdEmpresa=14 &#xA;UNION ALL&#xA;--Otros Ingresos&#xA;SELECT    9 'ORD'    &#xA;                ,'Otros Ingresos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Ingresos'    AND PersonalKaxin='Si'    AND IdEmpresa=14 &#xA;UNION ALL&#xA;--Utilidad Neta&#xA;SELECT    10 'ORD'    &#xA;                ,'---Utilidad Neta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,148999999&#xA;                &#xA;&#xA;--DIMCOMPARATIVO CUENTAS&#xA;--Ventas&#xA;INSERT INTO @DimComparativoCuentas&#xA;SELECT    1 'ORD'    &#xA;                ,'Ventas' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='INGRESOS'    AND PersonalKaxin='Si'    AND IdEmpresa=12 &#xA;&#xA;UNION ALL&#xA;&#xA;--Costos&#xA;SELECT    2 'ORD'    &#xA;                ,'Costo' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_3='Costo'    AND PersonalKaxin='Si'    AND IdEmpresa=12 &#xA;UNION ALL&#xA;--Utilidad Bruta&#xA;SELECT    3 'ORD'    &#xA;                ,'-Utilidad Bruta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,124999999&#xA;                &#xA;UNION ALL&#xA;--Gastos de Admin&#xA;SELECT    4 'ORD'    &#xA;                ,'Gastos de Admin' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE ADMINISTRACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=12&#xA;UNION ALL&#xA;--Gastos de OperaciÃƒÂ³n&#xA;SELECT    5 'ORD'    &#xA;                ,'Gastos de OperaciÃƒÂ³n' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE OPERACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=12&#xA;UNION ALL&#xA;--Gastos de Venta&#xA;SELECT    6 'ORD'    &#xA;                ,'Gastos de Venta' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE VENTAS'    AND PersonalKaxin='Si'    AND IdEmpresa=12&#xA;&#xA;UNION ALL&#xA;--Utilidad Operativa&#xA;SELECT    7 'ORD'    &#xA;                ,'--Utilidad Operativa' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,126999999&#xA;&#xA;UNION ALL&#xA;--Otros Gastos&#xA;SELECT    8 'ORD'    &#xA;,'Otros Gastos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Gastos'    AND PersonalKaxin='Si'    AND IdEmpresa=12&#xA;UNION ALL&#xA;--Otros Ingresos&#xA;SELECT    9 'ORD'    &#xA;                ,'Otros Ingresos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Ingresos'    AND PersonalKaxin='Si'    AND IdEmpresa=12&#xA;UNION ALL&#xA;--Utilidad Neta&#xA;SELECT    10 'ORD'    &#xA;                ,'---Utilidad Neta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,128999999&#xA;&#xA;&#xA;--Agrogeneradora&#xA;--DIMCOMPARATIVO CUENTAS&#xA;--Ventas&#xA;INSERT INTO @DimComparativoCuentas&#xA;SELECT    1 'ORD'    &#xA;                ,'Ventas' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='INGRESOS'    AND PersonalKaxin='Si'    AND IdEmpresa=16 &#xA;&#xA;UNION ALL&#xA;&#xA;--Costos&#xA;SELECT    2 'ORD'    &#xA;                ,'Costo' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_3='Costo'    AND PersonalKaxin='Si'    AND IdEmpresa=16 &#xA;UNION ALL&#xA;--Utilidad Bruta&#xA;SELECT    3 'ORD'    &#xA;                ,'-Utilidad Bruta' Nivel_1&#xA;   ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,164999999&#xA;                &#xA;UNION ALL&#xA;--Gastos de Admin&#xA;SELECT    4 'ORD'    &#xA;                ,'Gastos de Admin' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE ADMINISTRACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=16 &#xA;UNION ALL&#xA;--Gastos de OperaciÃƒÂ³n&#xA;SELECT    5 'ORD'    &#xA;                ,'Gastos de OperaciÃƒÂ³n' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE OPERACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa=16 &#xA;UNION ALL&#xA;--Gastos de Venta&#xA;SELECT    6 'ORD'    &#xA;                ,'Gastos de Venta' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE VENTAS'    AND PersonalKaxin='Si'    AND IdEmpresa=16 &#xA;&#xA;UNION ALL&#xA;--Utilidad Operativa&#xA;SELECT    7 'ORD'    &#xA;                ,'--Utilidad Operativa' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,166999999&#xA;&#xA;UNION ALL&#xA;--Otros Gastos&#xA;SELECT    8 'ORD'    &#xA;,'Otros Gastos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Gastos'    AND PersonalKaxin='Si'    AND IdEmpresa=16 &#xA;UNION ALL&#xA;--Otros Ingresos&#xA;SELECT    9 'ORD'    &#xA;                ,'Otros Ingresos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Ingresos'    AND PersonalKaxin='Si'    AND IdEmpresa=16 &#xA;UNION ALL&#xA;--Utilidad Neta&#xA;SELECT    10 'ORD'    &#xA;                ,'---Utilidad Neta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,168999999&#xA;&#xA;--MAQSA&#xA;--DIMCOMPARATIVO CUENTAS&#xA;--Ventas&#xA;INSERT INTO @DimComparativoCuentas&#xA;SELECT    1 'ORD'    &#xA;                ,'Ventas' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='INGRESOS'    AND PersonalKaxin='Si'    AND IdEmpresa IN(15,17 )&#xA;&#xA;UNION ALL&#xA;&#xA;--Costos&#xA;SELECT    2 'ORD'    &#xA;                ,'Costo' Nivel_1&#xA;    ,Nivel_5  Nivel_2&#xA;    ,Nivel_6  Nivel_3&#xA;    ,Nivel_7  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_3='Costo'    AND PersonalKaxin='Si'    AND IdEmpresa IN(15,17 )&#xA;UNION ALL&#xA;--Utilidad Bruta MAQSA&#xA;SELECT    3 'ORD'    &#xA;                ,'-Utilidad Bruta' Nivel_1&#xA;   ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,174999999&#xA;                &#xA;UNION ALL&#xA;--Utilidad Bruta ADMON&#xA;SELECT    3 'ORD'    &#xA;                ,'-Utilidad Bruta' Nivel_1&#xA;   ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,154999999&#xA;                &#xA;UNION ALL&#xA;--Gastos de Admin&#xA;SELECT    4 'ORD'    &#xA;                ,'Gastos de Admin' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE ADMINISTRACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa IN(15,17 )&#xA;UNION ALL&#xA;--Gastos de OperaciÃƒÂ³n&#xA;SELECT    5 'ORD'    &#xA;                ,'Gastos de OperaciÃƒÂ³n' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE OPERACIÃƒâ€œN'    AND PersonalKaxin='Si'    AND IdEmpresa IN(15,17 )&#xA;UNION ALL&#xA;--Gastos de Venta&#xA;SELECT    6 'ORD'    &#xA;                ,'Gastos de Venta' Nivel_1&#xA;    ,Nivel_4  Nivel_2&#xA;    ,Nivel_5  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_4='GASTOS DE VENTAS'    AND PersonalKaxin='Si'    AND IdEmpresa IN(15,17 )&#xA;&#xA;UNION ALL&#xA;--Utilidad Operativa MAQSA&#xA;SELECT    7 'ORD'    &#xA;                ,'--Utilidad Operativa' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,176999999&#xA;UNION ALL&#xA;--Utilidad Operativa ADMON&#xA;SELECT    7 'ORD'    &#xA;                ,'--Utilidad Operativa' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,156999999&#xA;&#xA;UNION ALL&#xA;--Otros Gastos&#xA;SELECT    8 'ORD'    &#xA;,'Otros Gastos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Gastos'    AND PersonalKaxin='Si'    AND IdEmpresa IN(15,17 )&#xA;UNION ALL&#xA;--Otros Ingresos&#xA;SELECT    9 'ORD'    &#xA;                ,'Otros Ingresos' Nivel_1&#xA;    ,Nivel_3  Nivel_2&#xA;    ,Nivel_4  Nivel_3&#xA;    ,Nivel_6  Nivel_4&#xA;    ,IdCuenta&#xA;FROM    FactEstadoResultadosCuentasGEN&#xA;WHERE    Nivel_2='Otros Ingresos'    AND PersonalKaxin='Si'    AND IdEmpresa IN(15,17 )&#xA;UNION ALL&#xA;--Utilidad Neta MAQSA&#xA;SELECT    10 'ORD'    &#xA;                ,'---Utilidad Neta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,178999999&#xA;UNION ALL&#xA;--Utilidad Neta ADMON&#xA;SELECT    10 'ORD'    &#xA;                ,'---Utilidad Neta' Nivel_1&#xA;    ,NULL  Nivel_2&#xA;    ,NULL  Nivel_3&#xA;    ,NULL Nivel_4&#xA;    ,158999999&#xA;&#xA;INSERT INTO DimComparativoCuentas&#xA;SELECT * FROM @DimComparativoCuentas" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG AjustesManualesXLibroMayor"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Limpia y carga JDT1 segÃºn valores configurados en tabla Ctrl"
+      DTS:DTSID="{697ea96e-c293-4e84-ac46-0935fd1478b2}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG AjustesManualesXLibroMayor"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_AjustesManualesXLibroMayor.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Gastos Detalle"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Limpia y carga JDT1 segÃºn valores configurados en tabla Ctrl"
+      DTS:DTSID="{74d37f9d-0159-49b1-829c-4d7089c00b03}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Gastos Detalle"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_EstadoResultadosRealGASTOSDetalle.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG_BalanceGeneral"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{08ACDA28-5410-4728-A611-D9D7BA175380}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG_BalanceGeneral"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_BalanceGeneral.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG_CajaYBancos"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{FF49D922-2F66-4391-B128-49831715B1A9}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG_CajaYBancos"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_CajaYBancos.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG_EstadoResultadosCuentas"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{e6ddcada-d6c2-4e81-a09b-9b39a5f7bad4}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG_EstadoResultadosCuentas"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_EstadoResultadosCuentas.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{87A7845A-1E20-4E6F-9CA2-819DD5DF7AD1}"
+      DTS:From="Package\DW_BalanceGeneral"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\STG_EstadoResultadosCuentas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E1043D1B-3FA4-4EFF-ACD4-C1162A594E0F}"
+      DTS:From="Package\STG Gastos Detalle"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DW Gastos Detalle" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{C27B9BCF-A742-4B53-B4A4-DB47217FCE3D}"
+      DTS:From="Package\DW Gastos Detalle"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Genera DimComparativoCuenta" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{47E33599-517E-44B7-AC62-857A6872DE95}"
+      DTS:From="Package\STG_EstadoResultadosCuentas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\DW_EstadoResultadosCuentas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{3B4C62EB-7185-4A53-A72E-83337D73B22B}"
+      DTS:From="Package\Genera DimComparativoCuenta"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\DW Proceso Comparativo Real" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{1350D2ED-DD1C-40B1-B5A2-460DEAF4EC81}"
+      DTS:From="Package\DW_EstadoResultadosCuentas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\STG AjustesManualesXLibroMayor" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{f7a03d1a-cc2d-41fe-b552-1cc0e6fa1172}"
+      DTS:From="Package\STG AjustesManualesXLibroMayor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n 6"
+      DTS:To="Package\DW AjustesManualesXLibroMayor" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{0ef41f30-63ca-4b1a-b8dc-747e76ff28e4}"
+      DTS:From="Package\DW AjustesManualesXLibroMayor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n 8"
+      DTS:To="Package\STG Gastos Detalle" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{094E950C-5ADE-46FA-9E8E-4E85FC778354}"
+      DTS:From="Package\STG_CajaYBancos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\DW_CashManagement" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E2365DB9-B6C3-4244-9F8E-25ACC7FD0E98}"
+      DTS:From="Package\DW_CashManagement"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 1"
+      DTS:To="Package\STG_BalanceGeneral" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{92E85295-CBC6-45D1-841D-0CEAC2D4C5E9}"
+      DTS:From="Package\STG_BalanceGeneral"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 2"
+      DTS:To="Package\DW_BalanceGeneral" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{B3B4E40B-8DE2-4253-B350-F7390331B268}"
+      DTS:From="Package\DW_IndicesFin2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 5"
+      DTS:To="Package\STG_CajaYBancos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{5F6821BA-B18A-4CB8-9A85-ABA92B001985}"
+      DTS:From="Package\Carga Cuentas STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 8"
+      DTS:To="Package\Carga Cuentas DW" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 9]"
+      DTS:CreationName=""
+      DTS:DTSID="{530BC528-90C0-46C8-B6C8-A10801CCD729}"
+      DTS:From="Package\Carga Cuentas DW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 9"
+      DTS:To="Package\DW_IndicesFin2" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga Cuentas DW"
+          TopLeft="179.5,121.5" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Carga Cuentas STG"
+          TopLeft="176.5,31.662303664921" />
+        <NodeLayout
+          Size="236,54"
+          Id="Package\DW AjustesManualesXLibroMayor"
+          TopLeft="669.07142857143,365.857142857143" />
+        <NodeLayout
+          Size="167,42"
+          Id="Package\DW Gastos Detalle"
+          TopLeft="709,227" />
+        <NodeLayout
+          Size="222,42"
+          Id="Package\DW Proceso Comparativo Real"
+          TopLeft="671,83" />
+        <NodeLayout
+          Size="174,42"
+          Id="Package\DW_BalanceGeneral"
+          TopLeft="172.5,524.5" />
+        <NodeLayout
+          Size="185,42"
+          Id="Package\DW_CashManagement"
+          TopLeft="169.5,359.5" />
+        <NodeLayout
+          Size="222,42"
+          Id="Package\DW_EstadoResultadosCuentas"
+          TopLeft="703.5,523.5" />
+        <NodeLayout
+          Size="155,42"
+          Id="Package\DW_IndicesFin2"
+          TopLeft="183.5,196.5" />
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Genera detalle (por contrapartida) de Gastos (Cuentas 6)"
+          TopLeft="374.5,225" />
+        <NodeLayout
+          Size="227,42"
+          Id="Package\Genera DimComparativoCuenta"
+          TopLeft="679,158" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\Genera DimComparativoCuentas"
+          TopLeft="402.5,150.5" />
+        <NodeLayout
+          Size="238,42"
+          Id="Package\STG AjustesManualesXLibroMayor"
+          TopLeft="702.5,451" />
+        <NodeLayout
+          Size="169,42"
+          Id="Package\STG Gastos Detalle"
+          TopLeft="702.5,298.142857142857" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\STG_BalanceGeneral"
+          TopLeft="175.5,438.5" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\STG_CajaYBancos"
+          TopLeft="161.5,279.5" />
+        <NodeLayout
+          Size="225,42"
+          Id="Package\STG_EstadoResultadosCuentas"
+          TopLeft="396.5,530.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="346.5,548.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="50,0"
+              Start="0,0"
+              End="42.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="42.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="789.75,298.142857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-29.142857142857"
+              Start="0,0"
+              End="0,-21.642857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-21.642857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="792.5,227">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-27"
+              Start="0,0"
+              End="0,-19.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-19.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="621.5,548">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="82,0"
+              Start="0,0"
+              End="74.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="74.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="792.5,158">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-10.5,-33"
+              Start="0,0"
+              End="-10.5,-25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-12.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-12.5"
+                    Point2="0,-16.5"
+                    Point3="-4,-16.5" />
+                  <mssgle:LineSegment
+                    End="-6.5,-16.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-6.5,-16.5"
+                    Point2="-10.5,-16.5"
+                    Point3="-10.5,-20.5" />
+                  <mssgle:LineSegment
+                    End="-10.5,-25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="818,523.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-30.5"
+              Start="0,0"
+              End="0,-23">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-23" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n 6]"
+          TopLeft="821.5,451">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-34.42857142857,-31.142857142857"
+              Start="0,0"
+              End="-34.42857142857,-23.642857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-11.5714285714285" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-11.5714285714285"
+                    Point2="0,-15.5714285714285"
+                    Point3="-4,-15.5714285714285" />
+                  <mssgle:LineSegment
+                    End="-30.42857142857,-15.5714285714285" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-30.42857142857,-15.5714285714285"
+                    Point2="-34.42857142857,-15.5714285714285"
+                    Point3="-34.42857142857,-19.5714285714285" />
+                  <mssgle:LineSegment
+                    End="-34.42857142857,-23.642857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n 8]"
+          TopLeft="787.035714285715,365.857142857143">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-25.714285714286"
+              Start="0,0"
+              End="0,-18.214285714286">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-18.214285714286" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="252.5,321.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.5,38"
+              Start="0,0"
+              End="9.5,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15"
+                    Point2="0,19"
+                    Point3="4,19" />
+                  <mssgle:LineSegment
+                    End="5.5,19" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.5,19"
+                    Point2="9.5,19"
+                    Point3="9.5,23" />
+                  <mssgle:LineSegment
+                    End="9.5,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+          TopLeft="263,401.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37"
+              Start="0,0"
+              End="0,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+          TopLeft="261.75,480.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44"
+              Start="0,0"
+              End="0,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 5]"
+          TopLeft="261,238.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.5,41"
+              Start="0,0"
+              End="-8.5,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.5"
+                    Point2="0,20.5"
+                    Point3="-4,20.5" />
+                  <mssgle:LineSegment
+                    End="-4.5,20.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.5,20.5"
+                    Point2="-8.5,20.5"
+                    Point3="-8.5,24.5" />
+                  <mssgle:LineSegment
+                    End="-8.5,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 8]"
+          TopLeft="262.5,73.662303664921">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.837696335079"
+              Start="0,0"
+              End="0,40.337696335079">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.337696335079" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 9]"
+          TopLeft="262.25,163.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33"
+              Start="0,0"
+              End="0,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

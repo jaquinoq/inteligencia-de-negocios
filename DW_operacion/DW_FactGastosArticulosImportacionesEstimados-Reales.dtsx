@@ -1,0 +1,2397 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{D3390F5F-6E83-426D-9A04-C4D0469F71BD}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_FactGastosArticulosImportacionesEstimados-Reales"
+  DTS:PackageType="5"
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{B75E91D4-FB40-49DE-9947-B3F3653DEB62}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW actualiza factor de gastos x articulo"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{b4269f16-6f23-4bbb-b0cd-484134917cd2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW actualiza factor de gastos x articulo"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="update dw_gca.[dbo].[FactGastosArticuloImportacionesReales] set FactorGastos=GastosUSDLine/GastosTotImp;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW limpia Gastos Articulos Estimados y Reales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{037B9A00-0574-4794-BB55-5D4CB2F21511}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW limpia Gastos Articulos Estimados y Reales"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactGastosArticuloImportacionesReales;&#xA;Truncate table FactGastosArticuloImportacionesEstimados;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga Gastos Articulos Estimados y Reales"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{B71BB453-93D0-41B3-830C-BFCE3517026C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga Gastos Articulos Estimados y Reales"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DW Gastos Estimados x Articulo"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactGastosArticuloImportacionesEstimados]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[FechaGastos]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaGastos"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaGastos]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaGastos]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[FechaIngresoBodega]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaIngresoBodega"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngresoBodega]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaIngresoBodega]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[FechaETA]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaETA"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaETA]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaETA]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[DocNum]"
+                      cachedDataType="i4"
+                      cachedName="DocNum"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocNum]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocNum]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[DocCur]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="DocCur"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocCur]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocCur]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[TIPO]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="TIPO"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TIPO]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[TIPO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[DocEntry]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocEntry]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[cardcode]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="cardcode"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[cardcode]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[cardcode]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[rate]"
+                      cachedDataType="numeric"
+                      cachedName="rate"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[rate]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[rate]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[currency]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="currency"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[currency]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[currency]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[TipoFlete]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="TipoFlete"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoFlete]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[TipoFlete]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[Estado]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="LineTotalAtWHQTZ"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[LineTotalAtWHQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[PriceFOBUSD]"
+                      cachedDataType="numeric"
+                      cachedName="PriceFOBUSD"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBUSD]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[PriceFOBQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="PriceFOBQTZ"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[PriceAtWHQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="PriceAtWHQTZ"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceAtWHQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[GastosQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="GastosQTZ"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].Columns[GastosUSD]"
+                      cachedDataType="numeric"
+                      cachedName="GastosUSD"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSD]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TIPO]"
+                      dataType="wstr"
+                      length="10"
+                      name="TIPO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaGastos]"
+                      dataType="dbDate"
+                      name="FechaGastos" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      name="FechaIngresoBodega" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaETA]"
+                      dataType="dbDate"
+                      name="FechaETA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocNum]"
+                      dataType="i4"
+                      name="DocNum" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocCur]"
+                      dataType="wstr"
+                      length="3"
+                      name="DocCur" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[cardcode]"
+                      dataType="wstr"
+                      length="15"
+                      name="cardcode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[rate]"
+                      dataType="numeric"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[currency]"
+                      dataType="wstr"
+                      length="3"
+                      name="currency" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoFlete]"
+                      dataType="wstr"
+                      length="30"
+                      name="TipoFlete" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado]"
+                      dataType="wstr"
+                      length="16"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      dataType="numeric"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosQTZ]"
+                      dataType="numeric"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosUSD]"
+                      dataType="numeric"
+                      name="GastosUSD"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DW Gastos Reales x Articulo"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactGastosArticuloImportacionesReales]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[FechaGastos]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaGastos"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaGastos]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaGastos]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[FechaETA]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaETA"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaETA]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaETA]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[DocNum]"
+                      cachedDataType="i4"
+                      cachedName="DocNum"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocNum]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocNum]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[DocCur]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="DocCur"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocCur]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocCur]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[TIPO]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="TIPO"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TIPO]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[TIPO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[DocEntry]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocEntry]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[cardcode]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="cardcode"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[cardcode]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[cardcode]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[rate]"
+                      cachedDataType="numeric"
+                      cachedName="rate"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[rate]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[rate]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[currency]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="currency"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[currency]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[currency]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[TipoFlete]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="TipoFlete"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoFlete]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[TipoFlete]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[Estado]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="Estado"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Estado]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="LineTotalAtWHQTZ"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[LineTotalAtWHQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[PriceFOBUSD]"
+                      cachedDataType="numeric"
+                      cachedName="PriceFOBUSD"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBUSD]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[PriceFOBQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="PriceFOBQTZ"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[PriceAtWHQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="PriceAtWHQTZ"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceAtWHQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[GastosQTZ]"
+                      cachedDataType="numeric"
+                      cachedName="GastosQTZ"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosQTZ]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[GastosUSD]"
+                      cachedDataType="numeric"
+                      cachedName="GastosUSD"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSD]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[RAjusteUSD]"
+                      cachedDataType="numeric"
+                      cachedName="RAjusteUSD"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[AjusteRIUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[RAjusteUSD]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[GastosUSDLine]"
+                      cachedDataType="numeric"
+                      cachedName="GastosUSDLine"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosUSDLine]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSDLine]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[GastosTotImp]"
+                      cachedDataType="numeric"
+                      cachedName="GastosTotImp"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosTotImp]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosTotImp]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[SobregastosTotImp]"
+                      cachedDataType="numeric"
+                      cachedName="SobregastosTotImp"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[SobregastosTotImp]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[SobregastosTotImp]" />
+                    <inputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].Columns[DemorasTotImp]"
+                      cachedDataType="numeric"
+                      cachedName="DemorasTotImp"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DemorasTotImp]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DemorasTotImp]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TIPO]"
+                      dataType="wstr"
+                      length="10"
+                      name="TIPO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaGastos]"
+                      dataType="dbDate"
+                      name="FechaGastos" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      name="FechaIngresoBodega" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaETA]"
+                      dataType="dbDate"
+                      name="FechaETA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocNum]"
+                      dataType="i4"
+                      name="DocNum" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocCur]"
+                      dataType="wstr"
+                      length="3"
+                      name="DocCur" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[cardcode]"
+                      dataType="wstr"
+                      length="15"
+                      name="cardcode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[rate]"
+                      dataType="numeric"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[currency]"
+                      dataType="wstr"
+                      length="3"
+                      name="currency" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoFlete]"
+                      dataType="wstr"
+                      length="30"
+                      name="TipoFlete" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado]"
+                      dataType="wstr"
+                      length="16"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      dataType="numeric"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosQTZ]"
+                      dataType="numeric"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosUSD]"
+                      dataType="numeric"
+                      name="GastosUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[AjusteRIUSD]"
+                      dataType="numeric"
+                      name="AjusteRIUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosUSDLine]"
+                      dataType="numeric"
+                      name="GastosUSDLine"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosTotImp]"
+                      dataType="numeric"
+                      name="GastosTotImp"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[FactorGastos]"
+                      dataType="numeric"
+                      name="FactorGastos"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[SobregastosTotImp]"
+                      dataType="numeric"
+                      name="SobregastosTotImp"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[DemorasTotImp]"
+                      dataType="numeric"
+                      name="DemorasTotImp"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (Estimados x articulo)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">--Gastos Estimados por artÃƒÂ­culo
+select
+TIPO
+,min(docentry)DocEntry
+,min(FechaGastos)FechaGastos
+,min(FechaIngresoBodega)FechaIngresoBodega
+,min(fechaETA)FechaETA
+,replace(replace(Importacion,'Imp:',''),' ','') Importacion
+,min(docnum)DocNum
+,cardcode
+,concat(?,ItemCode)ItemCode
+,sum(LineTotalAtWHQTZ)LineTotalAtWHQTZ
+,avg(PiceFOBUSD)PriceFOBUSD
+,avg(PiceFOBQTZ)PriceFOBQTZ
+,avg(PriceAtWHQTZ)PriceAtWHQTZ
+,sum(GastosQTZ)GastosQTZ
+,sum(GastosUSD)GastosUSD
+,sum(Cantidad)Cantidad
+,rate
+,currency
+,DocCur
+,Tipo_flete TipoFlete
+,Nom_estado Estado
+from [stg].[ImportacionesPrecioXArticuloPreliminar]
+group by
+tipo
+,Importacion
+,cardcode
+,itemcode
+,rate
+,currency
+,DocCur
+,Tipo_flete 
+,Nom_estado</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[TIPO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TIPO]"
+                      length="10"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[TIPO]"
+                      name="TIPO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaGastos]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaGastos]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaGastos]"
+                      name="FechaGastos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngresoBodega]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      name="FechaIngresoBodega"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaETA]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaETA]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaETA]"
+                      name="FechaETA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      length="4000"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocNum]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocNum]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocNum]"
+                      name="DocNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[cardcode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[cardcode]"
+                      length="15"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[cardcode]"
+                      name="cardcode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[rate]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[rate]"
+                      name="rate"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[currency]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[currency]"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[currency]"
+                      name="currency"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocCur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocCur]"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[DocCur]"
+                      name="DocCur"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[TipoFlete]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TipoFlete]"
+                      length="30"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[TipoFlete]"
+                      name="TipoFlete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Estado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Estado]"
+                      length="16"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBUSD]"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosQTZ]"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSD]"
+                      name="GastosUSD"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TIPO]"
+                      dataType="wstr"
+                      length="10"
+                      name="TIPO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaGastos]"
+                      dataType="dbDate"
+                      name="FechaGastos" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      name="FechaIngresoBodega" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaETA]"
+                      dataType="dbDate"
+                      name="FechaETA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocNum]"
+                      dataType="i4"
+                      name="DocNum" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[cardcode]"
+                      dataType="wstr"
+                      length="15"
+                      name="cardcode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[rate]"
+                      dataType="numeric"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[currency]"
+                      dataType="wstr"
+                      length="3"
+                      name="currency" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocCur]"
+                      dataType="wstr"
+                      length="3"
+                      name="DocCur" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TipoFlete]"
+                      dataType="wstr"
+                      length="30"
+                      name="TipoFlete" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Estado]"
+                      dataType="wstr"
+                      length="16"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="4000"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      dataType="numeric"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosQTZ]"
+                      dataType="numeric"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosUSD]"
+                      dataType="numeric"
+                      name="GastosUSD"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TIPO]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TIPO]"
+                      name="TIPO" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaGastos]"
+                      dataType="dbDate"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaGastos]"
+                      name="FechaGastos" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      name="FechaIngresoBodega" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaETA]"
+                      dataType="dbDate"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaETA]"
+                      name="FechaETA" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocNum]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocNum]"
+                      name="DocNum" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[cardcode]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[cardcode]"
+                      name="cardcode" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBUSD]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBUSD]"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosQTZ]"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosUSD]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosUSD]"
+                      name="GastosUSD"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[rate]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[rate]"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[currency]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[currency]"
+                      name="currency" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocCur]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocCur]"
+                      name="DocCur" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TipoFlete]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TipoFlete]"
+                      name="TipoFlete" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Estado]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (Reales x articulo)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">--Gastos Reales por artÃƒÂ­culo
+select
+TIPO
+,min(docentry)DocEntry
+,min(FechaGastos)FechaGastos
+,min(FechaIngresoBodega)FechaIngresoBodega
+,min(fechaETA)FechaETA
+,replace(replace(a.Importacion,'Imp:',''),' ','') Importacion
+,min(docnum)DocNum
+,cardcode
+,concat(?,a.ItemCode)ItemCode
+,sum(LineTotalAtWHQTZ)LineTotalAtWHQTZ
+,avg(PiceFOBUSD)PriceFOBUSD
+,avg(PiceFOBQTZ)PriceFOBQTZ
+,avg(PriceAtWHQTZ)PriceAtWHQTZ
+,sum(GastosQTZ)GastosQTZ
+,sum(GastosUSD)GastosUSD
+,sum(Cantidad)Cantidad
+,(sum(GastosUSD) * sum(Cantidad))GastosUSDLine
+,(select sum(GastosUSD) from DW_GCA..FactGastosImportacionesReales x where a.importacion=concat('Imp: ',x.importacion)) GastosTotImp
+,(select sum(SobregastoUSDImportacion) from DW_GCA..FactGastosImportacionesReales x where a.importacion=concat('Imp: ',x.importacion)) SobregastosTotImp
+,(select sum(DemorasUSD) from DW_GCA..FactGastosImportacionesReales x where a.importacion=concat('Imp: ',x.importacion)) DemorasTotImp
+,a.rate
+,currency
+,DocCur
+,Tipo_flete TipoFlete
+,Nom_estado Estado
+,isnull(b.LineRAjusteUSD,0) RAjusteUSD
+from [stg].[ImportacionesPrecioXArticuloDefinitivo] a
+left join DW_GCA..FactGastosImportacionesRIxArticulo b on a.Importacion = concat('Imp: ',b.Importacion) and concat(?,a.ItemCode)=b.ItemCode
+group by
+tipo
+,a.Importacion
+,cardcode
+,a.itemcode
+,a.rate
+,currency
+,DocCur
+,Tipo_flete 
+,Nom_estado
+,b.LineRAjusteUSD</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[TIPO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TIPO]"
+                      length="10"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[TIPO]"
+                      name="TIPO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaGastos]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaGastos]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaGastos]"
+                      name="FechaGastos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngresoBodega]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      name="FechaIngresoBodega"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaETA]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaETA]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[FechaETA]"
+                      name="FechaETA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      length="4000"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocNum]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocNum]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocNum]"
+                      name="DocNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[cardcode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[cardcode]"
+                      length="15"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[cardcode]"
+                      name="cardcode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[rate]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[rate]"
+                      name="rate"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[currency]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[currency]"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[currency]"
+                      name="currency"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocCur]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocCur]"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DocCur]"
+                      name="DocCur"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[TipoFlete]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TipoFlete]"
+                      length="30"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[TipoFlete]"
+                      name="TipoFlete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Estado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Estado]"
+                      length="16"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBUSD]"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosQTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosQTZ]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosQTZ]"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSD]"
+                      name="GastosUSD"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[RAjusteUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[RAjusteUSD]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[RAjusteUSD]"
+                      name="RAjusteUSD"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSDLine]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosUSDLine]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosUSDLine]"
+                      name="GastosUSDLine"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosTotImp]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosTotImp]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[GastosTotImp]"
+                      name="GastosTotImp"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[SobregastosTotImp]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[SobregastosTotImp]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[SobregastosTotImp]"
+                      name="SobregastosTotImp"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DemorasTotImp]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DemorasTotImp]"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].Columns[DemorasTotImp]"
+                      name="DemorasTotImp"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TIPO]"
+                      dataType="wstr"
+                      length="10"
+                      name="TIPO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaGastos]"
+                      dataType="dbDate"
+                      name="FechaGastos" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      name="FechaIngresoBodega" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaETA]"
+                      dataType="dbDate"
+                      name="FechaETA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocNum]"
+                      dataType="i4"
+                      name="DocNum" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[cardcode]"
+                      dataType="wstr"
+                      length="15"
+                      name="cardcode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[rate]"
+                      dataType="numeric"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[currency]"
+                      dataType="wstr"
+                      length="3"
+                      name="currency" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DocCur]"
+                      dataType="wstr"
+                      length="3"
+                      name="DocCur" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[TipoFlete]"
+                      dataType="wstr"
+                      length="30"
+                      name="TipoFlete" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Estado]"
+                      dataType="wstr"
+                      length="16"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="4000"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBUSD]"
+                      dataType="numeric"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosQTZ]"
+                      dataType="numeric"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosUSD]"
+                      dataType="numeric"
+                      name="GastosUSD"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[RAjusteUSD]"
+                      dataType="numeric"
+                      name="RAjusteUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosUSDLine]"
+                      dataType="numeric"
+                      name="GastosUSDLine"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[GastosTotImp]"
+                      dataType="numeric"
+                      name="GastosTotImp"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[SobregastosTotImp]"
+                      dataType="numeric"
+                      name="SobregastosTotImp"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[DemorasTotImp]"
+                      dataType="numeric"
+                      name="DemorasTotImp"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TIPO]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TIPO]"
+                      name="TIPO" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaGastos]"
+                      dataType="dbDate"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaGastos]"
+                      name="FechaGastos" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      dataType="dbDate"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaIngresoBodega]"
+                      name="FechaIngresoBodega" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaETA]"
+                      dataType="dbDate"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[FechaETA]"
+                      name="FechaETA" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocNum]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocNum]"
+                      name="DocNum" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[cardcode]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[cardcode]"
+                      name="cardcode" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[LineTotalAtWHQTZ]"
+                      name="LineTotalAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBUSD]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBUSD]"
+                      name="PriceFOBUSD"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceFOBQTZ]"
+                      name="PriceFOBQTZ"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[PriceAtWHQTZ]"
+                      name="PriceAtWHQTZ"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosQTZ]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosQTZ]"
+                      name="GastosQTZ"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosUSD]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosUSD]"
+                      name="GastosUSD"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosUSDLine]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosUSDLine]"
+                      name="GastosUSDLine"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosTotImp]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[GastosTotImp]"
+                      name="GastosTotImp"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[SobregastosTotImp]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[SobregastosTotImp]"
+                      name="SobregastosTotImp"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DemorasTotImp]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DemorasTotImp]"
+                      name="DemorasTotImp"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[rate]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[rate]"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[currency]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[currency]"
+                      name="currency" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocCur]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[DocCur]"
+                      name="DocCur" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TipoFlete]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[TipoFlete]"
+                      name="TipoFlete" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Estado]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[RAjusteUSD]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[RAjusteUSD]"
+                      name="RAjusteUSD"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga Gastos Articulos Estimados y Reales.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo).Outputs[Salida de origen de OLE DB]" />
+            <path
+              refId="Package\STG Carga Gastos Articulos Estimados y Reales.Paths[Salida de origen de OLE DB1]"
+              endId="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo).Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{152BFE86-9C0C-4225-AEA0-409983EABD77}"
+      DTS:From="Package\STG Carga Gastos Articulos Estimados y Reales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DW actualiza factor de gastos x articulo" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{0373CC04-B5D6-48A0-B25F-A1A132204CC8}"
+      DTS:From="Package\DW limpia Gastos Articulos Estimados y Reales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\STG Carga Gastos Articulos Estimados y Reales" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="299,42"
+          Id="Package\DW limpia Gastos Articulos Estimados y Reales"
+          TopLeft="143.5,50.5" />
+        <NodeLayout
+          Size="301,42"
+          Id="Package\STG Carga Gastos Articulos Estimados y Reales"
+          TopLeft="151.5,162.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="293,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9,70"
+              Start="0,0"
+              End="9,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31"
+                    Point2="0,35"
+                    Point3="4,35" />
+                  <mssgle:LineSegment
+                    End="5,35" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5,35"
+                    Point2="9,35"
+                    Point3="9,39" />
+                  <mssgle:LineSegment
+                    End="9,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="266,42"
+          Id="Package\DW actualiza factor de gastos x articulo"
+          TopLeft="143.5,264.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="302,204.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-25.5,60"
+              Start="0,0"
+              End="-25.5,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-21.5,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.5,30"
+                    Point2="-25.5,30"
+                    Point3="-25.5,34" />
+                  <mssgle:LineSegment
+                    End="-25.5,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\STG Carga Gastos Articulos Estimados y Reales">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="212,42"
+          Id="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo"
+          TopLeft="440.5,161.5" />
+        <NodeLayout
+          Size="229,42"
+          Id="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo"
+          TopLeft="114.5,160.5" />
+        <NodeLayout
+          Size="253,42"
+          Id="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo)"
+          TopLeft="445.5,46.5" />
+        <NodeLayout
+          Size="270,42"
+          Id="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo)"
+          TopLeft="119.5,45.5" />
+        <EdgeLayout
+          Id="Package\STG Carga Gastos Articulos Estimados y Reales.Paths[Salida de origen de OLE DB1]"
+          TopLeft="572,88.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-25.5,73"
+              Start="0,0"
+              End="-25.5,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-21.5,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.5,36.5"
+                    Point2="-25.5,36.5"
+                    Point3="-25.5,40.5" />
+                  <mssgle:LineSegment
+                    End="-25.5,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\STG Carga Gastos Articulos Estimados y Reales.Paths[Salida de origen de OLE DB]"
+          TopLeft="254.5,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-25.5,73"
+              Start="0,0"
+              End="-25.5,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-21.5,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.5,36.5"
+                    Point2="-25.5,36.5"
+                    Point3="-25.5,40.5" />
+                  <mssgle:LineSegment
+                    End="-25.5,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Reales x Articulo">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Gastos Articulos Estimados y Reales\DW Gastos Estimados x Articulo">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Reales x articulo)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Gastos Articulos Estimados y Reales\Origen de OLE DB (Estimados x articulo)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

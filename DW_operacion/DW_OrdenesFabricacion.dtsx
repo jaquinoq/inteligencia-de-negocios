@@ -1,0 +1,1460 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{A3DDF234-33D7-4F2B-AB20-34C1B89A0AC5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_OrdenesFabricacion"
+  DTS:PackageType="5"
+  DTS:VersionBuild="42"
+  DTS:VersionGUID="{72F4842D-471A-4C9F-A194-69DFB15AE168}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Carga Ordenes de fabricacion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{E093B9F4-57A7-4D77-8B44-115D8951C651}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Carga Ordenes de fabricacion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DW carga Ordenes Fabricacion"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactOrdenesFabricacion]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[OrdenFabricacion]"
+                      cachedDataType="i4"
+                      cachedName="OrdenFabricacion"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[OrdenFabricacion]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[OrdenFabricacion]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[FechaOF]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaOF"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaOF]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaOF]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[FechaOFVencimiento]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaOFVencimiento"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaOFVencimiento]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaOFVencimiento]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[FechaCierreReal]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaCierreReal"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCierreReal]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaCierreReal]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[CodigoCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="CodigoCliente"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoCliente]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CodigoCliente]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[NombreCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NombreCliente"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreCliente]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[NombreCliente]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Mezcladora]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Mezcladora"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Mezcladora]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Mezcladora]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[KGMezcladora]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="KGMezcladora"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[KGMezcladora]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[KGMezcladora]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Dosis]"
+                      cachedDataType="numeric"
+                      cachedName="Dosis"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dosis]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Dosis]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Producto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Producto"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Producto]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Producto]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Descripcion]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Descripcion"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Descripcion]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Descripcion]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[UoM]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="UoM"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[UoM]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[UoM]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Presentacion]"
+                      cachedDataType="numeric"
+                      cachedName="Presentacion"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Presentacion]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Presentacion]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[MEZCLA]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="34"
+                      cachedName="MEZCLA"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MEZCLA]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[MEZCLA]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ESPECIE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="ESPECIE"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ESPECIE]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ESPECIE]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ETAPA]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="ETAPA"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ETAPA]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ETAPA]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[CantidadPlanificada]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadPlanificada"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadPlanificada]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CantidadPlanificada]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[CantidadCompletada]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadCompletada"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadCompletada]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CantidadCompletada]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ConsumidoMaterialEmpaque]"
+                      cachedDataType="numeric"
+                      cachedName="ConsumidoMaterialEmpaque"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoMaterialEmpaque]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoMaterialEmpaque]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ConsumidoVitaminas]"
+                      cachedDataType="numeric"
+                      cachedName="ConsumidoVitaminas"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoVitaminas]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoVitaminas]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ConsumidoMinerales]"
+                      cachedDataType="numeric"
+                      cachedName="ConsumidoMinerales"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoMinerales]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoMinerales]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ConsumidoAditivos]"
+                      cachedDataType="numeric"
+                      cachedName="ConsumidoAditivos"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoAditivos]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoAditivos]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ConsumidoVehiculos]"
+                      cachedDataType="numeric"
+                      cachedName="ConsumidoVehiculos"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoVehiculos]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoVehiculos]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdCodigoCliente"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdCodigoProducto"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoProducto]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Rate]"
+                      cachedDataType="numeric"
+                      cachedName="Rate"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rate]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Rate]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Lote]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Lote"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Lote]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[Canal]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Canal"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Canal]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Canal]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[ClienteFacturado]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="ClienteFacturado"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoClienteFacturado]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ClienteFacturado]" />
+                    <inputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoClienteFacturado]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdCodigoClienteFacturado"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoClienteFacturado]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoClienteFacturado]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[OrdenFabricacion]"
+                      dataType="i4"
+                      name="OrdenFabricacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaOF]"
+                      dataType="dbTimeStamp"
+                      name="FechaOF" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaOFVencimiento]"
+                      dataType="dbTimeStamp"
+                      name="FechaOFVencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCierreReal]"
+                      dataType="dbTimeStamp"
+                      name="FechaCierreReal" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoCliente]"
+                      dataType="wstr"
+                      length="15"
+                      name="CodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreCliente]"
+                      dataType="wstr"
+                      length="100"
+                      name="NombreCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Mezcladora]"
+                      dataType="wstr"
+                      length="20"
+                      name="Mezcladora" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[KGMezcladora]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="KGMezcladora" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dosis]"
+                      dataType="numeric"
+                      name="Dosis"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="50"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Descripcion]"
+                      dataType="wstr"
+                      length="100"
+                      name="Descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[UoM]"
+                      dataType="wstr"
+                      length="100"
+                      name="UoM" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Presentacion]"
+                      dataType="numeric"
+                      name="Presentacion"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MEZCLA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="34"
+                      name="MEZCLA" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ESPECIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="ESPECIE" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ETAPA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="ETAPA" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadPlanificada]"
+                      dataType="numeric"
+                      name="CantidadPlanificada"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadCompletada]"
+                      dataType="numeric"
+                      name="CantidadCompletada"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoMaterialEmpaque]"
+                      dataType="numeric"
+                      name="ConsumidoMaterialEmpaque"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoVitaminas]"
+                      dataType="numeric"
+                      name="ConsumidoVitaminas"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoMinerales]"
+                      dataType="numeric"
+                      name="ConsumidoMinerales"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoAditivos]"
+                      dataType="numeric"
+                      name="ConsumidoAditivos"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ConsumidoVehiculos]"
+                      dataType="numeric"
+                      name="ConsumidoVehiculos"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rate]"
+                      dataType="numeric"
+                      name="Rate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="50"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoClienteFacturado]"
+                      dataType="wstr"
+                      length="15"
+                      name="CodigoClienteFacturado" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoClienteFacturado]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdCodigoClienteFacturado" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen Ordenes Fabricacion"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+*,
+concat(?,a.CodigoCliente)IdCodigoCliente,
+concat(?,a.ClienteFacturado)IdCodigoClienteFacturado,
+concat(?,a.Producto)IdCodigoProducto
+from stg.OrdenesFabricacionDistribuidas a</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter2:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[OrdenFabricacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[OrdenFabricacion]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[OrdenFabricacion]"
+                      name="OrdenFabricacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaOF]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaOF]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaOF]"
+                      name="FechaOF"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaOFVencimiento]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaOFVencimiento]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaOFVencimiento]"
+                      name="FechaOFVencimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaCierreReal]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCierreReal]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[FechaCierreReal]"
+                      name="FechaCierreReal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CodigoCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoCliente]"
+                      length="15"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CodigoCliente]"
+                      name="CodigoCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[NombreCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreCliente]"
+                      length="100"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[NombreCliente]"
+                      name="NombreCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Mezcladora]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Mezcladora]"
+                      length="20"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Mezcladora]"
+                      name="Mezcladora"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[KGMezcladora]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[KGMezcladora]"
+                      length="7"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[KGMezcladora]"
+                      name="KGMezcladora"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Dosis]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Dosis]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Dosis]"
+                      name="Dosis"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Producto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Producto]"
+                      length="50"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Producto]"
+                      name="Producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Descripcion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Descripcion]"
+                      length="100"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Descripcion]"
+                      name="Descripcion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[UoM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[UoM]"
+                      length="100"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[UoM]"
+                      name="UoM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Presentacion]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Presentacion]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Presentacion]"
+                      name="Presentacion"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[MEZCLA]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MEZCLA]"
+                      length="34"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[MEZCLA]"
+                      name="MEZCLA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ESPECIE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ESPECIE]"
+                      length="18"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ESPECIE]"
+                      name="ESPECIE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ETAPA]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ETAPA]"
+                      length="12"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ETAPA]"
+                      name="ETAPA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CantidadPlanificada]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadPlanificada]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CantidadPlanificada]"
+                      name="CantidadPlanificada"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CantidadCompletada]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadCompletada]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[CantidadCompletada]"
+                      name="CantidadCompletada"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoMaterialEmpaque]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoMaterialEmpaque]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoMaterialEmpaque]"
+                      name="ConsumidoMaterialEmpaque"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoVitaminas]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoVitaminas]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoVitaminas]"
+                      name="ConsumidoVitaminas"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoMinerales]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoMinerales]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoMinerales]"
+                      name="ConsumidoMinerales"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoAditivos]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoAditivos]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoAditivos]"
+                      name="ConsumidoAditivos"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoVehiculos]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoVehiculos]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ConsumidoVehiculos]"
+                      name="ConsumidoVehiculos"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      length="4000"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoProducto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      length="4000"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoProducto]"
+                      name="IdCodigoProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Rate]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Rate]"
+                      name="Rate"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      length="50"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      name="Lote"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[DocEntryFacturaOtroCliente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntryFacturaOtroCliente]"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[DocEntryFacturaOtroCliente]"
+                      name="DocEntryFacturaOtroCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ClienteFacturado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ClienteFacturado]"
+                      length="15"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[ClienteFacturado]"
+                      name="ClienteFacturado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoClienteFacturado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoClienteFacturado]"
+                      length="4000"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[IdCodigoClienteFacturado]"
+                      name="IdCodigoClienteFacturado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Canal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Canal]"
+                      length="50"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].Columns[Canal]"
+                      name="Canal"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[OrdenFabricacion]"
+                      dataType="i4"
+                      name="OrdenFabricacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaOF]"
+                      dataType="dbTimeStamp"
+                      name="FechaOF" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaOFVencimiento]"
+                      dataType="dbTimeStamp"
+                      name="FechaOFVencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCierreReal]"
+                      dataType="dbTimeStamp"
+                      name="FechaCierreReal" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoCliente]"
+                      dataType="wstr"
+                      length="15"
+                      name="CodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreCliente]"
+                      dataType="wstr"
+                      length="100"
+                      name="NombreCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Mezcladora]"
+                      dataType="wstr"
+                      length="20"
+                      name="Mezcladora" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[KGMezcladora]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="KGMezcladora" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Dosis]"
+                      dataType="numeric"
+                      name="Dosis"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="50"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Descripcion]"
+                      dataType="wstr"
+                      length="100"
+                      name="Descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[UoM]"
+                      dataType="wstr"
+                      length="100"
+                      name="UoM" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Presentacion]"
+                      dataType="numeric"
+                      name="Presentacion"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MEZCLA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="34"
+                      name="MEZCLA" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ESPECIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="ESPECIE" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ETAPA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="ETAPA" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadPlanificada]"
+                      dataType="numeric"
+                      name="CantidadPlanificada"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadCompletada]"
+                      dataType="numeric"
+                      name="CantidadCompletada"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoMaterialEmpaque]"
+                      dataType="numeric"
+                      name="ConsumidoMaterialEmpaque"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoVitaminas]"
+                      dataType="numeric"
+                      name="ConsumidoVitaminas"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoMinerales]"
+                      dataType="numeric"
+                      name="ConsumidoMinerales"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoAditivos]"
+                      dataType="numeric"
+                      name="ConsumidoAditivos"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ConsumidoVehiculos]"
+                      dataType="numeric"
+                      name="ConsumidoVehiculos"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdCodigoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Rate]"
+                      dataType="numeric"
+                      name="Rate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="50"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntryFacturaOtroCliente]"
+                      dataType="i4"
+                      name="DocEntryFacturaOtroCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ClienteFacturado]"
+                      dataType="wstr"
+                      length="15"
+                      name="ClienteFacturado" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoClienteFacturado]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdCodigoClienteFacturado" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Canal" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[OrdenFabricacion]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[OrdenFabricacion]"
+                      name="OrdenFabricacion" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[DocEntryFacturaOtroCliente]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[DocEntryFacturaOtroCliente]"
+                      name="DocEntryFacturaOtroCliente" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaOF]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaOF]"
+                      name="FechaOF" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaOFVencimiento]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaOFVencimiento]"
+                      name="FechaOFVencimiento" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaCierreReal]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaCierreReal]"
+                      name="FechaCierreReal" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[CodigoCliente]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[CodigoCliente]"
+                      name="CodigoCliente" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ClienteFacturado]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ClienteFacturado]"
+                      name="ClienteFacturado" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[NombreCliente]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[NombreCliente]"
+                      name="NombreCliente" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Mezcladora]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Mezcladora]"
+                      name="Mezcladora" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[KGMezcladora]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[KGMezcladora]"
+                      name="KGMezcladora" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Dosis]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Dosis]"
+                      name="Dosis"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Producto]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Producto]"
+                      name="Producto" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Descripcion]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Descripcion]"
+                      name="Descripcion" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[UoM]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[UoM]"
+                      name="UoM" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Presentacion]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Presentacion]"
+                      name="Presentacion"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[MEZCLA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="34"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[MEZCLA]"
+                      name="MEZCLA" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ESPECIE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ESPECIE]"
+                      name="ESPECIE" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ETAPA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ETAPA]"
+                      name="ETAPA" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[CantidadPlanificada]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[CantidadPlanificada]"
+                      name="CantidadPlanificada"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[CantidadCompletada]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[CantidadCompletada]"
+                      name="CantidadCompletada"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoMaterialEmpaque]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoMaterialEmpaque]"
+                      name="ConsumidoMaterialEmpaque"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoVitaminas]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoVitaminas]"
+                      name="ConsumidoVitaminas"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoMinerales]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoMinerales]"
+                      name="ConsumidoMinerales"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoAditivos]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoAditivos]"
+                      name="ConsumidoAditivos"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoVehiculos]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ConsumidoVehiculos]"
+                      name="ConsumidoVehiculos"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Rate]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Rate]"
+                      name="Rate"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      name="Lote" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[Canal]"
+                      name="Canal" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoClienteFacturado]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoClienteFacturado]"
+                      name="IdCodigoClienteFacturado" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoProducto]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoProducto]"
+                      name="IdCodigoProducto" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW Carga Ordenes de fabricacion.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW limpia Ordenes de fabricacion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{2EB687CA-C894-4475-8BD0-2EAFF0154FB7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW limpia Ordenes de fabricacion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactOrdenesFabricacion;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{94778070-154F-4214-9E4C-7B60F315897B}"
+      DTS:From="Package\DW limpia Ordenes de fabricacion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\DW Carga Ordenes de fabricacion" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="238,42"
+          Id="Package\DW Carga Ordenes de fabricacion"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="238,42"
+          Id="Package\DW limpia Ordenes de fabricacion"
+          TopLeft="176.5,46.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="295.5,88.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-25,74"
+              Start="0,0"
+              End="-25,66.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33"
+                    Point2="0,37"
+                    Point3="-4,37" />
+                  <mssgle:LineSegment
+                    End="-21,37" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21,37"
+                    Point2="-25,37"
+                    Point3="-25,41" />
+                  <mssgle:LineSegment
+                    End="-25,66.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW Carga Ordenes de fabricacion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="224,42"
+          Id="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion"
+          TopLeft="71.5,160.5" />
+        <NodeLayout
+          Size="209,42"
+          Id="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion"
+          TopLeft="119.5,46.5" />
+        <EdgeLayout
+          Id="Package\DW Carga Ordenes de fabricacion.Paths[Salida de origen de OLE DB]"
+          TopLeft="224,88.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-40.5,72"
+              Start="0,0"
+              End="-40.5,64.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32"
+                    Point2="0,36"
+                    Point3="-4,36" />
+                  <mssgle:LineSegment
+                    End="-36.5,36" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-36.5,36"
+                    Point2="-40.5,36"
+                    Point3="-40.5,40" />
+                  <mssgle:LineSegment
+                    End="-40.5,64.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga Ordenes de fabricacion\DW carga Ordenes Fabricacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga Ordenes de fabricacion\Origen Ordenes Fabricacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

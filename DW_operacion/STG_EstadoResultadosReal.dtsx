@@ -1,0 +1,1032 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/24/2020 12:13:32 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{E816626E-5134-4F2B-9AFB-F633CB8A9CC5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_EstadoResultados"
+  DTS:PackageType="5"
+  DTS:VersionBuild="120"
+  DTS:VersionGUID="{64938A80-5BFB-4A24-8AF3-00310AD959AD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2A84E695-58F5-42AA-938F-3CCD61FDC94F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B4871567-8F41-4163-8C37-5AF407B46F6C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8D368270-BE31-4F07-9CB2-57669E5EE7D9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxDate">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C03A9275-478F-4B28-960D-EFFA36D3C789}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MinDate">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Estado Resultados diario a tabla STG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{401A1312-1DA6-4793-ACE3-3C5E4D31521C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Estado Resultados diario a tabla STG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga a tabla STG"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[EstadoResultados]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Cuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Cuenta"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Cuenta]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Nivel_1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_1"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_1]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_1]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Nivel_2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_2"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_2]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_2]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Nivel_3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_3"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_3]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_3]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Nivel_4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_4"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_4]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_4]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Nivel_5]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_5"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_5]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_5]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Monto]"
+                      cachedDataType="numeric"
+                      cachedName="Monto"
+                      cachedPrecision="16"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Monto]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="Fecha"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Fecha]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[CentroCosto]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="CentroCosto"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroCosto]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[CentroCosto]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[NormaReparto]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="NormaReparto"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[NormaReparto]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[NormaReparto]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="i4"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroCosto]"
+                      dataType="wstr"
+                      length="30"
+                      name="CentroCosto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="50"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB].ExternalColumns[NormaReparto]"
+                      dataType="wstr"
+                      length="30"
+                      name="NormaReparto" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera sabana con asientos contables"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">DECLARE @FechaInicial DATE = ?;--'2025-10-01'
+DECLARE @FechaFinal DATE = ?;--'2025-11-15';
+DECLARE @Empresa INT =?;
+
+WITH Movimientos AS (
+    SELECT
+        T1.ProfitCode      AS NormaReparto, --Distribution Rule
+        T1.RefDate         AS Fecha,
+        T2.Segment_0       AS Cuenta,
+        T2.AcctName        AS NombreCuenta,
+        T2.GroupMask       AS TipoCuenta,
+        SUM(T1.Debit - T1.Credit) * -1 AS Monto
+    FROM OJDT T0
+    JOIN JDT1 T1 ON T0.TransId = T1.TransId
+    JOIN OACT T2 ON T2.AcctCode = T1.Account
+    WHERE
+        T1.RefDate BETWEEN @FechaInicial AND @FechaFinal
+        AND T2.GroupMask IN (4,5,6,7,8)
+        AND T2.Postable = 'Y'
+        AND T1.TransType NOT IN (-2,-3)
+    GROUP BY
+        T1.ProfitCode, T1.RefDate, T2.Segment_0, T2.AcctName, T2.GroupMask
+)
+, Prorrateo AS (
+    SELECT
+        T1.PrcCode AS CentroCosto,--Centro Costo
+        T0.NormaReparto,--Norma de reparto
+        T0.Fecha,
+        T0.Cuenta,
+        T0.NombreCuenta,
+        T0.TipoCuenta,
+        T0.Monto * (ISNULL(T1.PrcAmount,1) / ISNULL(T1.OcrTotal,1)) AS MontoFinal
+    FROM Movimientos T0
+    LEFT JOIN OCR1 T1 ON T0.NormaReparto = T1.OcrCode AND (T0.Fecha BETWEEN T1.ValidFrom AND ISNULL(T1.ValidTo,'2099-01-01'))
+)
+, Jerarquia AS (
+    SELECT
+        NormaReparto,
+        CentroCosto,
+        CAST(Fecha AS DATE) AS Fecha,
+        Cuenta,
+        NombreCuenta,
+        TipoCuenta,
+        MontoFinal,
+        LEFT(Cuenta,1)+'00000000000000' AS Nivel1,
+        LEFT(Cuenta,2)  AS Nivel2,
+        LEFT(Cuenta,3)  AS Nivel3,
+        LEFT(Cuenta,5)  AS Nivel4
+        --,Cuenta  AS Nivel5
+    FROM Prorrateo
+)
+
+
+SELECT
+@Empresa AS Empresa,
+    Fecha,
+    NormaReparto,
+    CentroCosto,
+    Cuenta,
+    T1.AcctName AS Nivel_1,
+    T2.AcctName AS Nivel_2,
+    T3.AcctName AS Nivel_3,
+    T4.AcctName AS Nivel_4,
+    NombreCuenta AS  Nivel_5,
+    SUM(MontoFinal) AS Monto
+FROM Jerarquia T0
+LEFT JOIN OACT T1 ON T1.AcctCode = T0.Nivel1
+LEFT JOIN OACT T2 ON T2.AcctCode = T0.Nivel2
+LEFT JOIN OACT T3 ON T3.AcctCode = T0.Nivel3
+LEFT JOIN OACT T4 ON T4.AcctCode = T0.Nivel4
+GROUP BY
+    NormaReparto, CentroCosto, Fecha,Cuenta,
+    T1.AcctName,
+    T2.AcctName,
+    T3.AcctName,
+    T4.AcctName,
+    NombreCuenta</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"0:Input",{C03A9275-478F-4B28-960D-EFFA36D3C789};"1:Input",{8D368270-BE31-4F07-9CB2-57669E5EE7D9};"2:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.34.Agro Importaciones]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[CentroCosto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[CentroCosto]"
+                      length="30"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[CentroCosto]"
+                      name="CentroCosto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      length="50"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_1]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_1]"
+                      name="Nivel_1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_2]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_2]"
+                      name="Nivel_2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_3]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_3]"
+                      name="Nivel_3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_4]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_4]"
+                      name="Nivel_4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_5]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Nivel_5]"
+                      name="Nivel_5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Monto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Monto]"
+                      name="Monto"
+                      precision="16"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[NormaReparto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[NormaReparto]"
+                      length="8"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[NormaReparto]"
+                      name="NormaReparto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[CentroCosto]"
+                      dataType="wstr"
+                      length="8"
+                      name="CentroCosto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="200"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="200"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="200"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="200"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="200"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[NormaReparto]"
+                      dataType="wstr"
+                      length="8"
+                      name="NormaReparto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      dataType="i4"
+                      name="Empresa" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[NormaReparto]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[NormaReparto]"
+                      name="NormaReparto" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[CentroCosto]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[CentroCosto]"
+                      name="CentroCosto" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_1]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_1]"
+                      name="Nivel_1" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_2]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_2]"
+                      name="Nivel_2" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_3]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_3]"
+                      name="Nivel_3" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_4]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_4]"
+                      name="Nivel_4" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_5]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_5]"
+                      name="Nivel_5" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Monto]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[Monto]"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Estado Resultados diario a tabla STG.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Limpia Estado de Resultados"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{FC44D3BA-5565-43A9-9BDA-7C15A1544FE9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Limpia Estado de Resultados"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG_GCA.stg.EstadoResultados" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG selecciona fecha que toca procesar"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{EFC06FC7-32B7-4E3C-A3EA-706C4F0EE23B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG selecciona fecha que toca procesar"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="SELECT&#xA;   CASE &#xA;        WHEN Activo  = 1 THEN Fecha_Inicial &#xA;        ELSE DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()) - 2, 0)-- Retorna 2 meses atras la fecha actual.el 1 del mes&#xA;    END AS Fecha_Inicial,&#xA;    &#xA;    CASE &#xA;        WHEN Activo  = 1 THEN Fecha_Final &#xA;        ELSE GETDATE() -- Retorna Fecha actual&#xA;    END AS Fecha_Final&#xA;FROM Ctr_ActTablas&#xA;WHERE IdEmpresa = ? AND Nombre='EstadoResultados';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial"
+            SQLTask:DtsVariableName="User::FechaInicial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final"
+            SQLTask:DtsVariableName="User::FechaFinal" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG selecciona fechas afectadas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{8112F459-F303-4DF1-9658-0E6D778D9AE1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG selecciona fechas afectadas"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}"
+          SQLTask:SqlStatementSource="DECLARE @FechaInicio DATE = ?;&#xA;DECLARE @FechaFin DATE = ?;&#xA;&#xA; SELECT MIN(RefDate) MinDate, MAX(RefDate) MaxDate  FROM OJDT &#xA; WHERE( UpdateDate between @FechaInicio and @FechaFin) OR (CreateDate between @FechaInicio and @FechaFin)"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="MinDate"
+            SQLTask:DtsVariableName="User::MinDate" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="MaxDate"
+            SQLTask:DtsVariableName="User::MaxDate" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::FechaInicial"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::FechaFinal"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{D2EC59D8-931B-49E8-BA88-269A5631217B}"
+      DTS:From="Package\STG Limpia Estado de Resultados"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\STG selecciona fecha que toca procesar" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{006F642D-67B3-4B77-90A6-15009A67B198}"
+      DTS:From="Package\STG selecciona fecha que toca procesar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 1"
+      DTS:To="Package\STG selecciona fechas afectadas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{9B965842-735F-4E88-84F4-9B13078D6425}"
+      DTS:From="Package\STG selecciona fechas afectadas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 2"
+      DTS:To="Package\Carga Estado Resultados diario a tabla STG" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="283,42"
+          Id="Package\Carga Estado Resultados diario a tabla STG"
+          TopLeft="356.5,342.5" />
+        <NodeLayout
+          Size="236,42"
+          Id="Package\STG Limpia Estado de Resultados"
+          TopLeft="118.5,76.5" />
+        <NodeLayout
+          Size="266,42"
+          Id="Package\STG selecciona fecha que toca procesar"
+          TopLeft="185.5,154.5" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\STG selecciona fechas afectadas"
+          TopLeft="296.5,251.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="236.5,118.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="82,36"
+              Start="0,0"
+              End="82,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14"
+                    Point2="0,18"
+                    Point3="4,18" />
+                  <mssgle:LineSegment
+                    End="78,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="78,18"
+                    Point2="82,18"
+                    Point3="82,22" />
+                  <mssgle:LineSegment
+                    End="82,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+          TopLeft="318.5,196.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="94,55"
+              Start="0,0"
+              End="94,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="90,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="90,27.5"
+                    Point2="94,27.5"
+                    Point3="94,31.5" />
+                  <mssgle:LineSegment
+                    End="94,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+          TopLeft="412.5,293.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="85.5,49"
+              Start="0,0"
+              End="85.5,41.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.5"
+                    Point2="0,24.5"
+                    Point3="4,24.5" />
+                  <mssgle:LineSegment
+                    End="81.5,24.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="81.5,24.5"
+                    Point2="85.5,24.5"
+                    Point3="85.5,28.5" />
+                  <mssgle:LineSegment
+                    End="85.5,41.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Estado Resultados diario a tabla STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="259,42"
+          Id="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables"
+          TopLeft="127.5,69.5" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG"
+          TopLeft="351.5,164.5" />
+        <EdgeLayout
+          Id="Package\Carga Estado Resultados diario a tabla STG.Paths[Salida de origen de OLE DB]"
+          TopLeft="257,111.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="176.5,53"
+              Start="0,0"
+              End="176.5,45.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.5"
+                    Point2="0,26.5"
+                    Point3="4,26.5" />
+                  <mssgle:LineSegment
+                    End="172.5,26.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="172.5,26.5"
+                    Point2="176.5,26.5"
+                    Point3="176.5,30.5" />
+                  <mssgle:LineSegment
+                    End="176.5,45.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Estado Resultados diario a tabla STG\Carga a tabla STG">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Estado Resultados diario a tabla STG\Genera sabana con asientos contables">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,873 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/27/2022 2:13:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{AAC2DD25-7512-40AB-91C3-5AA1916F609C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_ForecastVentasVendedor"
+  DTS:PackageType="5"
+  DTS:VersionBuild="60"
+  DTS:VersionGUID="{BA46B73E-A9E4-45EF-95A0-6BBFC508788C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Archivo de Analista]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{3C01E752-9B5F-4ABE-8906-37BBA202DE2E}"
+      DTS:ObjectName="Archivo de Analista">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Datos\ForecastDNA.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Actualiza ID Sucursal para DNA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{95A78DEE-1BBE-4649-948A-CCDE7798F1C4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualiza ID Sucursal para DNA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="UPDATE STG.ForecastVentasVendedor SET IDSUCURSAL=50&#xA;&#xA;--50 es la sucursal DNA Central" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Carga Forecast Ventas Vendedor XLS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{70CE71B6-F215-44DC-A9CA-97E241187A27}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Forecast Ventas Vendedor XLS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga XLS a STG F"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ForecastVentasVendedor]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[UM]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="UM"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[UM]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[UM]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[Clasificacion]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Clasificacion"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[Clasificacion]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Clasificacion]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[IdSemana]"
+                      cachedDataType="r8"
+                      cachedName="IdSemana"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSemana]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdSemana]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoVendedor]"
+                      cachedDataType="r8"
+                      cachedName="IdCodigoVendedor"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdCodigoVendedor]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedDataType="r8"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[Datekey]"
+                      cachedDataType="r8"
+                      cachedName="Datekey"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Datekey]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[PrecioKG]"
+                      cachedDataType="r8"
+                      cachedName="PrecioKG"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUNI]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[PrecioKG]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[CostoKG]"
+                      cachedDataType="r8"
+                      cachedName="CostoKG"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[CostoUNI]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CostoKG]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[CantidadKG]"
+                      cachedDataType="r8"
+                      cachedName="CantidadKG"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[VolumenProdcuto]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CantidadKG]" />
+                    <inputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].Columns[TXTCodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="TXTCodigoArticulo"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticulo]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[TXTCodigoArticulo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[UM]"
+                      dataType="wstr"
+                      length="20"
+                      name="UM" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[Clasificacion]"
+                      dataType="wstr"
+                      length="50"
+                      name="Clasificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="6"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUNI]"
+                      dataType="numeric"
+                      name="PrecioUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[CostoUNI]"
+                      dataType="numeric"
+                      name="CostoUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[VolumenProdcuto]"
+                      dataType="numeric"
+                      name="VolumenProdcuto"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="wstr"
+                      length="15"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSemana]"
+                      dataType="i4"
+                      name="IdSemana" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS Usuario"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">FrcstDNA$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Archivo de Analista]"
+                  connectionManagerRefId="Package.ConnectionManagers[Archivo de Analista]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Grupo_Articulos]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[Grupo_Articulos]"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Grupo_Articulos]"
+                      name="Grupo_Articulos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[CodigoArticulo]"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CodigoArticulo]"
+                      name="CodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[NombreVendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[NombreVendedor]"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[NombreVendedor]"
+                      name="NombreVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdCodigoVendedor]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[IdCodigoVendedor]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdEmpresa]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[UM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[UM]"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[UM]"
+                      name="UM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Clasificacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[Clasificacion]"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Clasificacion]"
+                      name="Clasificacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[PrecioKG]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[PrecioKG]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[PrecioKG]"
+                      name="PrecioKG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CostoKG]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[CostoKG]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CostoKG]"
+                      name="CostoKG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CantidadKG]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[CantidadKG]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[CantidadKG]"
+                      name="CantidadKG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      name="Datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdSemana]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[IdSemana]"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[IdSemana]"
+                      name="IdSemana"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[TXTCodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[TXTCodigoArticulo]"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].Columns[TXTCodigoArticulo]"
+                      name="TXTCodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[Grupo_Articulos]"
+                      dataType="wstr"
+                      length="255"
+                      name="Grupo_Articulos" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[CodigoArticulo]"
+                      dataType="r8"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[NombreVendedor]"
+                      dataType="wstr"
+                      length="255"
+                      name="NombreVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[IdCodigoVendedor]"
+                      dataType="r8"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[IdEmpresa]"
+                      dataType="r8"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[UM]"
+                      dataType="wstr"
+                      length="255"
+                      name="UM" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[Clasificacion]"
+                      dataType="wstr"
+                      length="255"
+                      name="Clasificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[PrecioKG]"
+                      dataType="r8"
+                      name="PrecioKG" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[CostoKG]"
+                      dataType="r8"
+                      name="CostoKG" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[CantidadKG]"
+                      dataType="r8"
+                      name="CantidadKG" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      dataType="r8"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[IdSemana]"
+                      dataType="r8"
+                      name="IdSemana" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel].ExternalColumns[TXTCodigoArticulo]"
+                      dataType="wstr"
+                      length="255"
+                      name="TXTCodigoArticulo" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[Grupo_Articulos]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[Grupo_Articulos]"
+                      name="Grupo_Articulos" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[CodigoArticulo]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[CodigoArticulo]"
+                      name="CodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[TXTCodigoArticulo]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[TXTCodigoArticulo]"
+                      name="TXTCodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[NombreVendedor]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[NombreVendedor]"
+                      name="NombreVendedor" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[IdCodigoVendedor]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[IdEmpresa]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[UM]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[UM]"
+                      name="UM" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[Clasificacion]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[Clasificacion]"
+                      name="Clasificacion" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[PrecioKG]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[PrecioKG]"
+                      name="PrecioKG" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[CostoKG]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[CostoKG]"
+                      name="CostoKG" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[CantidadKG]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[CantidadKG]"
+                      name="CantidadKG" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      name="Datekey" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[IdSemana]"
+                      dataType="r8"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[IdSemana]"
+                      name="IdSemana" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Forecast Ventas Vendedor XLS.Paths[Salida de origen de Excel]"
+              endId="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario.Outputs[Salida de origen de Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia registros sin fecha"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{a4e2b786-8f51-4446-8705-4b1d21f85b27}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia registros sin fecha"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="Delete from STG.ForecastVentasVendedor where datekey is null" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia STG Forecast Ventas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{16F00960-0779-4F15-ADCB-3155195E5F61}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia STG Forecast Ventas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; Ã‚Â© 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table stg.ForecastVentasVendedor" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B19E52C0-15A7-439B-8CA1-6B37244300E6}"
+      DTS:From="Package\Carga Forecast Ventas Vendedor XLS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Limpia registros sin fecha" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{93149902-5018-41E9-99D2-3B4A6CCA2EAD}"
+      DTS:From="Package\Limpia registros sin fecha"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Actualiza ID Sucursal para DNA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{770B3505-0E7E-4AE9-B30F-0571B1420F41}"
+      DTS:From="Package\Limpia STG Forecast Ventas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga Forecast Ventas Vendedor XLS" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="226,42"
+          Id="Package\Actualiza ID Sucursal para DNA"
+          TopLeft="224.5,427.5" />
+        <NodeLayout
+          Size="254,42"
+          Id="Package\Carga Forecast Ventas Vendedor XLS"
+          TopLeft="206,231" />
+        <NodeLayout
+          Size="199,42"
+          Id="Package\Limpia registros sin fecha"
+          TopLeft="237.5,319.5" />
+        <NodeLayout
+          Size="210,42"
+          Id="Package\Limpia STG Forecast Ventas"
+          TopLeft="240.5,124.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="335,273">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,46.5"
+              Start="0,0"
+              End="0,39">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="337.25,361.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,66"
+              Start="0,0"
+              End="0,58.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,58.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="345.5,166.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-12.5,64.5"
+              Start="0,0"
+              End="-12.5,57">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.25"
+                    Point2="0,32.25"
+                    Point3="-4,32.25" />
+                  <mssgle:LineSegment
+                    End="-8.5,32.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8.5,32.25"
+                    Point2="-12.5,32.25"
+                    Point3="-12.5,36.25" />
+                  <mssgle:LineSegment
+                    End="-12.5,57" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Forecast Ventas Vendedor XLS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="155,42"
+          Id="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario"
+          TopLeft="141.5,22.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F"
+          TopLeft="366.5,159.5" />
+        <EdgeLayout
+          Id="Package\Carga Forecast Ventas Vendedor XLS.Paths[Salida de origen de Excel]"
+          TopLeft="219,64.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="231.5,95"
+              Start="0,0"
+              End="231.5,87.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,43.5"
+                    Point2="0,47.5"
+                    Point3="4,47.5" />
+                  <mssgle:LineSegment
+                    End="227.5,47.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="227.5,47.5"
+                    Point2="231.5,47.5"
+                    Point3="231.5,51.5" />
+                  <mssgle:LineSegment
+                    End="231.5,87.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Forecast Ventas Vendedor XLS\Carga XLS a STG F">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Forecast Ventas Vendedor XLS\Lee XLS Usuario">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

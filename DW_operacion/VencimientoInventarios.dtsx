@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="5/11/2020 5:20:03 AM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="MGABRIELL-LAP" DTS:CreatorName="GCA\manuel.gabriel" DTS:DTSID="{B6E95FA6-8487-465A-99E7-4EA03C20C6E9}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="16.0.521.0" DTS:LocaleID="4106" DTS:ObjectName="VencimientoInventarios" DTS:PackageType="5" DTS:VersionBuild="28" DTS:VersionGUID="{BCAD5F24-3842-4423-BA27-E2F2CD34F2CF}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter DTS:CreationName="" DTS:DataType="3" DTS:DTSID="{E6FF6FEE-9A97-42BC-8F88-0D5DB96DBEF6}" DTS:ObjectName="IdEmpresa">
+      <DTS:Property DTS:DataType="3" DTS:Name="ParameterValue">10</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\DW Carga Vencimiento Inventarios" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Tarea Ejecutar paquete" DTS:DTSID="{362E51D4-1EFF-4116-8714-2F8F30AB9C88}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="DW Carga Vencimiento Inventarios" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_VencimientoInventario.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\STG Carga Vencimiento Inventarios" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{1DC633E8-A4B2-4C46-946C-D1D26A05782B}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="STG Carga Vencimiento Inventarios" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_VencimientoInventario.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{98A05C36-538F-46D1-B2D5-E559A2912BB7}" DTS:From="Package\STG Carga Vencimiento Inventarios" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\DW Carga Vencimiento Inventarios" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="244,42"
+          Id="Package\DW Carga Vencimiento Inventarios"
+          TopLeft="183.5,146.5" />
+        <NodeLayout
+          Size="246,42"
+          Id="Package\STG Carga Vencimiento Inventarios"
+          TopLeft="190.5,53.662303664921" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="313.5,95.662303664921">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8,50.837696335079"
+              Start="0,0"
+              End="-8,43.337696335079">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.4188481675395" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.4188481675395"
+                    Point2="0,25.4188481675395"
+                    Point3="-4,25.4188481675395" />
+                  <mssgle:LineSegment
+                    End="-4,25.4188481675395" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4,25.4188481675395"
+                    Point2="-8,25.4188481675395"
+                    Point3="-8,29.4188481675395" />
+                  <mssgle:LineSegment
+                    End="-8,43.337696335079" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

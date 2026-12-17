@@ -1,0 +1,570 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/5/2020 7:54:45 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{306DE279-CDB2-4D0D-AF99-5296CEEC4292}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{F0F14214-DC5E-46F6-926D-E2489EF5870D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga DimSucursales"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{FCFBFFC1-7AE5-4FC1-94BA-5FE43A9E519A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga DimSucursales"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga DimSucursales\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DimSucursales]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga DimSucursales\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Canal]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Canal"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Canal]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Canal]" />
+                    <inputColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="i4"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Sucursal]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[region]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="region"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Region]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[region]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Sucursal]"
+                      dataType="wstr"
+                      length="100"
+                      name="Sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Region]"
+                      dataType="wstr"
+                      length="50"
+                      name="Region" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga DimSucursales\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga DimSucursales\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga DimSucursales\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga DimSucursales\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[CatalogoSucursales]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select Id, Empresa,Nombre,Canal,IdSucursal, region from stg.CatalogoSucursales</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga DimSucursales\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      length="100"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Canal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Canal]"
+                      length="50"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Canal]"
+                      name="Canal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id]"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id]"
+                      name="Id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[region]"
+                      length="50"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[region]"
+                      name="region"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      dataType="i4"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id]"
+                      dataType="i4"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[region]"
+                      dataType="wstr"
+                      length="50"
+                      name="region" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id]"
+                      dataType="i4"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id]"
+                      name="Id" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      dataType="i4"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Canal]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Canal]"
+                      name="Canal" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[region]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[region]"
+                      name="region" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga DimSucursales.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga DimSucursales\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga DimSucursales\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia DimSucursales"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{9F2384BE-EC4A-49CD-847C-B26DA837887E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia DimSucursales"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="truncate table DimSucursales;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{93B5EBBE-AFA5-4096-B99A-02CD87BC817E}"
+      DTS:From="Package\Limpia DimSucursales"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga DimSucursales" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Carga DimSucursales"
+          TopLeft="93.5,100.5" />
+        <NodeLayout
+          Size="181,42"
+          Id="Package\Limpia DimSucursales"
+          TopLeft="73.5,14.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="164,56.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.5,44"
+              Start="0,0"
+              End="18.5,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18"
+                    Point2="0,22"
+                    Point3="4,22" />
+                  <mssgle:LineSegment
+                    End="14.5,22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.5,22"
+                    Point2="18.5,22"
+                    Point3="18.5,26" />
+                  <mssgle:LineSegment
+                    End="18.5,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga DimSucursales">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168,62"
+          Id="Package\Carga DimSucursales\Destino de OLE DB"
+          TopLeft="224.5,45.5" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga DimSucursales\Origen de OLE DB"
+          TopLeft="5.5,5.5" />
+        <EdgeLayout
+          Id="Package\Carga DimSucursales.Paths[Salida de origen de OLE DB]"
+          TopLeft="169.5,26.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="55,50"
+              Start="0,0"
+              End="47.5,50">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="23.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="23.5,0"
+                    Point2="27.5,0"
+                    Point3="27.5,4" />
+                  <mssgle:LineSegment
+                    End="27.5,46" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.5,46"
+                    Point2="27.5,50"
+                    Point3="31.5,50" />
+                  <mssgle:LineSegment
+                    End="47.5,50" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga DimSucursales\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga DimSucursales\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

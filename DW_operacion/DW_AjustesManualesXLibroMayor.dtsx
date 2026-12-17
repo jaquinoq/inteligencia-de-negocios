@@ -1,0 +1,1245 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:42:12 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{FC9010DB-F94F-4006-856F-4F368F774273}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_AjustesManualesXLibroMayor"
+  DTS:PackageType="5"
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{8862B7AF-D531-4B24-98DB-2A5B9624B005}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{51DECD0F-87AF-45E7-81E5-243C2E6F8C08}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="7">4/28/2020 1:43:44 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4225AB64-0135-4094-BEE8-525ACD9580FF}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="7">4/28/2020 1:43:35 AM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga DW AjustesManualesXLibroMayor"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{72695F07-03D3-4924-B6ED-5252424CB616}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga DW AjustesManualesXLibroMayor"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactAjustesManualesXLibroMayor]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Number]"
+                      cachedDataType="i4"
+                      cachedName="Number"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Number]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Number]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[TransId]"
+                      cachedDataType="i4"
+                      cachedName="TransId"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[TransId]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[TransId]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[CargoAbono]"
+                      cachedDataType="numeric"
+                      cachedName="CargoAbono"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CargoAbono]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CargoAbono]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[YEAR]"
+                      cachedDataType="i4"
+                      cachedName="YEAR"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[YEAR]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[YEAR]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[MONTH]"
+                      cachedDataType="i4"
+                      cachedName="MONTH"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[MONTH]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[MONTH]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[RefDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="RefDate"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[RefDate]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[RefDate]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Account]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Account"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Account]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Account]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ProfitCode]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="ProfitCode"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProfitCode]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ProfitCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FormatCode]"
+                      cachedDataType="wstr"
+                      cachedLength="210"
+                      cachedName="FormatCode"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FormatCode]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FormatCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[AcctName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="AcctName"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[AcctName]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctName]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Cuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Cuenta"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cuenta]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Producto]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Producto"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Producto]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Producto]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdAccount]"
+                      cachedDataType="wstr"
+                      cachedLength="27"
+                      cachedName="IdAccount"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdAccount]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdAccount]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdProfitCode]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="IdProfitCode"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdProfitCode]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdProfitCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdFormatCode]"
+                      cachedDataType="wstr"
+                      cachedLength="222"
+                      cachedName="IdFormatCode"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdFormatCode]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdFormatCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdCuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="IdCuenta"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCuenta]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCuenta]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="IdProducto"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdProducto]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdProducto]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[TransType]"
+                      cachedDataType="i4"
+                      cachedName="TransType"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[TransType]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[TransType]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Referencia1]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Referencia1"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Referencia1]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia1]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Referencia2]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Referencia2"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Referencia2]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia2]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Referencia3]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Referencia3"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Referencia3]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia3]" />
+                    <inputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Memo]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="Memo"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Memo]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Memo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Number]"
+                      dataType="i4"
+                      name="Number" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[TransId]"
+                      dataType="i4"
+                      name="TransId" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CargoAbono]"
+                      dataType="numeric"
+                      name="CargoAbono"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[YEAR]"
+                      dataType="i4"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[MONTH]"
+                      dataType="i4"
+                      name="MONTH" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[RefDate]"
+                      dataType="dbTimeStamp"
+                      name="RefDate" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Account]"
+                      dataType="wstr"
+                      length="15"
+                      name="Account" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProfitCode]"
+                      dataType="wstr"
+                      length="8"
+                      name="ProfitCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FormatCode]"
+                      dataType="wstr"
+                      length="210"
+                      name="FormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[AcctName]"
+                      dataType="wstr"
+                      length="100"
+                      name="AcctName" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="20"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdAccount]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdAccount" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdProfitCode]"
+                      dataType="wstr"
+                      length="20"
+                      name="IdProfitCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdFormatCode]"
+                      dataType="wstr"
+                      length="222"
+                      name="IdFormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="32"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdProducto]"
+                      dataType="wstr"
+                      length="32"
+                      name="IdProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[TransType]"
+                      dataType="i4"
+                      name="TransType" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Referencia1]"
+                      dataType="wstr"
+                      length="50"
+                      name="Referencia1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Referencia2]"
+                      dataType="wstr"
+                      length="50"
+                      name="Referencia2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Referencia3]"
+                      dataType="wstr"
+                      length="50"
+                      name="Referencia3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Memo]"
+                      dataType="wstr"
+                      length="500"
+                      name="Memo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[INV1]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">DECLARE @empresa VARCHAR(3);
+SET @empresa = ?;
+
+SELECT 
+	* 
+	,CONCAT(@empresa,'')IdEmpresa
+	,CONCAT(@empresa,ACCOUNT)IdAccount
+	,CONCAT(@empresa,ProfitCode)IdProfitCode
+	,ISNULL((SELECT IdSucursal FROM DW_GCA..DimCatalogoSucursales WHERE TipoReferencia='NormasReparto' AND CodigoReferenciaSAP=CONCAT(@empresa,ProfitCode)),0)IdSucursal
+	,CONCAT(@empresa,FormatCode)IdFormatCode
+	,CONCAT(@empresa,Cuenta)IdCuenta
+	,CONCAT(@empresa,Producto)IdProducto
+
+FROM 
+	STG_GCA.STG.AjustesManualesXLibroMayor</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"ParÃ¡metro0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Number]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Number]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Number]"
+                      name="Number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[TransId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[TransId]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[TransId]"
+                      name="TransId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CargoAbono]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CargoAbono]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CargoAbono]"
+                      name="CargoAbono"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[YEAR]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[YEAR]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[YEAR]"
+                      name="YEAR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[MONTH]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[MONTH]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[MONTH]"
+                      name="MONTH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[RefDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[RefDate]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[RefDate]"
+                      name="RefDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Account]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Account]"
+                      length="15"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Account]"
+                      name="Account"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ProfitCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ProfitCode]"
+                      length="8"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ProfitCode]"
+                      name="ProfitCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FormatCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FormatCode]"
+                      length="210"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FormatCode]"
+                      name="FormatCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctName]"
+                      length="100"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctName]"
+                      name="AcctName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      length="20"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Producto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Producto]"
+                      length="20"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Producto]"
+                      name="Producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdAccount]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdAccount]"
+                      length="27"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdAccount]"
+                      name="IdAccount"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdProfitCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdProfitCode]"
+                      length="20"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdProfitCode]"
+                      name="IdProfitCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdFormatCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdFormatCode]"
+                      length="222"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdFormatCode]"
+                      name="IdFormatCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCuenta]"
+                      length="32"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCuenta]"
+                      name="IdCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdProducto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdProducto]"
+                      length="32"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdProducto]"
+                      name="IdProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[TransType]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[TransType]"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[TransType]"
+                      name="TransType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Referencia1]"
+                      length="50"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia1]"
+                      name="Referencia1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Referencia2]"
+                      length="50"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia2]"
+                      name="Referencia2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Referencia3]"
+                      length="50"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Referencia3]"
+                      name="Referencia3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Memo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Memo]"
+                      length="500"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Memo]"
+                      name="Memo"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Number]"
+                      dataType="i4"
+                      name="Number" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[TransId]"
+                      dataType="i4"
+                      name="TransId" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CargoAbono]"
+                      dataType="numeric"
+                      name="CargoAbono"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[YEAR]"
+                      dataType="i4"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[MONTH]"
+                      dataType="i4"
+                      name="MONTH" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[RefDate]"
+                      dataType="dbTimeStamp"
+                      name="RefDate" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Account]"
+                      dataType="wstr"
+                      length="15"
+                      name="Account" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ProfitCode]"
+                      dataType="wstr"
+                      length="8"
+                      name="ProfitCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FormatCode]"
+                      dataType="wstr"
+                      length="210"
+                      name="FormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctName]"
+                      dataType="wstr"
+                      length="100"
+                      name="AcctName" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="20"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdAccount]"
+                      dataType="wstr"
+                      length="18"
+                      name="IdAccount" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdProfitCode]"
+                      dataType="wstr"
+                      length="11"
+                      name="IdProfitCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdFormatCode]"
+                      dataType="wstr"
+                      length="213"
+                      name="IdFormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="23"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdProducto]"
+                      dataType="wstr"
+                      length="23"
+                      name="IdProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[TransType]"
+                      dataType="i4"
+                      name="TransType" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Referencia1]"
+                      dataType="wstr"
+                      length="50"
+                      name="Referencia1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Referencia2]"
+                      dataType="wstr"
+                      length="50"
+                      name="Referencia2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Referencia3]"
+                      dataType="wstr"
+                      length="50"
+                      name="Referencia3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Memo]"
+                      dataType="wstr"
+                      length="500"
+                      name="Memo" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Number]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Number]"
+                      name="Number" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[TransId]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[TransId]"
+                      name="TransId" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CargoAbono]"
+                      dataType="numeric"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CargoAbono]"
+                      name="CargoAbono"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[YEAR]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[YEAR]"
+                      name="YEAR" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[MONTH]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[MONTH]"
+                      name="MONTH" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[RefDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[RefDate]"
+                      name="RefDate" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Account]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Account]"
+                      name="Account" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ProfitCode]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ProfitCode]"
+                      name="ProfitCode" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FormatCode]"
+                      dataType="wstr"
+                      length="210"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FormatCode]"
+                      name="FormatCode" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[AcctName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[AcctName]"
+                      name="AcctName" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Producto]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Producto]"
+                      name="Producto" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[TransType]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[TransType]"
+                      name="TransType" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Referencia1]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Referencia1]"
+                      name="Referencia1" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Referencia2]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Referencia2]"
+                      name="Referencia2" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Referencia3]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Referencia3]"
+                      name="Referencia3" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Memo]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Memo]"
+                      name="Memo" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdAccount]"
+                      dataType="wstr"
+                      length="18"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdAccount]"
+                      name="IdAccount" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdProfitCode]"
+                      dataType="wstr"
+                      length="11"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdProfitCode]"
+                      name="IdProfitCode" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdFormatCode]"
+                      dataType="wstr"
+                      length="213"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdFormatCode]"
+                      name="IdFormatCode" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCuenta]"
+                      dataType="wstr"
+                      length="23"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCuenta]"
+                      name="IdCuenta" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdProducto]"
+                      dataType="wstr"
+                      length="23"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdProducto]"
+                      name="IdProducto" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga DW AjustesManualesXLibroMayor.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW Limpia AjustesManualesXLibroMayor"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{D1046F53-1FC7-493C-A9F9-2D80EC2AA69A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Limpia AjustesManualesXLibroMayor"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM DW_GCA.dbo.FactAjustesManualesXLibroMayor WHERE IDEMPRESA=? AND RefDate BETWEEN ? AND ? ;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::FechaInicial"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::FechaFinal"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW selecciona fecha"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{ec576b7a-36d4-4beb-a107-067a1bfd8915}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW selecciona fecha"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="select Fecha_Inicial, Fecha_Final from Ctr_ActTablas&#xA; where IdEmpresa = ?  and Nombre='OJDT';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial"
+            SQLTask:DtsVariableName="User::FechaInicial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final"
+            SQLTask:DtsVariableName="User::FechaFinal" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{7BFB6D20-801B-477A-AF51-AEE728603DB3}"
+      DTS:From="Package\DW Limpia AjustesManualesXLibroMayor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Carga DW AjustesManualesXLibroMayor" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{97119552-468D-432B-89E9-B770FE36505D}"
+      DTS:From="Package\DW selecciona fecha"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n"
+      DTS:To="Package\DW Limpia AjustesManualesXLibroMayor" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta secciÃ³n CDATA contiene la informaciÃ³n de diseÃ±o del paquete. Esta secciÃ³n incluye informaciÃ³n como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta secciÃ³n y comete un error, puede eliminarlo. -->
+<!--El paquete podrÃ¡ cargarse normalmente, pero se perderÃ¡ la informaciÃ³n de diseÃ±o anterior y el diseÃ±ador reorganizarÃ¡ los elementos automÃ¡ticamente en la superficie de diseÃ±o.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecuciÃ³n.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="266,42"
+          Id="Package\Carga DW AjustesManualesXLibroMayor"
+          TopLeft="55,190" />
+        <NodeLayout
+          Size="270,42"
+          Id="Package\DW Limpia AjustesManualesXLibroMayor"
+          TopLeft="49,101" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="186,143">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47"
+              Start="0,0"
+              End="0,39.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176,42"
+          Id="Package\DW selecciona fecha"
+          TopLeft="98,21" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n]"
+          TopLeft="185,63">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga DW AjustesManualesXLibroMayor">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB"
+          TopLeft="55.5,35.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB"
+          TopLeft="56.5,146.5" />
+        <EdgeLayout
+          Id="Package\Carga DW AjustesManualesXLibroMayor.Paths[Salida de origen de OLE DB]"
+          TopLeft="140.5,77.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69"
+              Start="0,0"
+              End="0,61.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga DW AjustesManualesXLibroMayor\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga DW AjustesManualesXLibroMayor\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

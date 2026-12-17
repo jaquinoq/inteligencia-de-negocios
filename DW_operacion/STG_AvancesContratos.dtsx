@@ -1,0 +1,1387 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/24/2020 7:49:42 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{7ECDCC78-F156-4841-A76B-5C45D16B70D3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_AvancesContratos"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{E08BE38E-B649-48DD-8D9F-01BC50170435}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Limpia Avances"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{5604ED59-A0A8-4B8F-B25B-C265EFB8A251}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia Avances"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="Truncate table stg.AvancesContratos;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia DetalleAvancesBO"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{e58f0722-b5cd-4fbd-9569-b4b54e4fd9fb}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia DetalleAvancesBO"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="Truncate table stg.DetalleAvanceContratosBO;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG DetalleAvancesBO"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{4d33095d-5f39-4781-898e-0f3eb1ffdf3b}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG DetalleAvancesBO"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG DetalleAvancesBO\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[DetalleAvanceContratosBO]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Id_contrato]"
+                      cachedDataType="i4"
+                      cachedName="Id_contrato"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_contrato]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Id_cotizacion]"
+                      cachedDataType="i4"
+                      cachedName="Id_cotizacion"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_cotizacion]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_cotizacion]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Codigo_empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Codigo_empresa"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Codigo_empresa]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo_empresa]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Tipo_contrato]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Tipo_contrato"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_contrato]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_contrato]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Estado_contrato]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="Estado_contrato"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado_contrato]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Estado_contrato]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Id_producto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Id_producto"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_producto]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_producto]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Precio_Q]"
+                      cachedDataType="numeric"
+                      cachedName="Precio_Q"
+                      cachedPrecision="38"
+                      cachedScale="8"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Precio_Q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Precio_Q]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Ensacado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="Ensacado"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ensacado]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ensacado]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Flete]"
+                      cachedDataType="numeric"
+                      cachedName="Flete"
+                      cachedPrecision="37"
+                      cachedScale="20"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Flete]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Cantidad_q]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad_q"
+                      cachedPrecision="38"
+                      cachedScale="15"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad_q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cantidad_q]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Despachado_q]"
+                      cachedDataType="numeric"
+                      cachedName="Despachado_q"
+                      cachedPrecision="38"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Despachado_q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Despachado_q]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Saldo_q]"
+                      cachedDataType="numeric"
+                      cachedName="Saldo_q"
+                      cachedPrecision="38"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo_q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo_q]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Fecha_inicio]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha_inicio"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_inicio]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_inicio]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Fecha_vencimiento]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha_vencimiento"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_vencimiento]" />
+                    <inputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Vendedor]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="Vendedor"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Vendedor]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Vendedor]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_contrato]"
+                      dataType="i4"
+                      name="Id_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_cotizacion]"
+                      dataType="i4"
+                      name="Id_cotizacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Codigo_empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Tipo_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="Estado_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Precio_Q]"
+                      dataType="numeric"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="Ensacado" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete]"
+                      dataType="numeric"
+                      name="Flete"
+                      precision="37"
+                      scale="20" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad_q]"
+                      dataType="numeric"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Despachado_q]"
+                      dataType="numeric"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo_q]"
+                      dataType="numeric"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_inicio" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_vencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Vendedor" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG DetalleAvancesBO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG DetalleAvancesBO\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG DetalleAvancesBO\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from GCABI.[dbo].[EXCEL_AGRO_DETALLE_CONTRATOS]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{18EE193B-A85D-4CF1-BA97-CB724061438B}:invalid"
+                  connectionManagerRefId="{18EE193B-A85D-4CF1-BA97-CB724061438B}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_contrato]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]"
+                      name="Id_contrato"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_cotizacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_cotizacion]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_cotizacion]"
+                      name="Id_cotizacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="150"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Codigo_empresa]"
+                      length="30"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo_empresa]"
+                      name="Codigo_empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_contrato]"
+                      length="50"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_contrato]"
+                      name="Tipo_contrato"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado_contrato]"
+                      length="12"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Estado_contrato]"
+                      name="Estado_contrato"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_producto]"
+                      length="50"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_producto]"
+                      name="Id_producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Precio_Q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Precio_Q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Precio_Q]"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Ensacado]"
+                      length="2"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ensacado]"
+                      name="Ensacado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Flete]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Flete]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Flete]"
+                      name="Flete"
+                      precision="37"
+                      scale="20"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cantidad_q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad_q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cantidad_q]"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Despachado_q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Despachado_q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Despachado_q]"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo_q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo_q]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo_q]"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_inicio]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_inicio]"
+                      name="Fecha_inicio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      name="Fecha_vencimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Vendedor]"
+                      length="150"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Vendedor]"
+                      name="Vendedor"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_contrato]"
+                      dataType="i4"
+                      name="Id_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_cotizacion]"
+                      dataType="i4"
+                      name="Id_cotizacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Codigo_empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Tipo_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="Estado_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Precio_Q]"
+                      dataType="numeric"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="Ensacado" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Flete]"
+                      dataType="numeric"
+                      name="Flete"
+                      precision="37"
+                      scale="20" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad_q]"
+                      dataType="numeric"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Despachado_q]"
+                      dataType="numeric"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo_q]"
+                      dataType="numeric"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_inicio" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_vencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Vendedor" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_contrato]"
+                      dataType="i4"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_contrato]"
+                      name="Id_contrato" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_cotizacion]"
+                      dataType="i4"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_cotizacion]"
+                      name="Id_cotizacion" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Codigo_empresa]"
+                      name="Codigo_empresa" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Tipo_contrato]"
+                      name="Tipo_contrato" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Estado_contrato]"
+                      name="Estado_contrato" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_producto]"
+                      name="Id_producto" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Precio_Q]"
+                      dataType="numeric"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Precio_Q]"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Ensacado]"
+                      name="Ensacado" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Flete]"
+                      dataType="numeric"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Flete]"
+                      name="Flete"
+                      precision="37"
+                      scale="20" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad_q]"
+                      dataType="numeric"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad_q]"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Despachado_q]"
+                      dataType="numeric"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Despachado_q]"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Saldo_q]"
+                      dataType="numeric"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Saldo_q]"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_inicio]"
+                      name="Fecha_inicio" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      name="Fecha_vencimiento" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Vendedor]"
+                      name="Vendedor" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG DetalleAvancesBO.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG DetalleAvancesBO\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG DetalleAvancesBO\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG IdVendedorContratos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{742381A9-4B12-4C69-9AE1-ABCE7F411984}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG IdVendedorContratos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG IdVendedorContratos\Destino de OLE DB 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[IdContratosAgro]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Id_contrato]"
+                      cachedDataType="i4"
+                      cachedName="Id_contrato"
+                      externalMetadataColumnId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_contrato]"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]" />
+                    <inputColumn
+                      refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Id_ventas_SAP]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Id_ventas_SAP"
+                      externalMetadataColumnId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_Ventas_SAP]"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_ventas_SAP]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_contrato]"
+                      dataType="i4"
+                      name="Id_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_Ventas_SAP]"
+                      dataType="i4"
+                      name="Id_Ventas_SAP" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG IdVendedorContratos\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select  
+Id_contrato,
+b.Id_ventas_SAP
+from sysagro..vista_avance_contratos a
+inner join sysagro..Cotizaciones b on a.Id_cotizacion=b.Id_cotizacion</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG IdVendedorContratos\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{18EE193B-A85D-4CF1-BA97-CB724061438B}:invalid"
+                  connectionManagerRefId="{18EE193B-A85D-4CF1-BA97-CB724061438B}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_contrato]"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]"
+                      name="Id_contrato"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_ventas_SAP]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_ventas_SAP]"
+                      length="50"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_ventas_SAP]"
+                      name="Id_ventas_SAP"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_contrato]"
+                      dataType="i4"
+                      name="Id_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_ventas_SAP]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id_ventas_SAP" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_contrato]"
+                      dataType="i4"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_contrato]"
+                      name="Id_contrato" />
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_ventas_SAP]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_ventas_SAP]"
+                      name="Id_ventas_SAP" />
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG IdVendedorContratos.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG IdVendedorContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG IdVendedorContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{CD712A62-0353-41BF-842E-192D078FF975}"
+      DTS:From="Package\Limpia Avances"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\STG IdVendedorContratos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{3C10900E-F271-4C58-9F06-D4D6E65BBDB0}"
+      DTS:From="Package\STG IdVendedorContratos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 1"
+      DTS:To="Package\Limpia DetalleAvancesBO" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{E03BA3DE-D749-4BF0-9A8B-7F119A0971A6}"
+      DTS:From="Package\Limpia DetalleAvancesBO"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 2"
+      DTS:To="Package\STG DetalleAvancesBO" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,42"
+          Id="Package\Limpia Avances"
+          TopLeft="51.5,15.5" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Limpia DetalleAvancesBO"
+          TopLeft="40.5,193.5" />
+        <NodeLayout
+          Size="187,42"
+          Id="Package\STG DetalleAvancesBO"
+          TopLeft="33.5,289.5" />
+        <NodeLayout
+          Size="202,42"
+          Id="Package\STG IdVendedorContratos"
+          TopLeft="33.5,101.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="131,57.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44"
+              Start="0,0"
+              End="0,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+          TopLeft="137,143.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50"
+              Start="0,0"
+              End="0,42.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+          TopLeft="139.5,235.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-12.5,54"
+              Start="0,0"
+              End="-12.5,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23"
+                    Point2="0,27"
+                    Point3="-4,27" />
+                  <mssgle:LineSegment
+                    End="-8.5,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8.5,27"
+                    Point2="-12.5,27"
+                    Point3="-12.5,31" />
+                  <mssgle:LineSegment
+                    End="-12.5,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\STG DetalleAvancesBO">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\STG DetalleAvancesBO\Origen de OLE DB"
+          TopLeft="188.5,47.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\STG DetalleAvancesBO\Destino de OLE DB"
+          TopLeft="190.5,149.5" />
+        <EdgeLayout
+          Id="Package\STG DetalleAvancesBO.Paths[Salida de origen de OLE DB]"
+          TopLeft="272.5,89.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG DetalleAvancesBO\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG DetalleAvancesBO\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\STG IdVendedorContratos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\STG IdVendedorContratos\Origen de OLE DB"
+          TopLeft="86.5,45.5" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\STG IdVendedorContratos\Destino de OLE DB 1"
+          TopLeft="364.5,113.5" />
+        <EdgeLayout
+          Id="Package\STG IdVendedorContratos.Paths[Salida de origen de OLE DB]"
+          TopLeft="168.5,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="284.5,26"
+              Start="0,0"
+              End="284.5,18.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9"
+                    Point2="0,13"
+                    Point3="4,13" />
+                  <mssgle:LineSegment
+                    End="280.5,13" />
+                  <mssgle:CubicBezierSegment
+                    Point1="280.5,13"
+                    Point2="284.5,13"
+                    Point3="284.5,17" />
+                  <mssgle:LineSegment
+                    End="284.5,18.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG IdVendedorContratos\Destino de OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG IdVendedorContratos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

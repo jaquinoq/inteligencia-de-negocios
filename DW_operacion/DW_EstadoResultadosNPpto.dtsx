@@ -1,0 +1,1054 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:44:18 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{32E293C8-A4F2-42AA-B5F2-2FD6AB6FD545}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_EstadoResultadosNPpto"
+  DTS:PackageType="5"
+  DTS:VersionBuild="123"
+  DTS:VersionGUID="{3307A334-A5FA-4C39-AB27-EB866A2655EC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B2A3D137-551C-4676-AD51-C7907B6C0748}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Anio">
+      <DTS:VariableValue
+        DTS:DataType="3">2025</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FAD66531-5B02-4288-9672-3C75E7FD39B1}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="8">2025-12-31</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{501983AD-8D1B-4C77-931F-EFD5FF7CB5E6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="8">2025-01-01</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{07A48A3C-F198-40BC-AB91-F5CC1FFCDD60}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Fecha_Final2">
+      <DTS:VariableValue
+        DTS:DataType="7">12/31/2025 11:00:00 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{46B4C36C-ED83-4B4B-8DEB-A632A442A488}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Fecha_Inicial2">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/2025 1:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C5AD8780-0392-4090-82E6-082E80DC4A77}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxDate1">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:13:37 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B4396B96-82E0-4A32-B480-4A89EA55847A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MinDate1">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:13:26 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Limpia FactEstadoResultadosPpto"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{C7D3C5F1-CD2E-4D69-9F3E-15131F99276A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Limpia FactEstadoResultadosPpto"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM FactEstadoResultadosPpto WHERE IdEmpresa=? and year(datekey)&gt;=?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::Anio"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW selecciona Anio del Ppto en STG"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{984B167B-5308-4DA2-A957-693ED2D7C260}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW selecciona Anio del Ppto en STG"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="SELECT&#xA;   CASE &#xA;        WHEN Activo = 1 THEN YEAR(Fecha_Inicial) &#xA;        ELSE (SELECT MAX(YEAR(datekey))Anio FROM stg.EstadoResultadosPpto)&#xA;    END AS Anio    &#xA;FROM Ctr_ActTablas&#xA;WHERE IdEmpresa = ? AND Nombre='EstadoResultados';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Anio"
+            SQLTask:DtsVariableName="User::Anio" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_Carga ER Presupuestado"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{d26be39a-fd9c-4bec-9bde-2b9f42a53d17}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_Carga ER Presupuestado"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW_Carga ER Presupuestado\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactEstadoResultadosPpto]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="IdCuenta"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_1"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_1]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_1]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_2"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_2]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_2]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_3"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_3]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_3]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_4"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_4]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_4]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_5]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_5"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_5]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_5]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_6]"
+                      cachedDataType="wstr"
+                      cachedLength="308"
+                      cachedName="Nivel_6"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_6]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_6]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_7]"
+                      cachedDataType="wstr"
+                      cachedLength="308"
+                      cachedName="Nivel_7"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_7]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_7]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Monto]"
+                      cachedDataType="numeric"
+                      cachedName="Monto"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Monto]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]" />
+                    <inputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="dbDate"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="30"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_6]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_7]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_7" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="dbDate"
+                      name="DateKey" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW_Carga ER Presupuestado\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">-- Parámetro mapeado desde SSIS
+DECLARE @Empresa INT = ?;
+
+-- ==========================================
+--Aquí dejamos los CAST para que SSIS entienda el tamaño de las columnas
+--  Ventas
+SELECT 
+    CAST(CONCAT(@Empresa, cuenta) AS NVARCHAR(30)) AS IdCuenta,
+    @Empresa AS IdEmpresa, 
+    ISNULL(IdSucursal,(-1 * @Empresa)) AS IdSucursal,
+    CAST('Resultado del ejercicio' AS NVARCHAR(255)) AS Nivel_1,
+    CAST('Utilidad Bruta' AS NVARCHAR(255)) AS Nivel_2,
+    CAST('Ventas' AS NVARCHAR(255)) AS Nivel_3,
+    CAST(ISNULL(Nivel_2,'') AS NVARCHAR(255)) AS Nivel_4,
+    CAST(ISNULL(Nivel_3,'') AS NVARCHAR(255)) AS Nivel_5,
+    CAST(ISNULL(Nivel_4,'') AS NVARCHAR(255)) AS Nivel_6,
+    CAST(ISNULL(Nivel_5,'') + ' (' + Cuenta + ')' AS NVARCHAR(255)) AS Nivel_7,
+    CAST(SUM(monto) AS DECIMAL(19,6)) AS Monto,
+    datekey AS DateKey
+FROM stg.EstadoResultadosPpto
+WHERE Nivel_1 = 'Ingresos'
+GROUP BY IdSucursal, nivel_2, nivel_3, nivel_4, nivel_5, cuenta, datekey
+
+UNION ALL
+
+-- Costos 
+--  (Sin CAST de texto, el motor SQL lo hereda automáticamente del bloque de arriba)
+SELECT 
+    CAST(CONCAT(@Empresa, cuenta) AS NVARCHAR(30)),
+    @Empresa, 
+    ISNULL(IdSucursal,(-1 * @Empresa)) AS IdSucursal,
+    'Resultado del ejercicio',
+    'Utilidad Bruta',
+    'Costo',
+    'Costos',
+    ISNULL(Nivel_2,''),
+    ISNULL(Nivel_3,''),
+    ISNULL(Nivel_5,'') + ' (' + Cuenta + ')',
+    CAST(SUM(monto)  AS DECIMAL(19,6)),
+    datekey
+FROM stg.EstadoResultadosPpto
+WHERE Nivel_1 = 'Costo de Ventas' AND (Nivel_5 != 'Almacenamiento' OR Nivel_5 IS NULL)
+GROUP BY IdSucursal, nivel_2, nivel_3, nivel_4, nivel_5, cuenta, datekey
+
+UNION ALL
+
+-- Gastos Administración
+SELECT 
+    CAST(CONCAT(@Empresa, cuenta) AS NVARCHAR(30)),
+    @Empresa, 
+    ISNULL(IdSucursal,(-1 * @Empresa)) AS IdSucursal,
+    'Resultado del ejercicio',
+    'Gastos de Admin',
+    ISNULL(Nivel_2,''),
+    ISNULL(Nivel_3,''),
+    ISNULL(Nivel_4,''),
+    ISNULL(Nivel_5,'') + ' (' + Cuenta + ')',
+    '',
+    CAST(SUM(monto) AS DECIMAL(19,6)),
+    datekey
+FROM stg.EstadoResultadosPpto
+WHERE Nivel_1 = 'Gastos' AND Nivel_2 = 'GASTOS DE ADMINISTRACIÓN'
+GROUP BY IdSucursal, nivel_2, nivel_3, nivel_4, nivel_5, cuenta, datekey
+
+UNION ALL
+
+-- Gastos Operación
+SELECT 
+    CAST(CONCAT(@Empresa, cuenta) AS NVARCHAR(30)),
+    @Empresa, 
+    ISNULL(IdSucursal,(-1 * @Empresa)) AS IdSucursal,
+    'Resultado del ejercicio',
+    'Gastos de Operación',
+    ISNULL(Nivel_2,''),
+    ISNULL(Nivel_3,''),
+    ISNULL(Nivel_4,''),
+    ISNULL(Nivel_5,'') + ' (' + Cuenta + ')',
+    '',
+    CAST(SUM(monto) AS DECIMAL(19,6)),
+    datekey
+FROM stg.EstadoResultadosPpto
+WHERE Nivel_1 = 'Gastos' AND Nivel_2 = 'GASTOS DE OPERACIÓN'
+GROUP BY IdSucursal, nivel_2, nivel_3, nivel_4, nivel_5, cuenta, datekey
+
+UNION ALL
+
+-- Gastos Ventas
+SELECT 
+    CAST(CONCAT(@Empresa, cuenta) AS NVARCHAR(30)),
+    @Empresa, 
+    ISNULL(IdSucursal,(-1 * @Empresa)) AS IdSucursal,
+    'Resultado del ejercicio',
+    'Gastos de Venta',
+    ISNULL(Nivel_2,''),
+    ISNULL(Nivel_3,''),
+    ISNULL(Nivel_4,''),
+    ISNULL(Nivel_5,'') + ' (' + Cuenta + ')',
+    '',
+    CAST(SUM(monto)  AS DECIMAL(19,6)),
+    datekey
+FROM stg.EstadoResultadosPpto
+WHERE Nivel_1 = 'Gastos' AND Nivel_2 = 'GASTOS DE VENTAS'
+GROUP BY IdSucursal, nivel_2, nivel_3, nivel_4, nivel_5, cuenta, datekey
+
+UNION ALL
+
+-- Otros Gastos
+SELECT 
+    CAST(CONCAT(@Empresa, cuenta) AS NVARCHAR(30)),
+    @Empresa, 
+    ISNULL(IdSucursal,(-1 * @Empresa)) AS IdSucursal,
+    'Resultado del ejercicio',
+    'Otros Gastos',
+    ISNULL(Nivel_2,''),
+    ISNULL(Nivel_3,''),
+    ISNULL(Nivel_4,''),
+    ISNULL(Nivel_5,'') + ' (' + Cuenta + ')',
+    '',
+    CAST(SUM(monto) AS DECIMAL(19,6)),
+    datekey
+FROM stg.EstadoResultadosPpto
+WHERE Nivel_1 = 'Otros Gastos' AND (nivel_5 != 'Intereses sobre Préstamos' OR nivel_5 IS NULL)
+GROUP BY IdSucursal, nivel_2, nivel_3, nivel_4, nivel_5, cuenta, datekey
+
+UNION ALL
+
+-- Otros Ingresos
+SELECT 
+    CAST(CONCAT(@Empresa, cuenta) AS NVARCHAR(30)),
+    @Empresa, 
+    ISNULL(IdSucursal,(-1 * @Empresa)) AS IdSucursal,
+    'Resultado del ejercicio',
+    'Otros Ingresos',
+    ISNULL(Nivel_2,''),
+    ISNULL(Nivel_3,''),
+    ISNULL(Nivel_4,''),
+    ISNULL(Nivel_5,'') + ' (' + Cuenta + ')',
+    '',
+    CAST(SUM(monto) AS DECIMAL(19,6)),
+    datekey
+FROM stg.EstadoResultadosPpto
+WHERE Nivel_1 = 'Otros Ingresos'
+GROUP BY IdSucursal, nivel_2, nivel_3, nivel_4, nivel_5, cuenta, datekey;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      length="30"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      name="IdCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSucursal]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_1]"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_1]"
+                      name="Nivel_1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_2]"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_2]"
+                      name="Nivel_2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_3]"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_3]"
+                      name="Nivel_3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_4]"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_4]"
+                      name="Nivel_4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_5]"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_5]"
+                      name="Nivel_5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_6]"
+                      length="308"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_6]"
+                      name="Nivel_6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_7]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_7]"
+                      length="308"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_7]"
+                      name="Nivel_7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Monto]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]"
+                      name="Monto"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="30"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_6]"
+                      dataType="wstr"
+                      length="308"
+                      name="Nivel_6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_7]"
+                      dataType="wstr"
+                      length="308"
+                      name="Nivel_7" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      dataType="dbDate"
+                      name="DateKey" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      name="IdCuenta" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_1]"
+                      name="Nivel_1" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_2]"
+                      name="Nivel_2" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_3]"
+                      name="Nivel_3" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_4]"
+                      name="Nivel_4" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_5]"
+                      name="Nivel_5" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_6]"
+                      dataType="wstr"
+                      length="308"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_6]"
+                      name="Nivel_6" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_7]"
+                      dataType="wstr"
+                      length="308"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_7]"
+                      name="Nivel_7" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Monto]"
+                      dataType="numeric"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Monto]"
+                      name="Monto"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      dataType="dbDate"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW_Carga ER Presupuestado.Paths[OLE DB Source Output]"
+              endId="Package\DW_Carga ER Presupuestado\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DW_Carga ER Presupuestado\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E448A68B-3853-4E9D-B4D2-59B7D6447B99}"
+      DTS:From="Package\DW Limpia FactEstadoResultadosPpto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DW_Carga ER Presupuestado" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{4AA6F0B3-8EDF-4F70-9832-25BFA33139F5}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[$Project::IdEmpresa] != 10"
+      DTS:From="Package\DW selecciona Anio del Ppto en STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 3"
+      DTS:To="Package\DW Limpia FactEstadoResultadosPpto" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="257,42"
+          Id="Package\DW Limpia FactEstadoResultadosPpto"
+          TopLeft="211.611111111111,192.055555555556" />
+        <NodeLayout
+          Size="250,42"
+          Id="Package\DW selecciona Anio del Ppto en STG"
+          TopLeft="210.833333333333,95.5" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\DW_Carga ER Presupuestado"
+          TopLeft="233.111111111111,292.722222222222" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="340.861111111111,234.055555555556">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,58.6666666666667"
+              Start="0,0"
+              End="0,51.1666666666667">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.1666666666667" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 3]"
+          TopLeft="337.972222222222,137.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,54.555555555556"
+              Start="0,0"
+              End="0,47.055555555556">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.055555555556" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,15.527777777778,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Para EstadoResultados AgroImportacioens&#xA;se debe cargar por excel&#xA;proceso esta proyecto &quot;Carga presupuesto&quot;"
+          ParentId="Package"
+          Size="259,65"
+          Id="99ad7060-3271-4e5e-9dd7-7c8c6152c57c"
+          TopLeft="516.833333333333,130.722222222222">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FFFF0000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW_Carga ER Presupuestado">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DW_Carga ER Presupuestado\OLE DB Destination"
+          TopLeft="303,208" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DW_Carga ER Presupuestado\OLE DB Source"
+          TopLeft="242,74" />
+        <EdgeLayout
+          Id="Package\DW_Carga ER Presupuestado.Paths[OLE DB Source Output]"
+          TopLeft="317,116">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="71.5,92"
+              Start="0,0"
+              End="71.5,84.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,42"
+                    Point2="0,46"
+                    Point3="4,46" />
+                  <mssgle:LineSegment
+                    End="67.5,46" />
+                  <mssgle:CubicBezierSegment
+                    Point1="67.5,46"
+                    Point2="71.5,46"
+                    Point3="71.5,50" />
+                  <mssgle:LineSegment
+                    End="71.5,84.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_Carga ER Presupuestado\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

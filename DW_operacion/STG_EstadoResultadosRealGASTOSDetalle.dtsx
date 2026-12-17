@@ -1,0 +1,1036 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/24/2020 12:13:32 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{223B5C07-8B66-4D19-B796-5F32190AC948}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_EstadoResultadosRealGASTOSDetalle"
+  DTS:PackageType="5"
+  DTS:VersionBuild="114"
+  DTS:VersionGUID="{80DDED52-4C1A-452F-8C18-DEAC60CC4FBC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3A66BD9E-A727-4E87-87E5-FA6211F70158}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D5158459-BF5E-4FA1-A8CE-C250EB37E901}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FF398DC1-A8C9-4410-8951-0A451DC8BB28}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxDate">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1378FEBA-E6A4-4267-BCE1-5DF02D2492DE}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MinDate">
+      <DTS:VariableValue
+        DTS:DataType="7">12:00:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Estado Resultados | Gastos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{C1CEFA8A-1EDA-4F41-B1B8-9E3EBED4E1DC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Estado Resultados | Gastos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[EstadoResultadosGASTOSDetalle]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[DateKey]"
+                      cachedDataType="dbDate"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Monto]"
+                      cachedDataType="numeric"
+                      cachedName="Monto"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Monto]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[CuentaAnalitica]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CuentaAnalitica"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CuentaAnalitica]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Nivel1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel1"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_1]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel1]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Nivel2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel2"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_2]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel2]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Nivel3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel3"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_3]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel3]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Nivel4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel4"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_4]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel4]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Nivel5]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel5"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_5]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel5]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ContraPartida]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="ContraPartida"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ContraAct]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ContraPartida]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[CentroCosto]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="CentroCosto"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroCosto]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CentroCosto]" />
+                    <inputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[NormaReparto]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="NormaReparto"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[NormaReparto]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[NormaReparto]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroCosto]"
+                      dataType="wstr"
+                      length="30"
+                      name="CentroCosto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="50"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ContraAct]"
+                      dataType="wstr"
+                      length="50"
+                      name="ContraAct" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[NormaReparto]"
+                      dataType="wstr"
+                      length="30"
+                      name="NormaReparto" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">/*==============================
+  1. VARIABLES 
+==============================*/
+DECLARE 
+    @FechaI DATE = ?,
+    @FechaF DATE = ?,
+    @empresa INT = ?;
+
+/*==============================
+  2. CTEs: CATALOGO DE CUENTAS, MOVIMIENTOS Y PRORRATEO
+==============================*/
+WITH CatalogoCuentas AS (
+    SELECT
+        T0.Segment_0 AS Cta,
+        T4.AcctName AS Nivel1,
+        T3.AcctName AS Nivel2,
+        T2.AcctName AS Nivel3,
+        T1.AcctName AS Nivel4,
+        T0.AcctName AS Nivel5
+    FROM OACT T0
+    LEFT JOIN OACT T1 ON T1.AcctCode = LEFT(T0.Segment_0, 5)
+    LEFT JOIN OACT T2 ON T2.AcctCode = LEFT(T0.Segment_0, 3)
+    LEFT JOIN OACT T3 ON T3.AcctCode = LEFT(T0.Segment_0, 2)
+    LEFT JOIN OACT T4 ON T4.AcctCode = CAST(T0.GroupMask AS nvarchar(1)) + '00000000000000'
+    WHERE T0.GroupMask = 6 AND T0.Segment_0 &lt;&gt; ''
+),
+Movimientos AS (
+    -- movimientos contables de gastos
+    SELECT
+        ISNULL(T1.ProfitCode, '') AS NormaReparto,--Norma de reparto
+        T1.ContraAct,--ContraPartida
+        T1.RefDate AS DateKey,
+        T2.GroupMask AS Caj,
+        T2.Segment_0 AS Cta,
+        T2.AcctName AS Des,
+        YEAR(T1.RefDate) AS Ano,
+        MONTH(T1.RefDate) AS Mes,
+        SUM(T1.Debit - T1.Credit) * -1 AS Monto
+    FROM OJDT T0
+    INNER JOIN JDT1 T1 ON T0.TransId = T1.TransId
+    INNER JOIN OACT T2 ON T2.AcctCode = T1.Account
+    WHERE T1.RefDate BETWEEN @FechaI AND @FechaF
+        AND T2.GroupMask = 6
+        AND T2.Postable = 'Y'
+        AND T1.TransType NOT IN (-2, -3)
+    GROUP BY T1.ProfitCode, T1.ContraAct, T1.RefDate,
+        T2.GroupMask, T2.Segment_0, T2.AcctName
+),
+Prorrateo AS (
+    -- Prorrateo por norma de reparto (Centro de Costo)
+    SELECT
+        T1.PrcCode AS CentroCosto,--Centro Costo
+        T0.NormaReparto,
+        T0.ContraAct,
+        T0.DateKey,
+        CASE T0.Caj
+            WHEN 4 THEN 1
+            WHEN 5 THEN 3
+            WHEN 6 THEN 5
+            WHEN 7 THEN 7
+            WHEN 8 THEN 8
+        END AS Ord,
+        T0.Cta,
+        T0.Ano,
+        T0.Mes,
+        T0.Monto * ISNULL(T1.PrcAmount / NULLIF(T1.OcrTotal, 0), 1) AS MontoDistribuido
+    FROM Movimientos T0
+    LEFT JOIN OCR1 T1 ON T0.NormaReparto = T1.OcrCode
+        AND (T0.DateKey BETWEEN T1.ValidFrom AND ISNULL(T1.ValidTo, '2099-01-01'))
+)
+/*==============================
+  3. RESULTADO FINAL
+==============================*/
+SELECT
+    @empresa AS IdEmpresa,
+    T0.DateKey,
+    T0.CentroCosto,
+    CAST(T0.NormaReparto AS nvarchar(30)) AS NormaReparto,
+    CAST(T0.ContraAct AS nvarchar(30)) AS ContraPartida,
+    CAST(T0.Cta AS nvarchar(50)) AS CuentaAnalitica,
+    CAST(T1.Nivel1 AS nvarchar(255)) AS Nivel1,
+    CAST(T1.Nivel2 AS nvarchar(255)) AS Nivel2,
+    CAST(T1.Nivel3 AS nvarchar(255)) AS Nivel3,
+    CAST(T1.Nivel4 AS nvarchar(255)) AS Nivel4,
+    CAST(T1.Nivel5 AS nvarchar(255)) AS Nivel5,
+    SUM(T0.MontoDistribuido) AS Monto
+FROM Prorrateo T0
+INNER JOIN CatalogoCuentas T1 ON CAST(T1.Cta AS varchar(7)) = CAST(T0.Cta AS varchar(7))
+GROUP BY
+    T0.DateKey,
+    T0.NormaReparto,
+    T0.ContraAct,
+    T0.Cta,
+    T1.Nivel1,
+    T1.Nivel2,
+    T1.Nivel3,
+    T1.Nivel4,
+    T1.Nivel5,
+    T0.CentroCosto;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"0:Input",{1378FEBA-E6A4-4267-BCE1-5DF02D2492DE};"1:Input",{FF398DC1-A8C9-4410-8951-0A451DC8BB28};"2:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.34.Agro Importaciones]"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="8000"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DateKey]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CentroCosto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CentroCosto]"
+                      length="30"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CentroCosto]"
+                      name="CentroCosto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Monto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto]"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Monto]"
+                      name="Monto"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CuentaAnalitica]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CuentaAnalitica]"
+                      length="50"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CuentaAnalitica]"
+                      name="CuentaAnalitica"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel1]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel1]"
+                      name="Nivel1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel2]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel2]"
+                      name="Nivel2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel3]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel3]"
+                      name="Nivel3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel5]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel5]"
+                      name="Nivel5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel4]"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nivel4]"
+                      name="Nivel4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[NormaReparto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[NormaReparto]"
+                      length="30"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[NormaReparto]"
+                      name="NormaReparto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ContraPartida]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ContraPartida]"
+                      length="30"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ContraPartida]"
+                      name="ContraPartida"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DateKey]"
+                      dataType="dbTimeStamp"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CentroCosto]"
+                      dataType="wstr"
+                      length="8"
+                      name="CentroCosto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CuentaAnalitica]"
+                      dataType="wstr"
+                      length="50"
+                      name="CuentaAnalitica" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel4" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel5]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel5" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[NormaReparto]"
+                      dataType="wstr"
+                      length="30"
+                      name="NormaReparto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ContraPartida]"
+                      dataType="wstr"
+                      length="30"
+                      name="ContraPartida" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DateKey]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CentroCosto]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CentroCosto]"
+                      name="CentroCosto" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[NormaReparto]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[NormaReparto]"
+                      name="NormaReparto" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ContraPartida]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ContraPartida]"
+                      name="ContraPartida" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Monto]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Monto]"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CuentaAnalitica]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CuentaAnalitica]"
+                      name="CuentaAnalitica" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel1]"
+                      name="Nivel1" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel2]"
+                      name="Nivel2" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel3]"
+                      name="Nivel3" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel5]"
+                      name="Nivel5" />
+                    <outputColumn
+                      refId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nivel4]"
+                      name="Nivel4" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Estado Resultados | Gastos.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga Estado Resultados | Gastos\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga Estado Resultados | Gastos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Limpia Estado de Resultados"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{E91E7613-FF73-4B85-869D-65ECA1570560}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Limpia Estado de Resultados"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.[EstadoResultadosGASTOSDetalle]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG selecciona fecha que toca procesar"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{E965D57A-6BBE-43CF-86BE-1E7066F5C5F4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG selecciona fecha que toca procesar"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="SELECT&#xA;   CASE &#xA;        WHEN Activo  = 1 THEN Fecha_Inicial &#xA;        ELSE DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()) - 2, 0)-- Retorna 2 meses atras la fecha actual.el 1 del mes&#xA;    END AS Fecha_Inicial,&#xA;    &#xA;    CASE &#xA;        WHEN Activo  = 1 THEN Fecha_Final &#xA;        ELSE GETDATE() -- Retorna Fecha actual&#xA;    END AS Fecha_Final&#xA;FROM Ctr_ActTablas&#xA;WHERE IdEmpresa = ? AND Nombre='OJDT';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial"
+            SQLTask:DtsVariableName="User::FechaInicial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final"
+            SQLTask:DtsVariableName="User::FechaFinal" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG selecciona fechas afectadas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{862B6ECD-B552-42D2-AA45-C802514BB7C9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG selecciona fechas afectadas"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}"
+          SQLTask:SqlStatementSource="DECLARE @FechaInicio DATE = ?;&#xA;DECLARE @FechaFin DATE = ?;&#xA;&#xA; SELECT MIN(RefDate) MinDate, MAX(RefDate) MaxDate  FROM OJDT &#xA; WHERE( UpdateDate between @FechaInicio and @FechaFin) OR (CreateDate between @FechaInicio and @FechaFin)&#xA;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="MinDate"
+            SQLTask:DtsVariableName="User::MinDate" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="MaxDate"
+            SQLTask:DtsVariableName="User::MaxDate" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::FechaInicial"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::FechaFinal"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{FE158643-AC47-417C-BB98-E6432DFA1524}"
+      DTS:From="Package\STG selecciona fechas afectadas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Carga Estado Resultados | Gastos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{AAE0DADE-6D1F-4A01-A56C-CEA011EA52F9}"
+      DTS:From="Package\STG Limpia Estado de Resultados"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\STG selecciona fecha que toca procesar" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{42718BE0-9C8D-4EC5-8985-37062A8B048D}"
+      DTS:From="Package\STG selecciona fecha que toca procesar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n 1"
+      DTS:To="Package\STG selecciona fechas afectadas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="238,42"
+          Id="Package\Carga Estado Resultados | Gastos"
+          TopLeft="152.5,284.5" />
+        <NodeLayout
+          Size="236,42"
+          Id="Package\STG Limpia Estado de Resultados"
+          TopLeft="145.5,27.5" />
+        <NodeLayout
+          Size="266,42"
+          Id="Package\STG selecciona fecha que toca procesar"
+          TopLeft="134.5,118.5" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\STG selecciona fechas afectadas"
+          TopLeft="152.5,201.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="270,243.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41"
+              Start="0,0"
+              End="0,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="265.5,69.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49"
+              Start="0,0"
+              End="0,41.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n 1]"
+          TopLeft="268,160.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41"
+              Start="0,0"
+              End="0,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Estado Resultados | Gastos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga Estado Resultados | Gastos\Origen de OLE DB"
+          TopLeft="165.5,69.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga Estado Resultados | Gastos\Destino de OLE DB"
+          TopLeft="167.5,164.5" />
+        <EdgeLayout
+          Id="Package\Carga Estado Resultados | Gastos.Paths[Salida de origen de OLE DB]"
+          TopLeft="249.5,111.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53"
+              Start="0,0"
+              End="0,45.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Estado Resultados | Gastos\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Estado Resultados | Gastos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,826 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:refId="Package" DTS:CreationDate="12/12/2022 10:08:32 PM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="MGABRIELL-LAP" DTS:CreatorName="GCA\manuel.gabriel" DTS:DTSID="{4435E861-78A5-47A6-9D4C-69D8E6975692}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="16.0.521.0" DTS:LocaleID="4106" DTS:ObjectName="Package1" DTS:PackageType="5" DTS:VersionBuild="1" DTS:VersionGUID="{892CDEC7-928D-4DC2-9A37-C8963D28189C}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Excel Connection Manager]" DTS:CreationName="EXCEL" DTS:DTSID="{CF254DF7-E1CF-430C-943D-B339EB3069B4}" DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectRetryCount="0" DTS:ConnectRetryInterval="0" DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Tesoreria - Creditos documentados.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Excel Connection Manager 1]" DTS:CreationName="EXCEL" DTS:DTSID="{82CE6B46-990F-4B17-8F47-2CF90678CEE7}" DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectRetryCount="0" DTS:ConnectRetryInterval="0" DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Tesoreria - morosidad cartera.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Excel Connection Manager 2]" DTS:CreationName="EXCEL" DTS:DTSID="{83E05638-E551-4E4E-A897-AD26C9B80281}" DTS:ObjectName="Excel Connection Manager 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectRetryCount="0" DTS:ConnectRetryInterval="0" DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Tesoreria - recuperacion cartera.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Excel Connection Manager 3]" DTS:CreationName="EXCEL" DTS:DTSID="{B17BEEBB-C539-4F75-A16B-D30472364BD4}" DTS:ObjectName="Excel Connection Manager 3">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectRetryCount="0" DTS:ConnectRetryInterval="0" DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Tesoreria - Utilizacion de lineas.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\Carga Tablas Tesoreria" DTS:CreationName="Microsoft.Pipeline" DTS:Description="Tarea Flujo de datos" DTS:DTSID="{7C3C4A81-86B5-463C-8060-B160CDDEF0A7}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Carga Tablas Tesoreria" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Carga Tablas Tesoreria\Carga creditos documentados" componentClassID="Microsoft.OLEDBDestination" contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4" description="Destino de OLE DB" name="Carga creditos documentados" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">[stg].[TesoreriaCreditosDocumentados]</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.Int32" description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadOptions">
+                </property>
+                <property dataType="System.Int32" description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Connections[OleDbConnection]" connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external" connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB]" errorOrTruncationOperation="Insertar" errorRowDisposition="FailComponent" hasSideEffects="true" name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[Empresa]" cachedDataType="wstr" cachedLength="255" cachedName="Empresa" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[datekey]" cachedDataType="date" cachedName="datekey" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[datekey]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[Documentado]" cachedDataType="r8" cachedName="Documentado" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoDocumentado]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Documentado]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[Firma]" cachedDataType="r8" cachedName="Firma" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoFirma]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Firma]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[Analisis]" cachedDataType="r8" cachedName="Analisis" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoAnalisis]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Analisis]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[Papeleria]" cachedDataType="r8" cachedName="Papeleria" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoPapeleria]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Papeleria]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[Vigente]" cachedDataType="r8" cachedName="Vigente" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoVigente]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Vigente]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].Columns[Total]" cachedDataType="cy" cachedName="Total" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoTotal]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Total]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" dataType="wstr" length="200" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" dataType="dbDate" name="datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoDocumentado]" dataType="numeric" name="montoDocumentado" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoFirma]" dataType="numeric" name="montoFirma" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoAnalisis]" dataType="numeric" name="montoAnalisis" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoPapeleria]" dataType="numeric" name="montoPapeleria" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoVigente]" dataType="numeric" name="montoVigente" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB].ExternalColumns[montoTotal]" dataType="numeric" name="montoTotal" precision="19" scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Outputs[Salida de error de destino de OLE DB]" exclusionGroup="1" isErrorOut="true" name="Salida de error de destino de OLE DB" synchronousInputId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos" componentClassID="Microsoft.OLEDBDestination" contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4" description="Destino de OLE DB" name="Carga morosidad saldos" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">[stg].[TesoreriaMorosidadCartera]</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.Int32" description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadOptions">
+                </property>
+                <property dataType="System.Int32" description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Connections[OleDbConnection]" connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external" connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB]" errorOrTruncationOperation="Insertar" errorRowDisposition="FailComponent" hasSideEffects="true" name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[Empresa]" cachedDataType="wstr" cachedLength="255" cachedName="Empresa" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[datekey]" cachedDataType="date" cachedName="datekey" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[datekey]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[Corriente]" cachedDataType="r8" cachedName="Corriente" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[corriente]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Corriente]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[Total]" cachedDataType="r8" cachedName="Total" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[total]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Total]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[De 1 a 5 dÃ­as]" cachedDataType="r8" cachedName="De 1 a 5 dÃ­as" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De1A5]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 1 a 5 dÃ­as]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[De 6 a 30 dÃ­as]" cachedDataType="r8" cachedName="De 6 a 30 dÃ­as" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De6A30]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 6 a 30 dÃ­as]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[De 31 a 60 dÃ­as]" cachedDataType="r8" cachedName="De 31 a 60 dÃ­as" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De31A60]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 31 a 60 dÃ­as]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[De 61 a 90 dÃ­as ]" cachedDataType="r8" cachedName="De 61 a 90 dÃ­as " externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De61A90]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 61 a 90 dÃ­as ]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].Columns[MÃ¡s de 91 dÃ­as ]" cachedDataType="r8" cachedName="MÃ¡s de 91 dÃ­as " externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Mas91]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[MÃ¡s de 91 dÃ­as ]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" dataType="wstr" length="200" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" dataType="dbDate" name="datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[corriente]" dataType="numeric" name="corriente" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De1A5]" dataType="numeric" name="De1A5" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De6A30]" dataType="numeric" name="De6A30" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De31A60]" dataType="numeric" name="De31A60" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[De61A90]" dataType="numeric" name="De61A90" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Mas91]" dataType="numeric" name="Mas91" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB].ExternalColumns[total]" dataType="numeric" name="total" precision="19" scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Outputs[Salida de error de destino de OLE DB]" exclusionGroup="1" isErrorOut="true" name="Salida de error de destino de OLE DB" synchronousInputId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera" componentClassID="Microsoft.OLEDBDestination" contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4" description="Destino de OLE DB" name="Carga recuperaciÃ³n cartera" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">[stg].[TesoreriaRecuperacionCartera]</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.Int32" description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadOptions">
+                </property>
+                <property dataType="System.Int32" description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Connections[OleDbConnection]" connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external" connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB]" errorOrTruncationOperation="Insertar" errorRowDisposition="FailComponent" hasSideEffects="true" name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].Columns[Empresa]" cachedDataType="wstr" cachedLength="255" cachedName="Empresa" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].Columns[Datekey]" cachedDataType="date" cachedName="Datekey" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[Datekey]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].Columns[CARTERA PROYECTADA]" cachedDataType="r8" cachedName="CARTERA PROYECTADA" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[carteraProyectado]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA PROYECTADA]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].Columns[PROYECCION VENTAS CONTADO]" cachedDataType="r8" cachedName="PROYECCION VENTAS CONTADO" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[contadoProyectado]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[PROYECCION VENTAS CONTADO]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].Columns[CARTERA]" cachedDataType="r8" cachedName="CARTERA" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[carteraReal]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].Columns[CONTADO]" cachedDataType="r8" cachedName="CONTADO" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[contadoReal]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CONTADO]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" dataType="wstr" length="200" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" dataType="dbDate" name="datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[carteraProyectado]" dataType="numeric" name="carteraProyectado" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[contadoProyectado]" dataType="numeric" name="contadoProyectado" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[carteraReal]" dataType="numeric" name="carteraReal" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB].ExternalColumns[contadoReal]" dataType="numeric" name="contadoReal" precision="19" scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Outputs[Salida de error de destino de OLE DB]" exclusionGroup="1" isErrorOut="true" name="Salida de error de destino de OLE DB" synchronousInputId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas" componentClassID="Microsoft.OLEDBDestination" contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4" description="Destino de OLE DB" name="Carga utilizacion lineas" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">[stg].[TesoreriaUtilizacionLineas]</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.Int32" description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadOptions">
+                </property>
+                <property dataType="System.Int32" description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida." name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Connections[OleDbConnection]" connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external" connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB]" errorOrTruncationOperation="Insertar" errorRowDisposition="FailComponent" hasSideEffects="true" name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].Columns[Empresa]" cachedDataType="wstr" cachedLength="255" cachedName="Empresa" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].Columns[Datekey]" cachedDataType="date" cachedName="Datekey" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[Datekey]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].Columns[DesembolsoProyectado]" cachedDataType="r8" cachedName="DesembolsoProyectado" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[desembolsoProyectado]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[DesembolsoProyectado]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].Columns[AmortizacionProyectado]" cachedDataType="r8" cachedName="AmortizacionProyectado" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[amortizacionProyectado]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[AmortizacionProyectado]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].Columns[DesembolsoReal]" cachedDataType="r8" cachedName="DesembolsoReal" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[desembolsoReal]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[DesembolsoReal]" />
+                    <inputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].Columns[AmortizacionReal]" cachedDataType="r8" cachedName="AmortizacionReal" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[amortizacionReal]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[AmortizacionReal]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]" dataType="wstr" length="200" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]" dataType="dbDate" name="datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[desembolsoProyectado]" dataType="numeric" name="desembolsoProyectado" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[amortizacionProyectado]" dataType="numeric" name="amortizacionProyectado" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[desembolsoReal]" dataType="numeric" name="desembolsoReal" precision="19" scale="6" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB].ExternalColumns[amortizacionReal]" dataType="numeric" name="amortizacionReal" precision="19" scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Outputs[Salida de error de destino de OLE DB]" exclusionGroup="1" isErrorOut="true" name="Salida de error de destino de OLE DB" synchronousInputId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Carga Tablas Tesoreria\Lee creditos documentados" componentClassID="Microsoft.ExcelSource" contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1" description="Origen de Excel" name="Lee creditos documentados" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">CreditosDocumentados$</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.String" description="Variable que contiene el comando SQL para ejecutar." name="SqlCommandVariable">
+                </property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">0</property>
+                <property dataType="System.String" description="La asignaciÃ³n de parÃ¡metros del comando SQL a variables." name="ParameterMapping">
+                </property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]" connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel]" name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Empresa]" dataType="wstr" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Empresa]" name="Empresa" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[datekey]" dataType="date" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[datekey]" name="datekey" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Documentado]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Documentado]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Documentado]" name="Documentado" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Firma]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Firma]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Firma]" name="Firma" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Analisis]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Analisis]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Analisis]" name="Analisis" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Papeleria]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Papeleria]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Papeleria]" name="Papeleria" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Vigente]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Vigente]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Vigente]" name="Vigente" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Total]" dataType="cy" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Total]" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].Columns[Total]" name="Total" truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" dataType="wstr" length="255" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[datekey]" dataType="date" name="datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Documentado]" dataType="r8" name="Documentado" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Firma]" dataType="r8" name="Firma" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Analisis]" dataType="r8" name="Analisis" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Papeleria]" dataType="r8" name="Papeleria" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Vigente]" dataType="r8" name="Vigente" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel].ExternalColumns[Total]" dataType="cy" name="Total" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel]" isErrorOut="true" name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Empresa]" dataType="wstr" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Empresa]" name="Empresa" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[datekey]" dataType="date" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[datekey]" name="datekey" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Documentado]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Documentado]" name="Documentado" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Firma]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Firma]" name="Firma" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Analisis]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Analisis]" name="Analisis" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Papeleria]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Papeleria]" name="Papeleria" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Vigente]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Vigente]" name="Vigente" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Total]" dataType="cy" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[Total]" name="Total" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos" componentClassID="Microsoft.ExcelSource" contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1" description="Origen de Excel" name="Lee morosidad saldos" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">MorosidadSaldos$</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.String" description="Variable que contiene el comando SQL para ejecutar." name="SqlCommandVariable">
+                </property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">0</property>
+                <property dataType="System.String" description="La asignaciÃ³n de parÃ¡metros del comando SQL a variables." name="ParameterMapping">
+                </property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 1]" connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 1]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel]" name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Empresa]" dataType="wstr" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Empresa]" name="Empresa" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[datekey]" dataType="date" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[datekey]" name="datekey" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Corriente]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[Corriente]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Corriente]" name="Corriente" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 1 a 5 dÃ­as]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 1 a 5 dÃ­as]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 1 a 5 dÃ­as]" name="De 1 a 5 dÃ­as" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 6 a 30 dÃ­as]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 6 a 30 dÃ­as]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 6 a 30 dÃ­as]" name="De 6 a 30 dÃ­as" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 31 a 60 dÃ­as]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 31 a 60 dÃ­as]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 31 a 60 dÃ­as]" name="De 31 a 60 dÃ­as" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 61 a 90 dÃ­as ]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 61 a 90 dÃ­as ]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[De 61 a 90 dÃ­as ]" name="De 61 a 90 dÃ­as " truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[MÃ¡s de 91 dÃ­as ]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[MÃ¡s de 91 dÃ­as ]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[MÃ¡s de 91 dÃ­as ]" name="MÃ¡s de 91 dÃ­as " truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Total]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[Total]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[Total]" name="Total" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[F10]" dataType="date" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[F10]" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].Columns[F10]" name="F10" truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" dataType="wstr" length="255" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[datekey]" dataType="date" name="datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[Corriente]" dataType="r8" name="Corriente" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 1 a 5 dÃ­as]" dataType="r8" name="De 1 a 5 dÃ­as" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 6 a 30 dÃ­as]" dataType="r8" name="De 6 a 30 dÃ­as" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 31 a 60 dÃ­as]" dataType="r8" name="De 31 a 60 dÃ­as" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[De 61 a 90 dÃ­as ]" dataType="r8" name="De 61 a 90 dÃ­as " />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[MÃ¡s de 91 dÃ­as ]" dataType="r8" name="MÃ¡s de 91 dÃ­as " />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[Total]" dataType="r8" name="Total" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel].ExternalColumns[F10]" dataType="date" name="F10" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel]" isErrorOut="true" name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[Empresa]" dataType="wstr" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[Empresa]" name="Empresa" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[datekey]" dataType="date" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[datekey]" name="datekey" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[Corriente]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[Corriente]" name="Corriente" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 1 a 5 dÃ­as]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 1 a 5 dÃ­as]" name="De 1 a 5 dÃ­as" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 6 a 30 dÃ­as]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 6 a 30 dÃ­as]" name="De 6 a 30 dÃ­as" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 31 a 60 dÃ­as]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 31 a 60 dÃ­as]" name="De 31 a 60 dÃ­as" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 61 a 90 dÃ­as ]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[De 61 a 90 dÃ­as ]" name="De 61 a 90 dÃ­as " />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[MÃ¡s de 91 dÃ­as ]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[MÃ¡s de 91 dÃ­as ]" name="MÃ¡s de 91 dÃ­as " />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[Total]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[Total]" name="Total" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[F10]" dataType="date" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[F10]" name="F10" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera" componentClassID="Microsoft.ExcelSource" contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1" description="Origen de Excel" name="Lee recuperaciÃ³n cartera" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">RecuperacionCartera$</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.String" description="Variable que contiene el comando SQL para ejecutar." name="SqlCommandVariable">
+                </property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">0</property>
+                <property dataType="System.String" description="La asignaciÃ³n de parÃ¡metros del comando SQL a variables." name="ParameterMapping">
+                </property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 2]" connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 2]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel]" name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[Empresa]" dataType="wstr" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[Empresa]" name="Empresa" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[Datekey]" dataType="date" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[Datekey]" name="Datekey" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA PROYECTADA]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CARTERA PROYECTADA]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA PROYECTADA]" name="CARTERA PROYECTADA" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[PROYECCION VENTAS CONTADO]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[PROYECCION VENTAS CONTADO]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[PROYECCION VENTAS CONTADO]" name="PROYECCION VENTAS CONTADO" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[TOTAL]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[TOTAL]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[TOTAL]" name="TOTAL" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CARTERA]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA]" name="CARTERA" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CONTADO]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CONTADO]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CONTADO]" name="CONTADO" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[TOTAL1]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[TOTAL1]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[TOTAL1]" name="TOTAL1" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA %]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CARTERA %]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CARTERA %]" name="CARTERA %" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CONTADO %]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CONTADO %]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[CONTADO %]" name="CONTADO %" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[TOTAL2]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[TOTAL2]" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].Columns[TOTAL2]" name="TOTAL2" truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" dataType="wstr" length="255" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]" dataType="date" name="Datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CARTERA PROYECTADA]" dataType="r8" name="CARTERA PROYECTADA" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[PROYECCION VENTAS CONTADO]" dataType="r8" name="PROYECCION VENTAS CONTADO" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[TOTAL]" dataType="r8" name="TOTAL" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CARTERA]" dataType="r8" name="CARTERA" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CONTADO]" dataType="r8" name="CONTADO" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[TOTAL1]" dataType="r8" name="TOTAL1" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CARTERA %]" dataType="r8" name="CARTERA %" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[CONTADO %]" dataType="r8" name="CONTADO %" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel].ExternalColumns[TOTAL2]" dataType="r8" name="TOTAL2" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel]" isErrorOut="true" name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[Empresa]" dataType="wstr" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[Empresa]" name="Empresa" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[Datekey]" dataType="date" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[Datekey]" name="Datekey" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CARTERA PROYECTADA]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CARTERA PROYECTADA]" name="CARTERA PROYECTADA" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[PROYECCION VENTAS CONTADO]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[PROYECCION VENTAS CONTADO]" name="PROYECCION VENTAS CONTADO" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[TOTAL]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[TOTAL]" name="TOTAL" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CARTERA]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CARTERA]" name="CARTERA" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CONTADO]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CONTADO]" name="CONTADO" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[TOTAL1]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[TOTAL1]" name="TOTAL1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CARTERA %]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CARTERA %]" name="CARTERA %" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CONTADO %]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[CONTADO %]" name="CONTADO %" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[TOTAL2]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[TOTAL2]" name="TOTAL2" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas" componentClassID="Microsoft.ExcelSource" contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1" description="Origen de Excel" name="Lee utilizacion lineas" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Int32" description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowset">UsoLineas$</property>
+                <property dataType="System.String" description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas." name="OpenRowsetVariable">
+                </property>
+                <property dataType="System.String" description="Comando SQL para ejecutar." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">
+                </property>
+                <property dataType="System.String" description="Variable que contiene el comando SQL para ejecutar." name="SqlCommandVariable">
+                </property>
+                <property dataType="System.Int32" description="Especifica el modo utilizado para obtener acceso a la base de datos." name="AccessMode" typeConverter="AccessMode">0</property>
+                <property dataType="System.String" description="La asignaciÃ³n de parÃ¡metros del comando SQL a variables." name="ParameterMapping">
+                </property>
+              </properties>
+              <connections>
+                <connection refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 3]" connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 3]" description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos." name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel]" name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[Empresa]" dataType="wstr" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[Empresa]" name="Empresa" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[Datekey]" dataType="date" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[Datekey]" name="Datekey" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[DesembolsoProyectado]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[DesembolsoProyectado]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[DesembolsoProyectado]" name="DesembolsoProyectado" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[AmortizacionProyectado]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[AmortizacionProyectado]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[AmortizacionProyectado]" name="AmortizacionProyectado" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[DesembolsoReal]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[DesembolsoReal]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[DesembolsoReal]" name="DesembolsoReal" truncationRowDisposition="FailComponent" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[AmortizacionReal]" dataType="r8" errorOrTruncationOperation="ConversiÃ³n" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[AmortizacionReal]" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].Columns[AmortizacionReal]" name="AmortizacionReal" truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]" dataType="wstr" length="255" name="Empresa" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]" dataType="date" name="Datekey" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[DesembolsoProyectado]" dataType="r8" name="DesembolsoProyectado" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[AmortizacionProyectado]" dataType="r8" name="AmortizacionProyectado" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[DesembolsoReal]" dataType="r8" name="DesembolsoReal" />
+                    <externalMetadataColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel].ExternalColumns[AmortizacionReal]" dataType="r8" name="AmortizacionReal" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel]" isErrorOut="true" name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[Empresa]" dataType="wstr" length="255" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[Empresa]" name="Empresa" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[Datekey]" dataType="date" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[Datekey]" name="Datekey" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[DesembolsoProyectado]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[DesembolsoProyectado]" name="DesembolsoProyectado" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[AmortizacionProyectado]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[AmortizacionProyectado]" name="AmortizacionProyectado" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[DesembolsoReal]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[DesembolsoReal]" name="DesembolsoReal" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[AmortizacionReal]" dataType="r8" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[AmortizacionReal]" name="AmortizacionReal" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+                    <outputColumn refId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel]" endId="Package\Carga Tablas Tesoreria\Carga creditos documentados.Inputs[Entrada de destino de OLE DB]" name="Salida de origen de Excel" startId="Package\Carga Tablas Tesoreria\Lee creditos documentados.Outputs[Salida de origen de Excel]" />
+            <path refId="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel1]" endId="Package\Carga Tablas Tesoreria\Carga morosidad saldos.Inputs[Entrada de destino de OLE DB]" name="Salida de origen de Excel" startId="Package\Carga Tablas Tesoreria\Lee morosidad saldos.Outputs[Salida de origen de Excel]" />
+            <path refId="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel2]" endId="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera.Inputs[Entrada de destino de OLE DB]" name="Salida de origen de Excel" startId="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera.Outputs[Salida de origen de Excel]" />
+            <path refId="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel3]" endId="Package\Carga Tablas Tesoreria\Carga utilizacion lineas.Inputs[Entrada de destino de OLE DB]" name="Salida de origen de Excel" startId="Package\Carga Tablas Tesoreria\Lee utilizacion lineas.Outputs[Salida de origen de Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Limpiar tablas STG Tesoreria" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Tarea Ejecutar SQL" DTS:DTSID="{CEE570F8-4EEC-4F9A-838C-6973673533D9}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Limpiar tablas STG Tesoreria" DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}" SQLTask:SqlStatementSource="TRUNCATE TABLE STG.TesoreriaCreditosDocumentados;&#xA;TRUNCATE TABLE STG.TesoreriaRecuperacionCartera;&#xA;TRUNCATE TABLE STG.TesoreriaUtilizacionLineas;&#xA;TRUNCATE TABLE STG.TesoreriaMorosidadCartera;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{7705C36D-6604-4C42-B9A1-A93000FA7B68}" DTS:From="Package\Limpiar tablas STG Tesoreria" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\Carga Tablas Tesoreria" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="214,42"
+          Id="Package\Limpiar tablas STG Tesoreria"
+          TopLeft="130.5,96.5" />
+        <NodeLayout
+          Size="187,42"
+          Id="Package\Carga Tablas Tesoreria"
+          TopLeft="156.5,202.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="237.5,138.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.5,64"
+              Start="0,0"
+              End="12.5,56.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28"
+                    Point2="0,32"
+                    Point3="4,32" />
+                  <mssgle:LineSegment
+                    End="8.5,32" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.5,32"
+                    Point2="12.5,32"
+                    Point3="12.5,36" />
+                  <mssgle:LineSegment
+                    End="12.5,56.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Tablas Tesoreria">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="208,42"
+          Id="Package\Carga Tablas Tesoreria\Lee creditos documentados"
+          TopLeft="61.5,30.5" />
+        <NodeLayout
+          Size="219,42"
+          Id="Package\Carga Tablas Tesoreria\Carga creditos documentados"
+          TopLeft="51.5,131.5" />
+        <EdgeLayout
+          Id="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel]"
+          TopLeft="163.25,72.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59"
+              Start="0,0"
+              End="0,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Carga Tablas Tesoreria\Lee morosidad saldos"
+          TopLeft="333.5,46.5" />
+        <NodeLayout
+          Size="191,42"
+          Id="Package\Carga Tablas Tesoreria\Carga morosidad saldos"
+          TopLeft="319.5,134.5" />
+        <EdgeLayout
+          Id="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel1]"
+          TopLeft="423.5,88.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.5,46"
+              Start="0,0"
+              End="-8.5,38.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19"
+                    Point2="0,23"
+                    Point3="-4,23" />
+                  <mssgle:LineSegment
+                    End="-4.5,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.5,23"
+                    Point2="-8.5,23"
+                    Point3="-8.5,27" />
+                  <mssgle:LineSegment
+                    End="-8.5,38.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196,42"
+          Id="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera"
+          TopLeft="614.5,51.5" />
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera"
+          TopLeft="600.5,139.5" />
+        <EdgeLayout
+          Id="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel2]"
+          TopLeft="712.5,93.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9,46"
+              Start="0,0"
+              End="-9,38.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19"
+                    Point2="0,23"
+                    Point3="-4,23" />
+                  <mssgle:LineSegment
+                    End="-5,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5,23"
+                    Point2="-9,23"
+                    Point3="-9,27" />
+                  <mssgle:LineSegment
+                    End="-9,38.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Carga Tablas Tesoreria\Lee utilizacion lineas"
+          TopLeft="897.5,51.5" />
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Carga Tablas Tesoreria\Carga utilizacion lineas"
+          TopLeft="883.5,139.5" />
+        <EdgeLayout
+          Id="Package\Carga Tablas Tesoreria.Paths[Salida de origen de Excel3]"
+          TopLeft="985,93.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.5,46"
+              Start="0,0"
+              End="-8.5,38.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19"
+                    Point2="0,23"
+                    Point3="-4,23" />
+                  <mssgle:LineSegment
+                    End="-4.5,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.5,23"
+                    Point2="-8.5,23"
+                    Point3="-8.5,27" />
+                  <mssgle:LineSegment
+                    End="-8.5,38.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Lee creditos documentados">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Carga creditos documentados">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Lee morosidad saldos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Carga morosidad saldos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Lee recuperaciÃ³n cartera">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Carga recuperaciÃ³n cartera">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Lee utilizacion lineas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Tablas Tesoreria\Carga utilizacion lineas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

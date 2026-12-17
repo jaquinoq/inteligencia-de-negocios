@@ -1,0 +1,2630 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:44:18 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{83601B70-7225-49B7-89CC-97C28BB0BC54}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_VH_Estructura"
+  DTS:PackageType="5"
+  DTS:VersionBuild="49"
+  DTS:VersionGUID="{25F4615B-BF7F-4B3A-8341-2323E6FC44A2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9C15C28B-C74E-42A3-847C-41ED7E344478}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DE0B444A-1CA3-4503-8026-4530D4D7295D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga Tipo Cambio x Empresa"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{7EDC7348-8D7F-40FF-9C1F-E232A74BEA8F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga Tipo Cambio x Empresa"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[VH_Estructura]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[COD_PLAZA]"
+                      cachedDataType="i4"
+                      cachedName="COD_PLAZA"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_PLAZA]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PLAZA]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PLAZA]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="PLAZA"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PLAZA]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PLAZA]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[COD_PADRE]"
+                      cachedDataType="i4"
+                      cachedName="COD_PADRE"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_PADRE]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PADRE]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[COD_EMPLEADO]"
+                      cachedDataType="i4"
+                      cachedName="COD_EMPLEADO"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_EMPLEADO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_EMPLEADO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[EMPLEADO]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="87"
+                      cachedName="EMPLEADO"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[EMPLEADO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[EMPLEADO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[CODCIA]"
+                      cachedDataType="i4"
+                      cachedName="CODCIA"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CODCIA]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CODCIA]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[JORNADA]"
+                      cachedDataType="i2"
+                      cachedName="JORNADA"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[JORNADA]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[JORNADA]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_1]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_1"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_1]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_1P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_1P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_1P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_1N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_1N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_1N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_2]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_2"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_2]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_2P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_2P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_2P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_2N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_2N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_2N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_3]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_3"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_3]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_3P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_3P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_3P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_3N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_3N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_3N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_4]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_4"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_4]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_4P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_4P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_4P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_4N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_4N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_4N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_5]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_5"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_5]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_5P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_5P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_5P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_5N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_5N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_5N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_6]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_6"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_6]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_6P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_6P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_6P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_6N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_6N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_6N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_7]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_7"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_7]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_7P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_7P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_7P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_7N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_7N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_7N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_8]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_8"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_8]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_8P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_8P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_8P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_8N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_8N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_8N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_9]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_9"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_9]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_9P]"
+                      cachedDataType="i4"
+                      cachedName="PADRE_9P"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_9P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9P]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PADRE_9N]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="PADRE_9N"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_9N]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9N]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FECHA_INGRESO]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FECHA_INGRESO"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FECHA_INGRESO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FECHA_INGRESO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FECHA_RETIRO]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FECHA_RETIRO"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FECHA_RETIRO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FECHA_RETIRO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ESTADO]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="ESTADO"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ESTADO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ESTADO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[CIADES]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="CIADES"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CIADES]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CIADES]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Director]"
+                      cachedDataType="i4"
+                      cachedName="Es_Director"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Director]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Director]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Gerente]"
+                      cachedDataType="i4"
+                      cachedName="Es_Gerente"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Gerente]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Gerente]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Jefe]"
+                      cachedDataType="i4"
+                      cachedName="Es_Jefe"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Jefe]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Jefe]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Coordinador]"
+                      cachedDataType="i4"
+                      cachedName="Es_Coordinador"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Coordinador]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Coordinador]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Supervisor]"
+                      cachedDataType="i4"
+                      cachedName="Es_Supervisor"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Supervisor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Supervisor]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Administrador]"
+                      cachedDataType="i4"
+                      cachedName="Es_Administrador"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Administrador]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Administrador]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Asistente]"
+                      cachedDataType="i4"
+                      cachedName="Es_Asistente"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Asistente]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Asistente]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Analista]"
+                      cachedDataType="i4"
+                      cachedName="Es_Analista"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Analista]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Analista]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Auxiliar]"
+                      cachedDataType="i4"
+                      cachedName="Es_Auxiliar"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Auxiliar]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Auxiliar]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Asesor]"
+                      cachedDataType="i4"
+                      cachedName="Es_Asesor"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Asesor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Asesor]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Vendedor]"
+                      cachedDataType="i4"
+                      cachedName="Es_Vendedor"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Vendedor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Vendedor]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Operario]"
+                      cachedDataType="i4"
+                      cachedName="Es_Operario"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Operario]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Operario]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Piloto]"
+                      cachedDataType="i4"
+                      cachedName="Es_Piloto"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Piloto]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Piloto]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Auditor]"
+                      cachedDataType="i4"
+                      cachedName="Es_Auditor"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Auditor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Auditor]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Es_Otros]"
+                      cachedDataType="i4"
+                      cachedName="Es_Otros"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Otros]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Otros]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Categoria_Puesto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Categoria_Puesto"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Categoria_Puesto]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Categoria_Puesto]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Unidad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="80"
+                      cachedName="Unidad"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Unidad]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Unidad]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Area_Funcional]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Area_Funcional"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Area_Funcional]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Area_Funcional]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Tipo_De_Unidad]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Tipo_De_Unidad"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_De_Unidad]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_De_Unidad]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Usuario_Intranet]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Usuario_Intranet"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Usuario_Intranet]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Usuario_Intranet]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[COD_PUESTO]"
+                      cachedDataType="i4"
+                      cachedName="COD_PUESTO"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_PUESTO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PUESTO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PUESTO]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="PUESTO"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PUESTO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PUESTO]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[EMAIL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="EMAIL"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[EMAIL]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[EMAIL]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PersonalACargo]"
+                      cachedDataType="i2"
+                      cachedName="PersonalACargo"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PersonalACargo]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PersonalACargo]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[DPI]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="DPI"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[DPI]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DPI]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Ubicacion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Ubicacion"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ubicacion]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ubicacion]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Nombre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[fn]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="fn"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fn]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fn]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ln]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="ln"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ln]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ln]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PersonalAbajo]"
+                      cachedDataType="i2"
+                      cachedName="PersonalAbajo"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PersonalAbajo]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PersonalAbajo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_PLAZA]"
+                      dataType="i4"
+                      name="COD_PLAZA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PLAZA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      name="PLAZA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_PADRE]"
+                      dataType="i4"
+                      name="COD_PADRE" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_EMPLEADO]"
+                      dataType="i4"
+                      name="COD_EMPLEADO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[EMPLEADO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="87"
+                      name="EMPLEADO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CODCIA]"
+                      dataType="i4"
+                      name="CODCIA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[JORNADA]"
+                      dataType="i2"
+                      name="JORNADA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_1]"
+                      dataType="i4"
+                      name="PADRE_1" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_1P]"
+                      dataType="i4"
+                      name="PADRE_1P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_1N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_1N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_2]"
+                      dataType="i4"
+                      name="PADRE_2" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_2P]"
+                      dataType="i4"
+                      name="PADRE_2P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_2N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_2N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_3]"
+                      dataType="i4"
+                      name="PADRE_3" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_3P]"
+                      dataType="i4"
+                      name="PADRE_3P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_3N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_3N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_4]"
+                      dataType="i4"
+                      name="PADRE_4" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_4P]"
+                      dataType="i4"
+                      name="PADRE_4P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_4N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_4N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_5]"
+                      dataType="i4"
+                      name="PADRE_5" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_5P]"
+                      dataType="i4"
+                      name="PADRE_5P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_5N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_5N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_6]"
+                      dataType="i4"
+                      name="PADRE_6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_6P]"
+                      dataType="i4"
+                      name="PADRE_6P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_6N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_6N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_7]"
+                      dataType="i4"
+                      name="PADRE_7" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_7P]"
+                      dataType="i4"
+                      name="PADRE_7P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_7N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_7N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_8]"
+                      dataType="i4"
+                      name="PADRE_8" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_8P]"
+                      dataType="i4"
+                      name="PADRE_8P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_8N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_8N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_9]"
+                      dataType="i4"
+                      name="PADRE_9" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_9P]"
+                      dataType="i4"
+                      name="PADRE_9P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PADRE_9N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_9N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FECHA_INGRESO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="FECHA_INGRESO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FECHA_RETIRO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="FECHA_RETIRO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ESTADO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="ESTADO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CIADES]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="CIADES" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Director]"
+                      dataType="i4"
+                      name="Es_Director" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Gerente]"
+                      dataType="i4"
+                      name="Es_Gerente" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Jefe]"
+                      dataType="i4"
+                      name="Es_Jefe" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Coordinador]"
+                      dataType="i4"
+                      name="Es_Coordinador" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Supervisor]"
+                      dataType="i4"
+                      name="Es_Supervisor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Administrador]"
+                      dataType="i4"
+                      name="Es_Administrador" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Asistente]"
+                      dataType="i4"
+                      name="Es_Asistente" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Analista]"
+                      dataType="i4"
+                      name="Es_Analista" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Auxiliar]"
+                      dataType="i4"
+                      name="Es_Auxiliar" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Asesor]"
+                      dataType="i4"
+                      name="Es_Asesor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Vendedor]"
+                      dataType="i4"
+                      name="Es_Vendedor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Operario]"
+                      dataType="i4"
+                      name="Es_Operario" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Piloto]"
+                      dataType="i4"
+                      name="Es_Piloto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Auditor]"
+                      dataType="i4"
+                      name="Es_Auditor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Es_Otros]"
+                      dataType="i4"
+                      name="Es_Otros" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Categoria_Puesto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Categoria_Puesto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      name="Unidad" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Area_Funcional]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Area_Funcional" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_De_Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Tipo_De_Unidad" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Usuario_Intranet]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Usuario_Intranet" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[COD_PUESTO]"
+                      dataType="i4"
+                      name="COD_PUESTO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PUESTO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="PUESTO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="EMAIL" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PersonalACargo]"
+                      dataType="i2"
+                      name="PersonalACargo" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[DPI]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="DPI" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ubicacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Ubicacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fn]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="fn" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ln]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="ln" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PersonalAbajo]"
+                      dataType="i2"
+                      name="PersonalAbajo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT
+   [COD_PLAZA]
+    ,[PLAZA]
+    ,[COD_PADRE]
+    ,[COD_EMPLEADO]
+    ,[EMPLEADO]
+    ,[CODCIA]
+    ,[JORNADA]
+    ,[PADRE_1]
+    ,[PADRE_1P]
+    ,[PADRE_1N]
+    ,[PADRE_2]
+    ,[PADRE_2P]
+    ,[PADRE_2N]
+    ,[PADRE_3]
+    ,[PADRE_3P]
+    ,[PADRE_3N]
+    ,[PADRE_4]
+    ,[PADRE_4P]
+    ,[PADRE_4N]
+    ,[PADRE_5]
+    ,[PADRE_5P]
+    ,[PADRE_5N]
+    ,[PADRE_6]
+    ,[PADRE_6P]
+    ,[PADRE_6N]
+    ,[PADRE_7]
+    ,[PADRE_7P]
+    ,[PADRE_7N]
+    ,[PADRE_8]
+    ,[PADRE_8P]
+    ,[PADRE_8N]
+    ,[PADRE_9]
+    ,[PADRE_9P]
+    ,[PADRE_9N]
+    ,[FECHA_INGRESO]
+    ,[FECHA_RETIRO]
+    ,[ESTADO]
+    ,[CIADES]
+    ,[Es_Director]
+    ,[Es_Gerente]
+    ,[Es_Jefe]
+    ,[Es_Coordinador]
+    ,[Es_Supervisor]
+    ,[Es_Administrador]
+    ,[Es_Asistente]
+    ,[Es_Analista]
+    ,[Es_Auxiliar]
+    ,[Es_Asesor]
+    ,[Es_Vendedor]
+    ,[Es_Operario]
+    ,[Es_Piloto]
+    ,[Es_Auditor]
+    ,[Es_Otros]
+    ,[Categoria_Puesto]
+    ,[Unidad]
+    ,[Area_Funcional]
+    ,[Tipo_De_Unidad]
+    ,[Usuario_Intranet]
+    ,[COD_PUESTO]
+    ,[PUESTO]
+    ,[EMAIL]
+    ,[PersonalACargo]
+    ,[DPI]
+    ,[Ubicacion]
+    ,[Nombre]
+    ,[fn]
+    ,[ln]
+    ,[PersonalAbajo]
+  FROM [Verificaciones].[dbo].[VH_Estructura]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{643FFE86-6736-4852-8AC2-B72BF8771A4D}:invalid"
+                  connectionManagerRefId="{643FFE86-6736-4852-8AC2-B72BF8771A4D}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PLAZA]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_PLAZA]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PLAZA]"
+                      name="COD_PLAZA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PLAZA]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PLAZA]"
+                      length="80"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PLAZA]"
+                      name="PLAZA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PADRE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_PADRE]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PADRE]"
+                      name="COD_PADRE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_EMPLEADO]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_EMPLEADO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_EMPLEADO]"
+                      name="COD_EMPLEADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[EMPLEADO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[EMPLEADO]"
+                      length="87"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[EMPLEADO]"
+                      name="EMPLEADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CODCIA]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CODCIA]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CODCIA]"
+                      name="CODCIA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[JORNADA]"
+                      dataType="i2"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[JORNADA]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[JORNADA]"
+                      name="JORNADA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_1]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1]"
+                      name="PADRE_1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_1P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1P]"
+                      name="PADRE_1P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_1N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_1N]"
+                      name="PADRE_1N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_2]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2]"
+                      name="PADRE_2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_2P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2P]"
+                      name="PADRE_2P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_2N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_2N]"
+                      name="PADRE_2N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_3]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3]"
+                      name="PADRE_3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_3P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3P]"
+                      name="PADRE_3P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_3N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_3N]"
+                      name="PADRE_3N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_4]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4]"
+                      name="PADRE_4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_4P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4P]"
+                      name="PADRE_4P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_4N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_4N]"
+                      name="PADRE_4N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_5]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5]"
+                      name="PADRE_5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_5P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5P]"
+                      name="PADRE_5P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_5N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_5N]"
+                      name="PADRE_5N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_6]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6]"
+                      name="PADRE_6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_6P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6P]"
+                      name="PADRE_6P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_6N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_6N]"
+                      name="PADRE_6N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_7]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7]"
+                      name="PADRE_7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_7P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7P]"
+                      name="PADRE_7P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_7N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_7N]"
+                      name="PADRE_7N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_8]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8]"
+                      name="PADRE_8"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_8P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8P]"
+                      name="PADRE_8P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_8N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_8N]"
+                      name="PADRE_8N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_9]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9]"
+                      name="PADRE_9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9P]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_9P]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9P]"
+                      name="PADRE_9P"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9N]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_9N]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PADRE_9N]"
+                      name="PADRE_9N"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FECHA_INGRESO]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FECHA_INGRESO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FECHA_INGRESO]"
+                      name="FECHA_INGRESO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FECHA_RETIRO]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FECHA_RETIRO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FECHA_RETIRO]"
+                      name="FECHA_RETIRO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ESTADO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ESTADO]"
+                      length="1"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ESTADO]"
+                      name="ESTADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CIADES]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CIADES]"
+                      length="200"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CIADES]"
+                      name="CIADES"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Director]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Director]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Director]"
+                      name="Es_Director"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Gerente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Gerente]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Gerente]"
+                      name="Es_Gerente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Jefe]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Jefe]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Jefe]"
+                      name="Es_Jefe"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Coordinador]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Coordinador]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Coordinador]"
+                      name="Es_Coordinador"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Supervisor]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Supervisor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Supervisor]"
+                      name="Es_Supervisor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Administrador]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Administrador]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Administrador]"
+                      name="Es_Administrador"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Asistente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Asistente]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Asistente]"
+                      name="Es_Asistente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Analista]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Analista]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Analista]"
+                      name="Es_Analista"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Auxiliar]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Auxiliar]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Auxiliar]"
+                      name="Es_Auxiliar"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Asesor]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Asesor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Asesor]"
+                      name="Es_Asesor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Vendedor]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Vendedor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Vendedor]"
+                      name="Es_Vendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Operario]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Operario]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Operario]"
+                      name="Es_Operario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Piloto]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Piloto]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Piloto]"
+                      name="Es_Piloto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Auditor]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Auditor]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Auditor]"
+                      name="Es_Auditor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Otros]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Otros]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Es_Otros]"
+                      name="Es_Otros"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Categoria_Puesto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Categoria_Puesto]"
+                      length="45"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Categoria_Puesto]"
+                      name="Categoria_Puesto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Unidad]"
+                      length="80"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Unidad]"
+                      name="Unidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Area_Funcional]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Area_Funcional]"
+                      length="50"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Area_Funcional]"
+                      name="Area_Funcional"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_De_Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_De_Unidad]"
+                      length="30"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_De_Unidad]"
+                      name="Tipo_De_Unidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Usuario_Intranet]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Usuario_Intranet]"
+                      length="50"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Usuario_Intranet]"
+                      name="Usuario_Intranet"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PUESTO]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_PUESTO]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[COD_PUESTO]"
+                      name="COD_PUESTO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PUESTO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PUESTO]"
+                      length="200"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PUESTO]"
+                      name="PUESTO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[EMAIL]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[EMAIL]"
+                      name="EMAIL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PersonalACargo]"
+                      dataType="i2"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PersonalACargo]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PersonalACargo]"
+                      name="PersonalACargo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DPI]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DPI]"
+                      length="15"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DPI]"
+                      name="DPI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ubicacion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Ubicacion]"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ubicacion]"
+                      name="Ubicacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      length="50"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fn]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fn]"
+                      length="20"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fn]"
+                      name="fn"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ln]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ln]"
+                      length="20"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ln]"
+                      name="ln"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PersonalAbajo]"
+                      dataType="i2"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PersonalAbajo]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PersonalAbajo]"
+                      name="PersonalAbajo"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_PLAZA]"
+                      dataType="i4"
+                      name="COD_PLAZA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PLAZA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      name="PLAZA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_PADRE]"
+                      dataType="i4"
+                      name="COD_PADRE" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_EMPLEADO]"
+                      dataType="i4"
+                      name="COD_EMPLEADO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[EMPLEADO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="87"
+                      name="EMPLEADO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CODCIA]"
+                      dataType="i4"
+                      name="CODCIA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[JORNADA]"
+                      dataType="i2"
+                      name="JORNADA" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_1]"
+                      dataType="i4"
+                      name="PADRE_1" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_1P]"
+                      dataType="i4"
+                      name="PADRE_1P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_1N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_1N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_2]"
+                      dataType="i4"
+                      name="PADRE_2" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_2P]"
+                      dataType="i4"
+                      name="PADRE_2P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_2N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_2N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_3]"
+                      dataType="i4"
+                      name="PADRE_3" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_3P]"
+                      dataType="i4"
+                      name="PADRE_3P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_3N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_3N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_4]"
+                      dataType="i4"
+                      name="PADRE_4" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_4P]"
+                      dataType="i4"
+                      name="PADRE_4P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_4N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_4N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_5]"
+                      dataType="i4"
+                      name="PADRE_5" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_5P]"
+                      dataType="i4"
+                      name="PADRE_5P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_5N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_5N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_6]"
+                      dataType="i4"
+                      name="PADRE_6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_6P]"
+                      dataType="i4"
+                      name="PADRE_6P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_6N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_6N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_7]"
+                      dataType="i4"
+                      name="PADRE_7" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_7P]"
+                      dataType="i4"
+                      name="PADRE_7P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_7N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_7N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_8]"
+                      dataType="i4"
+                      name="PADRE_8" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_8P]"
+                      dataType="i4"
+                      name="PADRE_8P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_8N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_8N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_9]"
+                      dataType="i4"
+                      name="PADRE_9" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_9P]"
+                      dataType="i4"
+                      name="PADRE_9P" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PADRE_9N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="PADRE_9N" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FECHA_INGRESO]"
+                      dataType="dbTimeStamp"
+                      name="FECHA_INGRESO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FECHA_RETIRO]"
+                      dataType="dbTimeStamp"
+                      name="FECHA_RETIRO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ESTADO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="ESTADO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CIADES]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="CIADES" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Director]"
+                      dataType="i4"
+                      name="Es_Director" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Gerente]"
+                      dataType="i4"
+                      name="Es_Gerente" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Jefe]"
+                      dataType="i4"
+                      name="Es_Jefe" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Coordinador]"
+                      dataType="i4"
+                      name="Es_Coordinador" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Supervisor]"
+                      dataType="i4"
+                      name="Es_Supervisor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Administrador]"
+                      dataType="i4"
+                      name="Es_Administrador" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Asistente]"
+                      dataType="i4"
+                      name="Es_Asistente" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Analista]"
+                      dataType="i4"
+                      name="Es_Analista" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Auxiliar]"
+                      dataType="i4"
+                      name="Es_Auxiliar" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Asesor]"
+                      dataType="i4"
+                      name="Es_Asesor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Vendedor]"
+                      dataType="i4"
+                      name="Es_Vendedor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Operario]"
+                      dataType="i4"
+                      name="Es_Operario" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Piloto]"
+                      dataType="i4"
+                      name="Es_Piloto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Auditor]"
+                      dataType="i4"
+                      name="Es_Auditor" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Es_Otros]"
+                      dataType="i4"
+                      name="Es_Otros" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Categoria_Puesto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Categoria_Puesto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      name="Unidad" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Area_Funcional]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Area_Funcional" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_De_Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Tipo_De_Unidad" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Usuario_Intranet]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Usuario_Intranet" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[COD_PUESTO]"
+                      dataType="i4"
+                      name="COD_PUESTO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PUESTO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="PUESTO" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="EMAIL" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PersonalACargo]"
+                      dataType="i2"
+                      name="PersonalACargo" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DPI]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="DPI" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Ubicacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Ubicacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fn]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="fn" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ln]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="ln" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PersonalAbajo]"
+                      dataType="i2"
+                      name="PersonalAbajo" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_PLAZA]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_PLAZA]"
+                      name="COD_PLAZA" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PLAZA]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PLAZA]"
+                      name="PLAZA" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_PADRE]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_PADRE]"
+                      name="COD_PADRE" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_EMPLEADO]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_EMPLEADO]"
+                      name="COD_EMPLEADO" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[EMPLEADO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="87"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[EMPLEADO]"
+                      name="EMPLEADO" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CODCIA]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CODCIA]"
+                      name="CODCIA" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[JORNADA]"
+                      dataType="i2"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[JORNADA]"
+                      name="JORNADA" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_1]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_1]"
+                      name="PADRE_1" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_1P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_1P]"
+                      name="PADRE_1P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_1N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_1N]"
+                      name="PADRE_1N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_2]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_2]"
+                      name="PADRE_2" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_2P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_2P]"
+                      name="PADRE_2P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_2N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_2N]"
+                      name="PADRE_2N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_3]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_3]"
+                      name="PADRE_3" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_3P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_3P]"
+                      name="PADRE_3P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_3N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_3N]"
+                      name="PADRE_3N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_4]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_4]"
+                      name="PADRE_4" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_4P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_4P]"
+                      name="PADRE_4P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_4N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_4N]"
+                      name="PADRE_4N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_5]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_5]"
+                      name="PADRE_5" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_5P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_5P]"
+                      name="PADRE_5P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_5N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_5N]"
+                      name="PADRE_5N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_6]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_6]"
+                      name="PADRE_6" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_6P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_6P]"
+                      name="PADRE_6P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_6N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_6N]"
+                      name="PADRE_6N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_7]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_7]"
+                      name="PADRE_7" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_7P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_7P]"
+                      name="PADRE_7P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_7N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_7N]"
+                      name="PADRE_7N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_8]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_8]"
+                      name="PADRE_8" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_8P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_8P]"
+                      name="PADRE_8P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_8N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_8N]"
+                      name="PADRE_8N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_9]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_9]"
+                      name="PADRE_9" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_9P]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_9P]"
+                      name="PADRE_9P" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_9N]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PADRE_9N]"
+                      name="PADRE_9N" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FECHA_INGRESO]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FECHA_INGRESO]"
+                      name="FECHA_INGRESO" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FECHA_RETIRO]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FECHA_RETIRO]"
+                      name="FECHA_RETIRO" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ESTADO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ESTADO]"
+                      name="ESTADO" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CIADES]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CIADES]"
+                      name="CIADES" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Director]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Director]"
+                      name="Es_Director" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Gerente]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Gerente]"
+                      name="Es_Gerente" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Jefe]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Jefe]"
+                      name="Es_Jefe" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Coordinador]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Coordinador]"
+                      name="Es_Coordinador" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Supervisor]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Supervisor]"
+                      name="Es_Supervisor" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Administrador]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Administrador]"
+                      name="Es_Administrador" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Asistente]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Asistente]"
+                      name="Es_Asistente" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Analista]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Analista]"
+                      name="Es_Analista" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Auxiliar]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Auxiliar]"
+                      name="Es_Auxiliar" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Asesor]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Asesor]"
+                      name="Es_Asesor" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Vendedor]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Vendedor]"
+                      name="Es_Vendedor" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Operario]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Operario]"
+                      name="Es_Operario" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Piloto]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Piloto]"
+                      name="Es_Piloto" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Auditor]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Auditor]"
+                      name="Es_Auditor" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Otros]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Es_Otros]"
+                      name="Es_Otros" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Categoria_Puesto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Categoria_Puesto]"
+                      name="Categoria_Puesto" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="80"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Unidad]"
+                      name="Unidad" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Area_Funcional]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Area_Funcional]"
+                      name="Area_Funcional" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Tipo_De_Unidad]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Tipo_De_Unidad]"
+                      name="Tipo_De_Unidad" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Usuario_Intranet]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Usuario_Intranet]"
+                      name="Usuario_Intranet" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_PUESTO]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[COD_PUESTO]"
+                      name="COD_PUESTO" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PUESTO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PUESTO]"
+                      name="PUESTO" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[EMAIL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[EMAIL]"
+                      name="EMAIL" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PersonalACargo]"
+                      dataType="i2"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PersonalACargo]"
+                      name="PersonalACargo" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DPI]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DPI]"
+                      name="DPI" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Ubicacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Ubicacion]"
+                      name="Ubicacion" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fn]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fn]"
+                      name="fn" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ln]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ln]"
+                      name="ln" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PersonalAbajo]"
+                      dataType="i2"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PersonalAbajo]"
+                      name="PersonalAbajo" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga Tipo Cambio x Empresa.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Limpia VH_Estructura"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{7FE73C54-C8AB-468F-9691-D3C40794A5F1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Limpia VH_Estructura"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table STG.[VH_Estructura];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{22932469-136C-4335-8374-255C5C593796}"
+      DTS:From="Package\STG Limpia VH_Estructura"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n 1"
+      DTS:To="Package\STG Carga Tipo Cambio x Empresa" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="244,42"
+          Id="Package\STG Carga Tipo Cambio x Empresa"
+          TopLeft="302.37499997206,231.5" />
+        <NodeLayout
+          Size="202.666666666667,42"
+          Id="Package\STG Limpia VH_Estructura"
+          TopLeft="309.249999981374,96" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n 1]"
+          TopLeft="410.583333314707,138">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.7916666573534,93.5"
+              Start="0,0"
+              End="13.7916666573534,86">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,42.75"
+                    Point2="0,46.75"
+                    Point3="4,46.75" />
+                  <mssgle:LineSegment
+                    End="9.7916666573534,46.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.7916666573534,46.75"
+                    Point2="13.7916666573534,46.75"
+                    Point3="13.7916666573534,50.75" />
+                  <mssgle:LineSegment
+                    End="13.7916666573534,86" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\STG Carga Tipo Cambio x Empresa">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB"
+          TopLeft="257.249999981374,242.350000011623" />
+        <NodeLayout
+          Size="165.333333333334,42.6666666666667"
+          Id="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB"
+          TopLeft="258.624999990687,62.2999999767542" />
+        <EdgeLayout
+          Id="Package\STG Carga Tipo Cambio x Empresa.Paths[Salida de origen de OLE DB]"
+          TopLeft="341.270833319364,104.966666643421">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,137.383333368202"
+              Start="0,0"
+              End="0,129.883333368202">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,129.883333368202" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

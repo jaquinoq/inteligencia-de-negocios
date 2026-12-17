@@ -1,0 +1,717 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2022 8:35:55 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{F65ED01E-A65A-475A-9142-6E96486F6806}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{6489E202-0866-4CF7-B4F5-79D2FB179468}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Genera y Carga FactComprasDUCAS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{ACF7C7C3-0957-4BA1-9129-949446885C7A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera y Carga FactComprasDUCAS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga FactComprasDUCAS"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactComprasDUCAS]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="i4"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="300"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Datekey]"
+                      cachedDataType="dbDate"
+                      cachedName="Datekey"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Datekey]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Selectivo]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Selectivo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Selectivo]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Selectivo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[ReferenciaDuca]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="ReferenciaDuca"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[ReferenciaDuca]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[ReferenciaDuca]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Agente]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Agente"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Agente]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Rectificada]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="Rectificada"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rectificada]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Rectificada]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Origen]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Origen"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Origen]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Origen]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Motivo]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Motivo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Motivo]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Motivo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].Columns[Observaciones]"
+                      cachedDataType="wstr"
+                      cachedLength="300"
+                      cachedName="Observaciones"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Observaciones]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Observaciones]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="i4"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="300"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Selectivo]"
+                      dataType="wstr"
+                      length="20"
+                      name="Selectivo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[ReferenciaDuca]"
+                      dataType="wstr"
+                      length="20"
+                      name="ReferenciaDuca" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente]"
+                      dataType="wstr"
+                      length="20"
+                      name="Agente" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rectificada]"
+                      dataType="wstr"
+                      length="2"
+                      name="Rectificada" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Origen]"
+                      dataType="wstr"
+                      length="50"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Motivo]"
+                      dataType="wstr"
+                      length="200"
+                      name="Motivo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Observaciones]"
+                      dataType="wstr"
+                      length="300"
+                      name="Observaciones" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera FactComprasDUCAS"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ComprasDUCAS]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="300"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Datekey]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Datekey]"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Datekey]"
+                      name="Datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Selectivo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Selectivo]"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Selectivo]"
+                      name="Selectivo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[ReferenciaDuca]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[ReferenciaDuca]"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[ReferenciaDuca]"
+                      name="ReferenciaDuca"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Agente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente]"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Agente]"
+                      name="Agente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Rectificada]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Rectificada]"
+                      length="2"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Rectificada]"
+                      name="Rectificada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Origen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Origen]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Origen]"
+                      name="Origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Motivo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Motivo]"
+                      length="200"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Motivo]"
+                      name="Motivo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Observaciones]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Observaciones]"
+                      length="300"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].Columns[Observaciones]"
+                      name="Observaciones"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="i4"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="300"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Selectivo]"
+                      dataType="wstr"
+                      length="20"
+                      name="Selectivo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[ReferenciaDuca]"
+                      dataType="wstr"
+                      length="20"
+                      name="ReferenciaDuca" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente]"
+                      dataType="wstr"
+                      length="20"
+                      name="Agente" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Rectificada]"
+                      dataType="wstr"
+                      length="2"
+                      name="Rectificada" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Origen]"
+                      dataType="wstr"
+                      length="50"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Motivo]"
+                      dataType="wstr"
+                      length="200"
+                      name="Motivo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB].ExternalColumns[Observaciones]"
+                      dataType="wstr"
+                      length="300"
+                      name="Observaciones" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      dataType="wstr"
+                      length="300"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Datekey]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Datekey]"
+                      name="Datekey" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Selectivo]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Selectivo]"
+                      name="Selectivo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[ReferenciaDuca]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[ReferenciaDuca]"
+                      name="ReferenciaDuca" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Agente]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Agente]"
+                      name="Agente" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Rectificada]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Rectificada]"
+                      name="Rectificada" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Origen]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Origen]"
+                      name="Origen" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Motivo]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Motivo]"
+                      name="Motivo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Observaciones]"
+                      dataType="wstr"
+                      length="300"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[Observaciones]"
+                      name="Observaciones" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Genera y Carga FactComprasDUCAS.Paths[Salida de origen de OLE DB]"
+              endId="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia FactComprasDUCAS"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{8B4786E3-60EB-4805-A6CC-E94E29FAF3CD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia FactComprasDUCAS"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactComprasDUCAS;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{16884BD0-FE80-4E83-9E97-12C5F3D9290D}"
+      DTS:From="Package\Limpia FactComprasDUCAS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Genera y Carga FactComprasDUCAS" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Limpia FactComprasDUCAS"
+          TopLeft="102.5,33.5" />
+        <NodeLayout
+          Size="249,42"
+          Id="Package\Genera y Carga FactComprasDUCAS"
+          TopLeft="94.5,159.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="206,75.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13,84"
+              Start="0,0"
+              End="13,76.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38"
+                    Point2="0,42"
+                    Point3="4,42" />
+                  <mssgle:LineSegment
+                    End="9,42" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9,42"
+                    Point2="13,42"
+                    Point3="13,46" />
+                  <mssgle:LineSegment
+                    End="13,76.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Genera y Carga FactComprasDUCAS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="210,42"
+          Id="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS"
+          TopLeft="192.5,17.5" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS"
+          TopLeft="184.5,117.5" />
+        <EdgeLayout
+          Id="Package\Genera y Carga FactComprasDUCAS.Paths[Salida de origen de OLE DB]"
+          TopLeft="297.5,59.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11,58"
+              Start="0,0"
+              End="-11,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="-4,29" />
+                  <mssgle:LineSegment
+                    End="-7,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7,29"
+                    Point2="-11,29"
+                    Point3="-11,33" />
+                  <mssgle:LineSegment
+                    End="-11,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga FactComprasDUCAS\Genera FactComprasDUCAS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga FactComprasDUCAS\Carga FactComprasDUCAS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

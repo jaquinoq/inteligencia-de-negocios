@@ -1,0 +1,1738 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/20/2022 12:03:58 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{2B11EAFB-B829-4BDF-ABCC-EAA204AC69ED}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package2"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{517BE9D4-7AC7-47E0-B673-B5B7146A7136}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{E4173556-0480-49BB-9D2B-38ED96929E45}"
+      DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Contabilidad - AtencionAuditorias.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 3]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{685561CD-B0E4-47EC-8130-78E1A51FD144}"
+      DTS:ObjectName="Excel Connection Manager 3">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Contabilidad - Pago de impuestos.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 4]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{807EA086-141D-429C-93F6-6CCD0012DF41}"
+      DTS:ObjectName="Excel Connection Manager 4">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Contabilidad - Presentacion de EEFF y cierre SAP.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 5]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{9EC5A33E-EA43-4285-972A-737ABFF109E0}"
+      DTS:ObjectName="Excel Connection Manager 5">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Contabilidad - Decreto2989.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Lee y Carga XLS Contabilidad"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{0B9CEB7E-52BB-49C3-B869-3F148EF1854C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Lee y Carga XLS Contabilidad"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga XLS AtenciÃƒÂ³n Auditorias"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ContabilidadAtencionAuditorias]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].Columns[Anio]"
+                      cachedDataType="r8"
+                      cachedName="Anio"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[Anio]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Anio]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].Columns[Tipo]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Tipo"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[DescripcionInforme]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Tipo]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].Columns[OpiniÃƒÂ³n Limpia]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="OpiniÃƒÂ³n Limpia"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[OpinionLimpia]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[OpiniÃƒÂ³n Limpia]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].Columns[OpiniÃƒÂ³n con Salvedades]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="OpiniÃƒÂ³n con Salvedades"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[OpinionConSalvedades]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[OpiniÃƒÂ³n con Salvedades]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].Columns[PresentaciÃƒÂ³n a SAT en fecha]"
+                      cachedDataType="r8"
+                      cachedName="PresentaciÃƒÂ³n a SAT en fecha"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[PresentacionSATenFecha]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[PresentaciÃƒÂ³n a SAT en fecha]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="50"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[DescripcionInforme]"
+                      dataType="wstr"
+                      length="100"
+                      name="DescripcionInforme" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[OpinionLimpia]"
+                      dataType="wstr"
+                      length="2"
+                      name="OpinionLimpia" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[OpinionConSalvedades]"
+                      dataType="wstr"
+                      length="2"
+                      name="OpinionConSalvedades" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[PresentacionSATenFecha]"
+                      dataType="i4"
+                      name="PresentacionSATenFecha" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB].ExternalColumns[Anio]"
+                      dataType="i4"
+                      name="Anio" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga XLS Decreto2989"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ContabilidadDecreto2989]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].Columns[Datekey]"
+                      cachedDataType="date"
+                      cachedName="Datekey"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Datekey]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].Columns[Reporte]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Reporte"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[DescripcionInforme]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Reporte]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].Columns[Cumplimiento]"
+                      cachedDataType="r8"
+                      cachedName="Cumplimiento"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cumplimiento]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Cumplimiento]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].Columns[Peso]"
+                      cachedDataType="r8"
+                      cachedName="Peso"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[Peso]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Peso]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="50"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaVencimiento]"
+                      dataType="dbDate"
+                      name="FechaVencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaPresentacion]"
+                      dataType="dbDate"
+                      name="FechaPresentacion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[DescripcionInforme]"
+                      dataType="wstr"
+                      length="100"
+                      name="DescripcionInforme" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[Comentario]"
+                      dataType="wstr"
+                      length="200"
+                      name="Comentario" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cumplimiento]"
+                      dataType="numeric"
+                      name="Cumplimiento"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB].ExternalColumns[Peso]"
+                      dataType="numeric"
+                      name="Peso"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga XLS Pago Impuestos"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ContabilidadPagoImpuestos]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].Columns[Datekey]"
+                      cachedDataType="date"
+                      cachedName="Datekey"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[Datekey]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].Columns[PorcentajeCumplimiento]"
+                      cachedDataType="r8"
+                      cachedName="PorcentajeCumplimiento"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[PorcentajeCumplimiento]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="50"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      dataType="numeric"
+                      name="PorcentajeCumplimiento"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga XLS PresentaciÃƒÂ³n EEFF"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ContabilidadPresentacionEEFFCierreSAP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].Columns[Datekey]"
+                      cachedDataType="date"
+                      cachedName="Datekey"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Datekey]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].Columns[Tipo]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Tipo"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoPresentacion]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Tipo]" />
+                    <inputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].Columns[%Cumplido]"
+                      cachedDataType="r8"
+                      cachedName="%Cumplido"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplido]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[%Cumplido]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="50"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoPresentacion]"
+                      dataType="wstr"
+                      length="100"
+                      name="TipoPresentacion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplido]"
+                      dataType="numeric"
+                      name="PorcentajeCumplido"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS AtenciÃƒÂ³n Auditorias"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">AtencioAuditorias$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Tipo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[Tipo]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Tipo]"
+                      name="Tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[OpiniÃƒÂ³n Limpia]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[OpiniÃƒÂ³n Limpia]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[OpiniÃƒÂ³n Limpia]"
+                      name="OpiniÃƒÂ³n Limpia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[OpiniÃƒÂ³n con Salvedades]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[OpiniÃƒÂ³n con Salvedades]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[OpiniÃƒÂ³n con Salvedades]"
+                      name="OpiniÃƒÂ³n con Salvedades"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[PresentaciÃƒÂ³n a SAT en fecha]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[PresentaciÃƒÂ³n a SAT en fecha]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[PresentaciÃƒÂ³n a SAT en fecha]"
+                      name="PresentaciÃƒÂ³n a SAT en fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Anio]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[Anio]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].Columns[Anio]"
+                      name="Anio"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[Tipo]"
+                      dataType="wstr"
+                      length="255"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[OpiniÃƒÂ³n Limpia]"
+                      dataType="wstr"
+                      length="255"
+                      name="OpiniÃƒÂ³n Limpia" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[OpiniÃƒÂ³n con Salvedades]"
+                      dataType="wstr"
+                      length="255"
+                      name="OpiniÃƒÂ³n con Salvedades" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[PresentaciÃƒÂ³n a SAT en fecha]"
+                      dataType="r8"
+                      name="PresentaciÃƒÂ³n a SAT en fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel].ExternalColumns[Anio]"
+                      dataType="r8"
+                      name="Anio" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[Tipo]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[Tipo]"
+                      name="Tipo" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[OpiniÃƒÂ³n Limpia]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[OpiniÃƒÂ³n Limpia]"
+                      name="OpiniÃƒÂ³n Limpia" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[OpiniÃƒÂ³n con Salvedades]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[OpiniÃƒÂ³n con Salvedades]"
+                      name="OpiniÃƒÂ³n con Salvedades" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[PresentaciÃƒÂ³n a SAT en fecha]"
+                      dataType="r8"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[PresentaciÃƒÂ³n a SAT en fecha]"
+                      name="PresentaciÃƒÂ³n a SAT en fecha" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[Anio]"
+                      dataType="r8"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[Anio]"
+                      name="Anio" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS Decreto2989"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">Decreto2989$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 5]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 5]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      name="Datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Reporte]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Reporte]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Reporte]"
+                      name="Reporte"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Cumplimiento]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Cumplimiento]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Cumplimiento]"
+                      name="Cumplimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Peso]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Peso]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].Columns[Peso]"
+                      name="Peso"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      dataType="date"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Reporte]"
+                      dataType="wstr"
+                      length="255"
+                      name="Reporte" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Cumplimiento]"
+                      dataType="r8"
+                      name="Cumplimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[Peso]"
+                      dataType="r8"
+                      name="Peso" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel].ExternalColumns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      name="F6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      dataType="date"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      name="Datekey" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Cumplimiento]"
+                      dataType="r8"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Cumplimiento]"
+                      name="Cumplimiento" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Peso]"
+                      dataType="r8"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Peso]"
+                      name="Peso" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Reporte]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[Reporte]"
+                      name="Reporte" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS Pago Impuestos"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">'Pago de Impuestos$'</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 3]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 3]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      name="Datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[PorcentajeCumplimiento]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].ExternalColumns[PorcentajeCumplimiento]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].Columns[PorcentajeCumplimiento]"
+                      name="PorcentajeCumplimiento"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      dataType="date"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel].ExternalColumns[PorcentajeCumplimiento]"
+                      dataType="r8"
+                      name="PorcentajeCumplimiento" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      dataType="date"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      name="Datekey" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[PorcentajeCumplimiento]"
+                      dataType="r8"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[PorcentajeCumplimiento]"
+                      name="PorcentajeCumplimiento" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS PresentaciÃƒÂ³n EEFF"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">'PresentaciÃƒÂ³n EEFF cierre SAP$'</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 4]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 4]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Tipo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[Tipo]"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Tipo]"
+                      name="Tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[Datekey]"
+                      name="Datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[%Cumplido]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[%Cumplido]"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].Columns[%Cumplido]"
+                      name="%Cumplido"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[Tipo]"
+                      dataType="wstr"
+                      length="255"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[Datekey]"
+                      dataType="date"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel].ExternalColumns[%Cumplido]"
+                      dataType="r8"
+                      name="%Cumplido" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[Tipo]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[Tipo]"
+                      name="Tipo" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      dataType="date"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[Datekey]"
+                      name="Datekey" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[%Cumplido]"
+                      dataType="r8"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[%Cumplido]"
+                      name="%Cumplido" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel]"
+              endId="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias.Outputs[Salida de origen de Excel]" />
+            <path
+              refId="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel1]"
+              endId="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos.Outputs[Salida de origen de Excel]" />
+            <path
+              refId="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel2]"
+              endId="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF.Outputs[Salida de origen de Excel]" />
+            <path
+              refId="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel3]"
+              endId="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989.Outputs[Salida de origen de Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpiar STG Contabilidad"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{866BFD0B-14BF-4116-AB51-85CAFE81E2A9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpiar STG Contabilidad"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG.ContabilidadDecreto2989;&#xA;TRUNCATE TABLE STG.ContabilidadAtencionAuditorias;&#xA;TRUNCATE TABLE STG.ContabilidadPagoImpuestos;&#xA;TRUNCATE TABLE STG.ContabilidadPresentacionEEFFCierreSAP;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1318CD5F-B7B3-4954-8588-15E3919EAE12}"
+      DTS:From="Package\Limpiar STG Contabilidad"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Lee y Carga XLS Contabilidad" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Lee y Carga XLS Contabilidad"
+          TopLeft="220.5,198.5" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Limpiar STG Contabilidad"
+          TopLeft="214.5,104.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="313,146.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="16,52"
+              Start="0,0"
+              End="16,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22"
+                    Point2="0,26"
+                    Point3="4,26" />
+                  <mssgle:LineSegment
+                    End="12,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12,26"
+                    Point2="16,26"
+                    Point3="16,30" />
+                  <mssgle:LineSegment
+                    End="16,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Lee y Carga XLS Contabilidad">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="190,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989"
+          TopLeft="60.5,150.5" />
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos"
+          TopLeft="581.5,156.5" />
+        <NodeLayout
+          Size="210,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias"
+          TopLeft="316.5,46.5" />
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF"
+          TopLeft="836,48.5" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989"
+          TopLeft="64.5,45.5" />
+        <NodeLayout
+          Size="195,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos"
+          TopLeft="583,49" />
+        <NodeLayout
+          Size="221,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias"
+          TopLeft="314,153" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF"
+          TopLeft="834.5,156" />
+        <EdgeLayout
+          Id="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel3]"
+          TopLeft="155,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,63"
+              Start="0,0"
+              End="0,55.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,55.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel2]"
+          TopLeft="941,90.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,65.5"
+              Start="0,0"
+              End="0,58">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,58" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel1]"
+          TopLeft="682.5,91">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,65.5"
+              Start="0,0"
+              End="0,58">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,58" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Lee y Carga XLS Contabilidad.Paths[Salida de origen de Excel]"
+          TopLeft="423,88.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,64.5"
+              Start="0,0"
+              End="0,57">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Carga XLS Decreto2989">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Carga XLS Pago Impuestos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Lee XLS AtenciÃƒÂ³n Auditorias">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Lee XLS PresentaciÃƒÂ³n EEFF">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Lee XLS Decreto2989">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Lee XLS Pago Impuestos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Carga XLS AtenciÃƒÂ³n Auditorias">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y Carga XLS Contabilidad\Carga XLS PresentaciÃƒÂ³n EEFF">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

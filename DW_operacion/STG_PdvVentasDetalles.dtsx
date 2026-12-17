@@ -1,0 +1,1046 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/24/2020 12:13:32 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{1DA88457-1DD9-4972-A3FE-2BFB6E532861}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_PdvVentasDetalles"
+  DTS:PackageType="5"
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{5EBFFB80-0F31-4EA8-89E9-957E0418E4B3}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3C03AEE0-ADC9-4CBC-8F2B-40859DA24DAD}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="7">4/24/2020 12:20:20 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{861A6A70-35FA-4AFA-AA16-204981838398}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="7">4/24/2020 12:20:14 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga PDV_ventas_detalles x dia"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{AC0C260E-7815-4EE8-99B3-F109B6125A98}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga PDV_ventas_detalles x dia"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[PDV_ventas_detalles]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ID_transaccion]"
+                      cachedDataType="i4"
+                      cachedName="ID_transaccion"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ID_transaccion]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ID_transaccion]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ID_transaccion_detalle]"
+                      cachedDataType="i4"
+                      cachedName="ID_transaccion_detalle"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ID_transaccion_detalle]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ID_transaccion_detalle]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[articulo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="articulo"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[articulo]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[articulo]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[descripcion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="descripcion"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[descripcion]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[descripcion]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[cantidad]"
+                      cachedDataType="i4"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[unidad_medida]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="unidad_medida"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[unidad_medida]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[unidad_medida]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[precio_unitario]"
+                      cachedDataType="numeric"
+                      cachedName="precio_unitario"
+                      cachedPrecision="30"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_unitario]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_unitario]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[precio_iva_inicial]"
+                      cachedDataType="numeric"
+                      cachedName="precio_iva_inicial"
+                      cachedPrecision="30"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_iva_inicial]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_iva_inicial]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[precio_iva]"
+                      cachedDataType="numeric"
+                      cachedName="precio_iva"
+                      cachedPrecision="30"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_iva]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_iva]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[total_c_iva]"
+                      cachedDataType="numeric"
+                      cachedName="total_c_iva"
+                      cachedPrecision="30"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[total_c_iva]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[total_c_iva]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[norma_reparto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="norma_reparto"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[norma_reparto]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[norma_reparto]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[origen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="origen"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[origen]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[origen]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[bonificacion]"
+                      cachedDataType="i4"
+                      cachedName="bonificacion"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[bonificacion]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[bonificacion]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[cantidad_descuento]"
+                      cachedDataType="numeric"
+                      cachedName="cantidad_descuento"
+                      cachedPrecision="30"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad_descuento]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_descuento]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Cambio_medida]"
+                      cachedDataType="i4"
+                      cachedName="Cambio_medida"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cambio_medida]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cambio_medida]" />
+                    <inputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[html]"
+                      cachedCodepage="1252"
+                      cachedDataType="text"
+                      cachedName="html"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[html]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[html]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ID_transaccion]"
+                      dataType="i4"
+                      name="ID_transaccion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ID_transaccion_detalle]"
+                      dataType="i4"
+                      name="ID_transaccion_detalle" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[articulo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="articulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[unidad_medida]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="unidad_medida" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_unitario]"
+                      dataType="numeric"
+                      name="precio_unitario"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_iva_inicial]"
+                      dataType="numeric"
+                      name="precio_iva_inicial"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio_iva]"
+                      dataType="numeric"
+                      name="precio_iva"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[total_c_iva]"
+                      dataType="numeric"
+                      name="total_c_iva"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[norma_reparto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="norma_reparto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="origen" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[bonificacion]"
+                      dataType="i4"
+                      name="bonificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad_descuento]"
+                      dataType="numeric"
+                      name="cantidad_descuento"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cambio_medida]"
+                      dataType="i4"
+                      name="Cambio_medida" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[html]"
+                      codePage="1252"
+                      dataType="text"
+                      name="html" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT a.[ID_transaccion]
+      ,[ID_transaccion_detalle]
+      ,[articulo]
+      ,[descripcion]
+      ,[cantidad]
+      ,[unidad_medida]
+      ,[precio_unitario]
+      ,[precio_iva_inicial]
+      ,[precio_iva]
+      ,[total_c_iva]
+      ,[norma_reparto]
+      ,[origen]
+      ,[bonificacion]
+      ,a.[cantidad_descuento]
+      ,[Cambio_medida]
+      ,[html]
+  FROM [PDV_ventas_detalles] a
+inner join PDV_ventas_encabezado b on a.ID_transaccion=b.ID_transaccion
+where b.fecha_contabilizacion between ? and ?</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"ParÃƒÂ¡metro0:Input",{861A6A70-35FA-4AFA-AA16-204981838398};"ParÃƒÂ¡metro1:Input",{3C03AEE0-ADC9-4CBC-8F2B-40859DA24DAD};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{18EE193B-A85D-4CF1-BA97-CB724061438B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.34.sysCA]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ID_transaccion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ID_transaccion]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ID_transaccion]"
+                      name="ID_transaccion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ID_transaccion_detalle]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ID_transaccion_detalle]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ID_transaccion_detalle]"
+                      name="ID_transaccion_detalle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[articulo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[articulo]"
+                      length="20"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[articulo]"
+                      name="articulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[descripcion]"
+                      length="250"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[descripcion]"
+                      name="descripcion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[unidad_medida]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[unidad_medida]"
+                      length="20"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[unidad_medida]"
+                      name="unidad_medida"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_unitario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio_unitario]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_unitario]"
+                      name="precio_unitario"
+                      precision="30"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_iva_inicial]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio_iva_inicial]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_iva_inicial]"
+                      name="precio_iva_inicial"
+                      precision="30"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_iva]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio_iva]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio_iva]"
+                      name="precio_iva"
+                      precision="30"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[total_c_iva]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[total_c_iva]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[total_c_iva]"
+                      name="total_c_iva"
+                      precision="30"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[norma_reparto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[norma_reparto]"
+                      length="50"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[norma_reparto]"
+                      name="norma_reparto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[origen]"
+                      length="20"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[origen]"
+                      name="origen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[bonificacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[bonificacion]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[bonificacion]"
+                      name="bonificacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_descuento]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad_descuento]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_descuento]"
+                      name="cantidad_descuento"
+                      precision="30"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cambio_medida]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cambio_medida]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cambio_medida]"
+                      name="Cambio_medida"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[html]"
+                      codePage="1252"
+                      dataType="text"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[html]"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[html]"
+                      name="html"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ID_transaccion]"
+                      dataType="i4"
+                      name="ID_transaccion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ID_transaccion_detalle]"
+                      dataType="i4"
+                      name="ID_transaccion_detalle" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[articulo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="articulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[unidad_medida]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="unidad_medida" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio_unitario]"
+                      dataType="numeric"
+                      name="precio_unitario"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio_iva_inicial]"
+                      dataType="numeric"
+                      name="precio_iva_inicial"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio_iva]"
+                      dataType="numeric"
+                      name="precio_iva"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[total_c_iva]"
+                      dataType="numeric"
+                      name="total_c_iva"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[norma_reparto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="norma_reparto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="origen" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[bonificacion]"
+                      dataType="i4"
+                      name="bonificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad_descuento]"
+                      dataType="numeric"
+                      name="cantidad_descuento"
+                      precision="30"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cambio_medida]"
+                      dataType="i4"
+                      name="Cambio_medida" />
+                    <externalMetadataColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[html]"
+                      codePage="1252"
+                      dataType="text"
+                      name="html" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ID_transaccion]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ID_transaccion]"
+                      name="ID_transaccion" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ID_transaccion_detalle]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ID_transaccion_detalle]"
+                      name="ID_transaccion_detalle" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[articulo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[articulo]"
+                      name="articulo" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[descripcion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[descripcion]"
+                      name="descripcion" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[unidad_medida]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[unidad_medida]"
+                      name="unidad_medida" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio_unitario]"
+                      dataType="numeric"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio_unitario]"
+                      name="precio_unitario"
+                      precision="30"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio_iva_inicial]"
+                      dataType="numeric"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio_iva_inicial]"
+                      name="precio_iva_inicial"
+                      precision="30"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio_iva]"
+                      dataType="numeric"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio_iva]"
+                      name="precio_iva"
+                      precision="30"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[total_c_iva]"
+                      dataType="numeric"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[total_c_iva]"
+                      name="total_c_iva"
+                      precision="30"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[norma_reparto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[norma_reparto]"
+                      name="norma_reparto" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[origen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[origen]"
+                      name="origen" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[bonificacion]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[bonificacion]"
+                      name="bonificacion" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad_descuento]"
+                      dataType="numeric"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad_descuento]"
+                      name="cantidad_descuento"
+                      precision="30"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cambio_medida]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cambio_medida]"
+                      name="Cambio_medida" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[html]"
+                      codePage="1252"
+                      dataType="text"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[html]"
+                      name="html" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga PDV_ventas_detalles x dia.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Limpia PDV_ventas_detalles"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{50A60F92-E022-49EB-A076-013B812380A4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Limpia PDV_ventas_detalles"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table stg.PDV_ventas_detalles;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG selecciona fecha"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{2BF90D07-F119-441F-81FD-C57D8027F476}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG selecciona fecha"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="select Fecha_Inicial, Fecha_Final from Ctr_ActTablas&#xA; where IdEmpresa = ?  and Nombre='OINV';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial"
+            SQLTask:DtsVariableName="User::FechaInicial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final"
+            SQLTask:DtsVariableName="User::FechaFinal" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{B5E75368-D4ED-4BB7-9843-26AAF224D1BA}"
+      DTS:From="Package\STG Limpia PDV_ventas_detalles"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\STG selecciona fecha" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{473DE219-253C-4669-B466-198059C9D528}"
+      DTS:From="Package\STG selecciona fecha"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 1"
+      DTS:To="Package\Carga PDV_ventas_detalles x dia" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="233,42"
+          Id="Package\Carga PDV_ventas_detalles x dia"
+          TopLeft="121.5,278.5" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\STG Limpia PDV_ventas_detalles"
+          TopLeft="119.5,73.5" />
+        <NodeLayout
+          Size="186,42"
+          Id="Package\STG selecciona fecha"
+          TopLeft="112.5,169.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="236,115.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-30.5,54"
+              Start="0,0"
+              End="-30.5,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23"
+                    Point2="0,27"
+                    Point3="-4,27" />
+                  <mssgle:LineSegment
+                    End="-26.5,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.5,27"
+                    Point2="-30.5,27"
+                    Point3="-30.5,31" />
+                  <mssgle:LineSegment
+                    End="-30.5,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+          TopLeft="205.5,211.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="32.5,67"
+              Start="0,0"
+              End="32.5,59.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.5"
+                    Point2="0,33.5"
+                    Point3="4,33.5" />
+                  <mssgle:LineSegment
+                    End="28.5,33.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="28.5,33.5"
+                    Point2="32.5,33.5"
+                    Point3="32.5,37.5" />
+                  <mssgle:LineSegment
+                    End="32.5,59.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga PDV_ventas_detalles x dia">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB"
+          TopLeft="104.5,28.5" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB"
+          TopLeft="102.5,105.5" />
+        <EdgeLayout
+          Id="Package\Carga PDV_ventas_detalles x dia.Paths[Salida de origen de OLE DB]"
+          TopLeft="189.75,70.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35"
+              Start="0,0"
+              End="0,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga PDV_ventas_detalles x dia\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga PDV_ventas_detalles x dia\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

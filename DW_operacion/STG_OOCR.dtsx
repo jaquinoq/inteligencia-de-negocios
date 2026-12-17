@@ -1,0 +1,530 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/5/2020 6:19:50 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{5BB8BE54-06E2-42AD-824F-A28967F64424}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_OOCR"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{37E7B123-C4E1-4A2A-8D34-96407871E4C5}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga STG OOCR"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{61CFD2BC-4B90-4D03-A645-7488520E8F5D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga STG OOCR"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga STG OOCR\Genera OOCR"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera OOCR"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[CRD1]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+	OcrCode
+	,OcrName
+	,OcrTotal	
+	,CONCAT(?,'') IdEmpresa
+FROM OOCR</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga STG OOCR\Genera OOCR.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrCode]"
+                      length="8"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrCode]"
+                      name="OcrCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrName]"
+                      length="30"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrName]"
+                      name="OcrName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrTotal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrTotal]"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrTotal]"
+                      name="OcrTotal"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="8000"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrCode]"
+                      dataType="wstr"
+                      length="8"
+                      name="OcrCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrName]"
+                      dataType="wstr"
+                      length="30"
+                      name="OcrName" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrTotal]"
+                      dataType="numeric"
+                      name="OcrTotal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="IdEmpresa" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[OcrCode]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[OcrCode]"
+                      name="OcrCode" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[OcrName]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[OcrName]"
+                      name="OcrName" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[OcrTotal]"
+                      dataType="numeric"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[OcrTotal]"
+                      name="OcrTotal"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga STG OOCR\STG Carga de OOCR"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="STG Carga de OOCR"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[OOCR]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga STG OOCR\STG Carga de OOCR.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].Columns[OcrCode]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="OcrCode"
+                      externalMetadataColumnId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[OcrCode]"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrCode]" />
+                    <inputColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].Columns[OcrName]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="OcrName"
+                      externalMetadataColumnId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[OcrName]"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrName]" />
+                    <inputColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].Columns[OcrTotal]"
+                      cachedDataType="numeric"
+                      cachedName="OcrTotal"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[OcrTotal]"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[OcrTotal]" />
+                    <inputColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[OcrCode]"
+                      dataType="wstr"
+                      length="8"
+                      name="OcrCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[OcrName]"
+                      dataType="wstr"
+                      length="30"
+                      name="OcrName" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[OcrTotal]"
+                      dataType="numeric"
+                      name="OcrTotal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga STG OOCR\STG Carga de OOCR.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG OOCR\STG Carga de OOCR.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga STG OOCR\STG Carga de OOCR.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG OOCR\STG Carga de OOCR.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga STG OOCR.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga STG OOCR\STG Carga de OOCR.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga STG OOCR\Genera OOCR.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia STG OOCR"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{562BCF4A-F776-438A-944D-8A01583E8C2D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia STG OOCR"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table stg.OOCR;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{0711290C-3033-4769-83F7-7CE3F0EA4DEB}"
+      DTS:From="Package\Limpia STG OOCR"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga STG OOCR" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="160,42"
+          Id="Package\Carga STG OOCR"
+          TopLeft="132.5,207.5" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Limpia STG OOCR"
+          TopLeft="136.5,76.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="215.5,118.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,89"
+              Start="0,0"
+              End="0,81.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga STG OOCR">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Carga STG OOCR\Genera OOCR"
+          TopLeft="146.5,45.5" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Carga STG OOCR\STG Carga de OOCR"
+          TopLeft="145.5,139.5" />
+        <EdgeLayout
+          Id="Package\Carga STG OOCR.Paths[Salida de origen de OLE DB]"
+          TopLeft="218.5,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14.5,52"
+              Start="0,0"
+              End="14.5,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22"
+                    Point2="0,26"
+                    Point3="4,26" />
+                  <mssgle:LineSegment
+                    End="10.5,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10.5,26"
+                    Point2="14.5,26"
+                    Point3="14.5,30" />
+                  <mssgle:LineSegment
+                    End="14.5,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga STG OOCR\STG Carga de OOCR">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga STG OOCR\Genera OOCR">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

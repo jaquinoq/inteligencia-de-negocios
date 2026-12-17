@@ -1,0 +1,920 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/16/2025 2:40:01 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{4C338140-56A6-4447-B7C1-D8A1563D2A0D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package2"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{95578A63-D6B7-4F1B-99D6-CA227FC16F8F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Stock Lotes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2aaf0ee2-905e-499e-b0de-e062d3bc6630}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Stock Lotes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Stock Lotes\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactStockLotes]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Stock Lotes\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BatchNum]"
+                      cachedDataType="wstr"
+                      cachedLength="36"
+                      cachedName="BatchNum"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Lote]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[BatchNum]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ExpDate]"
+                      cachedDataType="dbDate"
+                      cachedName="ExpDate"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaVencimiento]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ExpDate]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[InDate]"
+                      cachedDataType="dbDate"
+                      cachedName="InDate"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaIngreso]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[InDate]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Quantity]"
+                      cachedDataType="r8"
+                      cachedName="Quantity"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Quantity]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Value]"
+                      cachedDataType="r8"
+                      cachedName="Value"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Valor]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Value]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DueDay]"
+                      cachedDataType="i4"
+                      cachedName="DueDay"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiasVencimiento]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DueDay]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[idCom]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="idCom"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[idCom]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[WhsCode]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="WhsCode"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Almacen]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[WhsCode]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[id_sucursal]"
+                      cachedDataType="i4"
+                      cachedName="id_sucursal"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[id_sucursal]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Dias_01_15]"
+                      cachedDataType="i4"
+                      cachedName="Dias_01_15"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_01_15]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_01_15]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Dias_16_30]"
+                      cachedDataType="i4"
+                      cachedName="Dias_16_30"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_16_30]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_16_30]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Dias_31_60]"
+                      cachedDataType="i4"
+                      cachedName="Dias_31_60"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_31_60]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_31_60]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Dias_61_90]"
+                      cachedDataType="i4"
+                      cachedName="Dias_61_90"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_61_90]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_61_90]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Dias_91_180]"
+                      cachedDataType="i4"
+                      cachedName="Dias_91_180"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_91_180]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_91_180]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Dias_181_360]"
+                      cachedDataType="i4"
+                      cachedName="Dias_181_360"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_181_360]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_181_360]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mas_361_dias]"
+                      cachedDataType="i4"
+                      cachedName="Mas_361_dias"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mas_361_dias]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Mas_361_dias]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mas_0_diasVencidos]"
+                      cachedDataType="r8"
+                      cachedName="Mas_0_diasVencidos"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mas_0_diasVencidos]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Mas_0_diasVencidos]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="8"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaVencimiento]"
+                      dataType="dbDate"
+                      name="FechaVencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaIngreso]"
+                      dataType="dbDate"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cantidad]"
+                      dataType="r8"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Valor]"
+                      dataType="r8"
+                      name="Valor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiasVencimiento]"
+                      dataType="i4"
+                      name="DiasVencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_01_15]"
+                      dataType="i4"
+                      name="Dias_01_15" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_16_30]"
+                      dataType="i4"
+                      name="Dias_16_30" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_31_60]"
+                      dataType="i4"
+                      name="Dias_31_60" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_61_90]"
+                      dataType="i4"
+                      name="Dias_61_90" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_91_180]"
+                      dataType="i4"
+                      name="Dias_91_180" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dias_181_360]"
+                      dataType="i4"
+                      name="Dias_181_360" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mas_361_dias]"
+                      dataType="i4"
+                      name="Mas_361_dias" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mas_0_diasVencidos]"
+                      dataType="i4"
+                      name="Mas_0_diasVencidos" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Stock Lotes\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Lotes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Lotes\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Stock Lotes\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">DECLARE @Empresa INT = ?;
+SELECT
+	@Empresa AS idCom,
+	CONCAT(@Empresa,T0.[ItemCode]) AS [ItemCode],
+	T0.[BatchNum],
+	T0.[WhsCode],
+	T0.[InDate],
+	T0.[ExpDate],
+	T0.[Quantity],
+	T1.[AvgPrice] * T0.[Quantity] AS [Value]
+	,ISNULL(DATEDIFF(d,GETDATE(),ExpDate),9999) AS [DueDay]
+	,id_sucursal
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),0) BETWEEN 1 AND 15 THEN [Quantity] ELSE 0 END AS Dias_01_15
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),0) BETWEEN 16 AND 30 THEN [Quantity] ELSE 0 END AS Dias_16_30
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),0) BETWEEN 31 AND 60 THEN [Quantity] ELSE 0 END AS Dias_31_60
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),0) BETWEEN 61 AND 90 THEN [Quantity] ELSE 0 END AS Dias_61_90
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),0) BETWEEN 91 AND 180 THEN [Quantity] ELSE 0 END AS Dias_91_180
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),0) BETWEEN 181 AND 360 THEN [Quantity] ELSE 0 END AS Dias_181_360
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),9999) &gt;= 361 THEN [Quantity] ELSE 0 END AS Mas_361_dias
+	,CASE WHEN ISNULL(DATEDIFF(d,GETDATE(),ExpDate),-0) &lt; 0 THEN [Quantity] ELSE 0 END AS Mas_0_diasVencidos
+FROM [stg].[OIBT] T0
+INNER JOIN [stg].[OITM] T1 ON T0.ItemCode = T1.ItemCode
+WHERE T0.[Quantity] &gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Stock Lotes\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[idCom]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[idCom]"
+                      length="8000"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[idCom]"
+                      name="idCom"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="4000"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[BatchNum]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[BatchNum]"
+                      length="36"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[BatchNum]"
+                      name="BatchNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[WhsCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[WhsCode]"
+                      length="8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[WhsCode]"
+                      name="WhsCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[InDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[InDate]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[InDate]"
+                      name="InDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ExpDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ExpDate]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ExpDate]"
+                      name="ExpDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Value]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Value]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Value]"
+                      name="Value"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DueDay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DueDay]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DueDay]"
+                      name="DueDay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[id_sucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[id_sucursal]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[id_sucursal]"
+                      name="id_sucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_01_15]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_01_15]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_01_15]"
+                      name="Dias_01_15"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_16_30]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_16_30]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_16_30]"
+                      name="Dias_16_30"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_31_60]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_31_60]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_31_60]"
+                      name="Dias_31_60"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_61_90]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_61_90]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_61_90]"
+                      name="Dias_61_90"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_91_180]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_91_180]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_91_180]"
+                      name="Dias_91_180"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_181_360]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_181_360]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_181_360]"
+                      name="Dias_181_360"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Mas_361_dias]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Mas_361_dias]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Mas_361_dias]"
+                      name="Mas_361_dias"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Mas_0_diasVencidos]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Mas_0_diasVencidos]"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Mas_0_diasVencidos]"
+                      name="Mas_0_diasVencidos"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[idCom]"
+                      dataType="i4"
+                      name="idCom" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="62"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[BatchNum]"
+                      dataType="wstr"
+                      length="36"
+                      name="BatchNum" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[WhsCode]"
+                      dataType="wstr"
+                      length="8"
+                      name="WhsCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[InDate]"
+                      dataType="dbDate"
+                      name="InDate" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ExpDate]"
+                      dataType="dbDate"
+                      name="ExpDate" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      dataType="r8"
+                      name="Quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Value]"
+                      dataType="r8"
+                      name="Value" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DueDay]"
+                      dataType="i4"
+                      name="DueDay" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[id_sucursal]"
+                      dataType="i4"
+                      name="id_sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_01_15]"
+                      dataType="r8"
+                      name="Dias_01_15" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_16_30]"
+                      dataType="r8"
+                      name="Dias_16_30" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_31_60]"
+                      dataType="r8"
+                      name="Dias_31_60" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_61_90]"
+                      dataType="r8"
+                      name="Dias_61_90" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_91_180]"
+                      dataType="r8"
+                      name="Dias_91_180" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_181_360]"
+                      dataType="r8"
+                      name="Dias_181_360" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Mas_361_dias]"
+                      dataType="r8"
+                      name="Mas_361_dias" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Mas_0_diasVencidos]"
+                      dataType="r8"
+                      name="Mas_0_diasVencidos" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[idCom]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[idCom]"
+                      name="idCom" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="62"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[BatchNum]"
+                      dataType="wstr"
+                      length="36"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[BatchNum]"
+                      name="BatchNum" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[WhsCode]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[WhsCode]"
+                      name="WhsCode" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[InDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[InDate]"
+                      name="InDate" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ExpDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ExpDate]"
+                      name="ExpDate" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Value]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Value]"
+                      name="Value" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DueDay]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DueDay]"
+                      name="DueDay" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[id_sucursal]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[id_sucursal]"
+                      name="id_sucursal" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_01_15]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_01_15]"
+                      name="Dias_01_15" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_16_30]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_16_30]"
+                      name="Dias_16_30" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_31_60]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_31_60]"
+                      name="Dias_31_60" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_61_90]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_61_90]"
+                      name="Dias_61_90" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_91_180]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_91_180]"
+                      name="Dias_91_180" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_181_360]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_181_360]"
+                      name="Dias_181_360" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Mas_361_dias]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Mas_361_dias]"
+                      name="Mas_361_dias" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Mas_0_diasVencidos]"
+                      dataType="r8"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Mas_0_diasVencidos]"
+                      name="Mas_0_diasVencidos" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Stock Lotes.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga Stock Lotes\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga Stock Lotes\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia Stock lotes DW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{88cc8c91-f137-41c2-bac3-7dd9b7f407e9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia Stock lotes DW"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM FactStockLotes WHERE IdEmpresa=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{DA788D8B-B5F2-42CA-B2CB-37955D400F45}"
+      DTS:From="Package\Limpia Stock lotes DW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n"
+      DTS:To="Package\Carga Stock Lotes" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga Stock Lotes"
+          TopLeft="87,158" />
+        <NodeLayout
+          Size="184,42"
+          Id="Package\Limpia Stock lotes DW"
+          TopLeft="79,60" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n]"
+          TopLeft="170,102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56"
+              Start="0,0"
+              End="0,48.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Stock Lotes">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga Stock Lotes\Origen de OLE DB"
+          TopLeft="39.5,33.5" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Carga Stock Lotes\OLE DB Destination"
+          TopLeft="30.5,165.5" />
+        <EdgeLayout
+          Id="Package\Carga Stock Lotes.Paths[Salida de origen de OLE DB]"
+          TopLeft="118.75,75.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,90"
+              Start="0,0"
+              End="0,82.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,82.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Stock Lotes\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Stock Lotes\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

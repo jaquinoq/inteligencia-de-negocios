@@ -1,0 +1,850 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{C1A478A9-8CE5-404D-801D-1A5E5C572E1F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{1E916C33-8FDE-41D3-A3DF-EBD37A165228}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga OSLP"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{0290CB4E-AAB9-434A-BEA1-ABF28EA014AF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga OSLP"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga OSLP\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga OSLP\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SlpCode]"
+                      cachedDataType="i4"
+                      cachedName="SlpCode"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SlpCode]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[SlpCode]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SlpName]"
+                      cachedDataType="wstr"
+                      cachedLength="155"
+                      cachedName="SlpName"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SlpName]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[SlpName]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Memo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Memo"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Memo]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Memo]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Commission]"
+                      cachedDataType="numeric"
+                      cachedName="Commission"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Commission]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Commission]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[GroupCode]"
+                      cachedDataType="i2"
+                      cachedName="GroupCode"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GroupCode]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[GroupCode]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Locked]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Locked"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Locked]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Locked]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DataSource]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="DataSource"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DataSource]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[DataSource]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UserSign]"
+                      cachedDataType="i2"
+                      cachedName="UserSign"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UserSign]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[UserSign]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EmpID]"
+                      cachedDataType="i4"
+                      cachedName="EmpID"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EmpID]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[EmpID]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Active]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Active"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Active]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Active]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Telephone]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Telephone"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Telephone]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telephone]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mobil]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Mobil"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mobil]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobil]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Fax]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Fax"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fax]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fax]" />
+                    <inputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Email]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Email"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SlpCode]"
+                      dataType="i4"
+                      name="SlpCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SlpName]"
+                      dataType="wstr"
+                      length="155"
+                      name="SlpName" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Memo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Memo" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Commission]"
+                      dataType="numeric"
+                      name="Commission"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GroupCode]"
+                      dataType="i2"
+                      name="GroupCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Locked]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Locked" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DataSource]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="DataSource" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UserSign]"
+                      dataType="i2"
+                      name="UserSign" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EmpID]"
+                      dataType="i4"
+                      name="EmpID" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Active]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Active" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Telephone]"
+                      dataType="wstr"
+                      length="50"
+                      name="Telephone" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mobil]"
+                      dataType="wstr"
+                      length="50"
+                      name="Mobil" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fax]"
+                      dataType="wstr"
+                      length="50"
+                      name="Fax" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      dataType="wstr"
+                      length="100"
+                      name="Email" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga OSLP\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga OSLP\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga OSLP\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga OSLP\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+SlpCode,
+SlpName,
+Memo,
+Commission,
+GroupCode,
+Locked,
+DataSource,
+UserSign,
+EmpID,
+Active,
+Telephone,
+Mobil,
+Fax,
+Email
+FROM OSLP</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga OSLP\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.34.Agro Importaciones]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[SlpCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SlpCode]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[SlpCode]"
+                      name="SlpCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[SlpName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SlpName]"
+                      length="155"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[SlpName]"
+                      name="SlpName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Memo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Memo]"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Memo]"
+                      name="Memo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Commission]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Commission]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Commission]"
+                      name="Commission"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[GroupCode]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GroupCode]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[GroupCode]"
+                      name="GroupCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Locked]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Locked]"
+                      length="1"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Locked]"
+                      name="Locked"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[DataSource]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DataSource]"
+                      length="1"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[DataSource]"
+                      name="DataSource"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[UserSign]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UserSign]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[UserSign]"
+                      name="UserSign"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[EmpID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[EmpID]"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[EmpID]"
+                      name="EmpID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Active]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Active]"
+                      length="1"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Active]"
+                      name="Active"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telephone]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Telephone]"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Telephone]"
+                      name="Telephone"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobil]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mobil]"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mobil]"
+                      name="Mobil"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fax]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Fax]"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fax]"
+                      name="Fax"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      length="100"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email]"
+                      name="Email"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SlpCode]"
+                      dataType="i4"
+                      name="SlpCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SlpName]"
+                      dataType="wstr"
+                      length="155"
+                      name="SlpName" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Memo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Memo" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Commission]"
+                      dataType="numeric"
+                      name="Commission"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GroupCode]"
+                      dataType="i2"
+                      name="GroupCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Locked]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Locked" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DataSource]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="DataSource" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UserSign]"
+                      dataType="i2"
+                      name="UserSign" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[EmpID]"
+                      dataType="i4"
+                      name="EmpID" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Active]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Active" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Telephone]"
+                      dataType="wstr"
+                      length="50"
+                      name="Telephone" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mobil]"
+                      dataType="wstr"
+                      length="50"
+                      name="Mobil" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Fax]"
+                      dataType="wstr"
+                      length="50"
+                      name="Fax" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      dataType="wstr"
+                      length="100"
+                      name="Email" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SlpCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SlpCode]"
+                      name="SlpCode" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SlpName]"
+                      dataType="wstr"
+                      length="155"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SlpName]"
+                      name="SlpName" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Memo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Memo]"
+                      name="Memo" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Commission]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Commission]"
+                      name="Commission"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GroupCode]"
+                      dataType="i2"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GroupCode]"
+                      name="GroupCode" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Locked]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Locked]"
+                      name="Locked" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DataSource]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DataSource]"
+                      name="DataSource" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UserSign]"
+                      dataType="i2"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UserSign]"
+                      name="UserSign" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[EmpID]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[EmpID]"
+                      name="EmpID" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Active]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Active]"
+                      name="Active" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Telephone]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Telephone]"
+                      name="Telephone" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mobil]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mobil]"
+                      name="Mobil" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Fax]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Fax]"
+                      name="Fax" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      name="Email" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga OSLP.Paths[OLE DB Source Output]"
+              endId="Package\STG Carga OSLP\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\STG Carga OSLP\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG limpia OSLP"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{68EA5143-A14A-483F-9069-9A5C5056B6B8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG limpia OSLP"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="Truncate table stg.OSLP;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{0B783FEC-098C-4E10-BAA0-7482AD21F1C5}"
+      DTS:From="Package\STG limpia OSLP"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\STG Carga OSLP" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="167,42"
+          Id="Package\STG Carga OSLP"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="166,42"
+          Id="Package\STG limpia OSLP"
+          TopLeft="145.5,49.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="231.75,91.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,71"
+              Start="0,0"
+              End="0,63.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,63.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\STG Carga OSLP">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\STG Carga OSLP\OLE DB Source"
+          TopLeft="160,313" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\STG Carga OSLP\OLE DB Destination"
+          TopLeft="148,416" />
+        <EdgeLayout
+          Id="Package\STG Carga OSLP.Paths[OLE DB Source Output]"
+          TopLeft="234.25,355">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61"
+              Start="0,0"
+              End="0,53.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga OSLP\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga OSLP\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

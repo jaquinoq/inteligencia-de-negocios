@@ -1,0 +1,1600 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/30/2022 12:23:17 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{0987A1E2-2E89-429F-BA23-27BF14218678}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_KPIsIT"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{67DD1B21-EE70-4ABE-8441-44B76EDA9DC1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 2]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{C3B2DFB7-95CF-43FB-8368-FADA95E3444F}"
+      DTS:ObjectName="Excel Connection Manager 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\IT - Proyectos IT 2022.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Lee y carga XLS IT"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{018C60E5-ABA8-43AE-88D9-E9B09FBB3EC2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Lee y carga XLS IT"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga Confiabilidad InformaciÃƒÂ³n"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ITConfiabilidadInformacion]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].Columns[Mes]"
+                      cachedDataType="date"
+                      cachedName="Mes"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[Mes]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].Columns[Incidentes]"
+                      cachedDataType="r8"
+                      cachedName="Incidentes"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].ExternalColumns[incidente]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[Incidentes]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].Columns[%]"
+                      cachedDataType="r8"
+                      cachedName="%"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[%]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].ExternalColumns[incidente]"
+                      dataType="i4"
+                      name="incidente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      dataType="numeric"
+                      name="PorcentajeCumplimiento"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga Cumplimiento Normas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ITCumplimientoNormas]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].Columns[Mes]"
+                      cachedDataType="date"
+                      cachedName="Mes"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[Mes]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].Columns[Incidentes]"
+                      cachedDataType="r8"
+                      cachedName="Incidentes"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].ExternalColumns[incidente]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[Incidentes]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].Columns[%]"
+                      cachedDataType="r8"
+                      cachedName="%"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[%]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].ExternalColumns[incidente]"
+                      dataType="i4"
+                      name="incidente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      dataType="numeric"
+                      name="PorcentajeCumplimiento"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga Incidentes Seguridad"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ITIncidentesSeguridad]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].Columns[Mes]"
+                      cachedDataType="date"
+                      cachedName="Mes"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[Mes]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].Columns[Incidentes]"
+                      cachedDataType="r8"
+                      cachedName="Incidentes"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].ExternalColumns[incidente]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[Incidentes]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].Columns[%]"
+                      cachedDataType="r8"
+                      cachedName="%"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[%]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].ExternalColumns[incidente]"
+                      dataType="i4"
+                      name="incidente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeCumplimiento]"
+                      dataType="numeric"
+                      name="PorcentajeCumplimiento"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS IT\Carga Proyectos IT"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga Proyectos IT"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ITEjecucionProyectos]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].Columns[Area]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Area"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Area]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Area]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].Columns[Periodo]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Periodo"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Periodo]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Periodo]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].Columns[DescripciÃƒÂ³n]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="DescripciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Descripcion]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[DescripciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].Columns[Solicitado por]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Solicitado por"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Solicitante]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Solicitado por]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].Columns[%]"
+                      cachedDataType="r8"
+                      cachedName="%"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cumplimiento]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[%]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="100"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Area]"
+                      dataType="wstr"
+                      length="50"
+                      name="Area" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Periodo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Periodo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Descripcion]"
+                      dataType="wstr"
+                      length="300"
+                      name="Descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Solicitante]"
+                      dataType="wstr"
+                      length="100"
+                      name="Solicitante" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cumplimiento]"
+                      dataType="numeric"
+                      name="Cumplimiento"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Proyectos IT.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Carga Proyectos IT.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Carga Proyectos IT.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS Confiabilidad InformaciÃƒÂ³n"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">'Confiabilidad Informacion$'</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[Mes]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].ExternalColumns[Mes]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[Incidentes]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].ExternalColumns[Incidentes]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[Incidentes]"
+                      name="Incidentes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].Columns[%]"
+                      name="%"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].ExternalColumns[Mes]"
+                      dataType="date"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].ExternalColumns[Incidentes]"
+                      dataType="r8"
+                      name="Incidentes" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      dataType="r8"
+                      name="%" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[Mes]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[Incidentes]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[Incidentes]"
+                      name="Incidentes" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      name="%" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS Cumplimiento Normas"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">'Cumplimiento Normas$'</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[Mes]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].ExternalColumns[Mes]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[Incidentes]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].ExternalColumns[Incidentes]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[Incidentes]"
+                      name="Incidentes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].Columns[%]"
+                      name="%"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].ExternalColumns[Mes]"
+                      dataType="date"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].ExternalColumns[Incidentes]"
+                      dataType="r8"
+                      name="Incidentes" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      dataType="r8"
+                      name="%" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[Mes]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[Incidentes]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[Incidentes]"
+                      name="Incidentes" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      name="%" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS Incidentes Seguridad"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">'Incidentes Seguridad$'</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[Mes]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].ExternalColumns[Mes]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[Incidentes]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].ExternalColumns[Incidentes]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[Incidentes]"
+                      name="Incidentes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].Columns[%]"
+                      name="%"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].ExternalColumns[Mes]"
+                      dataType="date"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].ExternalColumns[Incidentes]"
+                      dataType="r8"
+                      name="Incidentes" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      dataType="r8"
+                      name="%" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[Mes]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[Incidentes]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[Incidentes]"
+                      name="Incidentes" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      name="%" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS Proyectos IT"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">'Proyectos IT$'</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 2]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Area]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Area]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Area]"
+                      name="Area"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Periodo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Periodo]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Periodo]"
+                      name="Periodo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[DescripciÃƒÂ³n]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[DescripciÃƒÂ³n]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[DescripciÃƒÂ³n]"
+                      name="DescripciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Solicitado por]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Solicitado por]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[Solicitado por]"
+                      name="Solicitado por"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].Columns[%]"
+                      name="%"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Area]"
+                      dataType="wstr"
+                      length="255"
+                      name="Area" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Periodo]"
+                      dataType="wstr"
+                      length="255"
+                      name="Periodo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[DescripciÃƒÂ³n]"
+                      dataType="wstr"
+                      length="255"
+                      name="DescripciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[Solicitado por]"
+                      dataType="wstr"
+                      length="255"
+                      name="Solicitado por" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel].ExternalColumns[%]"
+                      dataType="r8"
+                      name="%" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Area]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Area]"
+                      name="Area" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Periodo]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Periodo]"
+                      name="Periodo" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[DescripciÃƒÂ³n]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[DescripciÃƒÂ³n]"
+                      name="DescripciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Solicitado por]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[Solicitado por]"
+                      name="Solicitado por" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[%]"
+                      name="%" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel]"
+              endId="Package\Lee y carga XLS IT\Carga Proyectos IT.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y carga XLS IT\Lee XLS Proyectos IT.Outputs[Salida de origen de Excel]" />
+            <path
+              refId="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel1]"
+              endId="Package\Lee y carga XLS IT\Carga Incidentes Seguridad.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad.Outputs[Salida de origen de Excel]" />
+            <path
+              refId="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel2]"
+              endId="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n.Outputs[Salida de origen de Excel]" />
+            <path
+              refId="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel3]"
+              endId="Package\Lee y carga XLS IT\Carga Cumplimiento Normas.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas.Outputs[Salida de origen de Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia tablas STG IT"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{BEF3F741-F7EA-4BB6-B1F3-D2AC09F6EA37}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia tablas STG IT"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG.ITEjecucionProyectos;&#xA;TRUNCATE TABLE STG.ITIncidentesSeguridad;&#xA;TRUNCATE TABLE STG.ITConfiabilidadInformacion;&#xA;TRUNCATE TABLE STG.ITCumplimientoNormas;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{F5C65198-E9FD-4FF6-82C6-A6A4455EBC57}"
+      DTS:From="Package\Limpia tablas STG IT"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Lee y carga XLS IT" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Lee y carga XLS IT"
+          TopLeft="158.5,158.5" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Limpia tablas STG IT"
+          TopLeft="152.5,36.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="241.75,78.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,80"
+              Start="0,0"
+              End="0,72.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Lee y carga XLS IT">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="240,42"
+          Id="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n"
+          TopLeft="604.5,50.5" />
+        <NodeLayout
+          Size="209,42"
+          Id="Package\Lee y carga XLS IT\Carga Incidentes Seguridad"
+          TopLeft="385.5,181.5" />
+        <NodeLayout
+          Size="179,42"
+          Id="Package\Lee y carga XLS IT\Lee XLS Proyectos IT"
+          TopLeft="144.5,50.5" />
+        <NodeLayout
+          Size="219,42"
+          Id="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad"
+          TopLeft="367.5,49.5" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\Lee y carga XLS IT\Carga Cumplimiento Normas"
+          TopLeft="925.5,178.5" />
+        <NodeLayout
+          Size="223,42"
+          Id="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas"
+          TopLeft="901.5,49.5" />
+        <NodeLayout
+          Size="169,42"
+          Id="Package\Lee y carga XLS IT\Carga Proyectos IT"
+          TopLeft="142.5,170.5" />
+        <NodeLayout
+          Size="230,42"
+          Id="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n"
+          TopLeft="638.5,181.5" />
+        <EdgeLayout
+          Id="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel3]"
+          TopLeft="1013,91.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="19,87"
+              Start="0,0"
+              End="19,79.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.5"
+                    Point2="0,43.5"
+                    Point3="4,43.5" />
+                  <mssgle:LineSegment
+                    End="15,43.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15,43.5"
+                    Point2="19,43.5"
+                    Point3="19,47.5" />
+                  <mssgle:LineSegment
+                    End="19,79.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel2]"
+          TopLeft="724.5,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="29,89"
+              Start="0,0"
+              End="29,81.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,40.5"
+                    Point2="0,44.5"
+                    Point3="4,44.5" />
+                  <mssgle:LineSegment
+                    End="25,44.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="25,44.5"
+                    Point2="29,44.5"
+                    Point3="29,48.5" />
+                  <mssgle:LineSegment
+                    End="29,81.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel1]"
+          TopLeft="477,91.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="13,90"
+              Start="0,0"
+              End="13,82.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,41"
+                    Point2="0,45"
+                    Point3="4,45" />
+                  <mssgle:LineSegment
+                    End="9,45" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9,45"
+                    Point2="13,45"
+                    Point3="13,49" />
+                  <mssgle:LineSegment
+                    End="13,82.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Lee y carga XLS IT.Paths[Salida de origen de Excel]"
+          TopLeft="230.5,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,78"
+              Start="0,0"
+              End="0,70.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,70.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Lee XLS Confiabilidad InformaciÃƒÂ³n">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Carga Incidentes Seguridad">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Lee XLS Proyectos IT">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Lee XLS Incidentes Seguridad">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Carga Cumplimiento Normas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Lee XLS Cumplimiento Normas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Carga Proyectos IT">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS IT\Carga Confiabilidad InformaciÃƒÂ³n">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

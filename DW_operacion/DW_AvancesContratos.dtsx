@@ -1,0 +1,1157 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/27/2020 11:17:01 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{DB006736-AB5C-48BF-8746-72F5288901CF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_AvancesContratos"
+  DTS:PackageType="5"
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{7FFA0946-7E0A-4B12-B895-1AC0F4993916}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga FacttAvancesContratos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{2E493EAA-A259-4783-B205-282EE6F76DD2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga FacttAvancesContratos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactAvancesContratos]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[codigoVendedor]"
+                      cachedDataType="i4"
+                      cachedName="codigoVendedor"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[codigoVendedor]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigoVendedor]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoVendedor]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="IdCodigoVendedor"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoVendedor]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[datekey]"
+                      cachedDataType="dbDate"
+                      cachedName="datekey"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[datekey]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[anio]"
+                      cachedDataType="i4"
+                      cachedName="anio"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[anio]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[anio]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[mes]"
+                      cachedDataType="i4"
+                      cachedName="mes"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[mes]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mes]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="IdCodigoCliente"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="IdCodigoProducto"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoProducto]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Id_contrato]"
+                      cachedDataType="i4"
+                      cachedName="Id_contrato"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_contrato]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Id_cotizacion]"
+                      cachedDataType="i4"
+                      cachedName="Id_cotizacion"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_cotizacion]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_cotizacion]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Codigo_empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Codigo_empresa"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Codigo_empresa]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo_empresa]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Tipo_contrato]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Tipo_contrato"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_contrato]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_contrato]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Estado_contrato]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="Estado_contrato"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado_contrato]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Estado_contrato]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Id_producto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Id_producto"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_producto]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_producto]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Precio_Q]"
+                      cachedDataType="numeric"
+                      cachedName="Precio_Q"
+                      cachedPrecision="38"
+                      cachedScale="8"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Precio_Q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Precio_Q]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Ensacado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="Ensacado"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ensacado]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ensacado]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Flete]"
+                      cachedDataType="numeric"
+                      cachedName="Flete"
+                      cachedPrecision="37"
+                      cachedScale="20"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Flete]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Cantidad_q]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad_q"
+                      cachedPrecision="38"
+                      cachedScale="15"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad_q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cantidad_q]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Despachado_q]"
+                      cachedDataType="numeric"
+                      cachedName="Despachado_q"
+                      cachedPrecision="38"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Despachado_q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Despachado_q]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Saldo_q]"
+                      cachedDataType="numeric"
+                      cachedName="Saldo_q"
+                      cachedPrecision="38"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo_q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo_q]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Fecha_inicio]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha_inicio"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_inicio]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_inicio]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Fecha_vencimiento]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha_vencimiento"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_vencimiento]" />
+                    <inputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Vendedor]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="Vendedor"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Vendedor]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Vendedor]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_contrato]"
+                      dataType="i4"
+                      name="Id_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_cotizacion]"
+                      dataType="i4"
+                      name="Id_cotizacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[codigoVendedor]"
+                      dataType="i4"
+                      name="codigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="5"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Codigo_empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Tipo_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Estado_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdCodigoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Precio_Q]"
+                      dataType="numeric"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ensacado" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete]"
+                      dataType="numeric"
+                      name="Flete"
+                      precision="37"
+                      scale="20" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad_q]"
+                      dataType="numeric"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Despachado_q]"
+                      dataType="numeric"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo_q]"
+                      dataType="numeric"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_inicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_vencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Vendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[mes]"
+                      dataType="i4"
+                      name="mes" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[anio]"
+                      dataType="i4"
+                      name="anio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga FacttAvancesContratos\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+(select top 1 id_ventas_SAP from stg.IdContratosAgro x where x.id_contrato=y.id_contrato)
+codigoVendedor,
+cast(concat(?,(select top 1 id_ventas_SAP from stg.IdContratosAgro x where x.id_contrato=y.id_contrato)) as nvarchar(5)) IdCodigoVendedor,
+cast(fecha_inicio as date) datekey,
+year(fecha_inicio) anio,
+month(Fecha_inicio)mes,
+cast(concat(?, Codigo_empresa)as nvarchar(50))IdCodigoCliente,
+cast(concat(?, Id_producto)as nvarchar(50))IdCodigoProducto,
+*
+from stg.DetalleAvanceContratosBO y</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"ParÃƒÂ¡metro0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"ParÃƒÂ¡metro1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"ParÃƒÂ¡metro2:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigoVendedor]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[codigoVendedor]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigoVendedor]"
+                      name="codigoVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      length="5"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[datekey]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[datekey]"
+                      name="datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[anio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[anio]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[anio]"
+                      name="anio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[mes]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mes]"
+                      name="mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoProducto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoProducto]"
+                      name="IdCodigoProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_contrato]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_contrato]"
+                      name="Id_contrato"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_cotizacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_cotizacion]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_cotizacion]"
+                      name="Id_cotizacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="150"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Codigo_empresa]"
+                      length="30"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo_empresa]"
+                      name="Codigo_empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_contrato]"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Tipo_contrato]"
+                      name="Tipo_contrato"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado_contrato]"
+                      length="12"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Estado_contrato]"
+                      name="Estado_contrato"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_producto]"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Id_producto]"
+                      name="Id_producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Precio_Q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Precio_Q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Precio_Q]"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Ensacado]"
+                      length="2"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Ensacado]"
+                      name="Ensacado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Flete]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Flete]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Flete]"
+                      name="Flete"
+                      precision="37"
+                      scale="20"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cantidad_q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad_q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cantidad_q]"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Despachado_q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Despachado_q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Despachado_q]"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo_q]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo_q]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo_q]"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_inicio]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_inicio]"
+                      name="Fecha_inicio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      name="Fecha_vencimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Vendedor]"
+                      length="150"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Vendedor]"
+                      name="Vendedor"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[codigoVendedor]"
+                      dataType="i4"
+                      name="codigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="5"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[datekey]"
+                      dataType="dbDate"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[anio]"
+                      dataType="i4"
+                      name="anio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[mes]"
+                      dataType="i4"
+                      name="mes" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdCodigoProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_contrato]"
+                      dataType="i4"
+                      name="Id_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_cotizacion]"
+                      dataType="i4"
+                      name="Id_cotizacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Codigo_empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Tipo_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="Estado_contrato" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id_producto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Precio_Q]"
+                      dataType="numeric"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="Ensacado" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Flete]"
+                      dataType="numeric"
+                      name="Flete"
+                      precision="37"
+                      scale="20" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad_q]"
+                      dataType="numeric"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Despachado_q]"
+                      dataType="numeric"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo_q]"
+                      dataType="numeric"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_inicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_vencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      name="Vendedor" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[codigoVendedor]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[codigoVendedor]"
+                      name="codigoVendedor" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[datekey]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[datekey]"
+                      name="datekey" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[anio]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[anio]"
+                      name="anio" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[mes]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[mes]"
+                      name="mes" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoProducto]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoProducto]"
+                      name="IdCodigoProducto" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_contrato]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_contrato]"
+                      name="Id_contrato" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_cotizacion]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_cotizacion]"
+                      name="Id_cotizacion" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Codigo_empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Codigo_empresa]"
+                      name="Codigo_empresa" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Tipo_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Tipo_contrato]"
+                      name="Tipo_contrato" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Estado_contrato]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Estado_contrato]"
+                      name="Estado_contrato" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_producto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Id_producto]"
+                      name="Id_producto" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Precio_Q]"
+                      dataType="numeric"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Precio_Q]"
+                      name="Precio_Q"
+                      precision="38"
+                      scale="8" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Ensacado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Ensacado]"
+                      name="Ensacado" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Flete]"
+                      dataType="numeric"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Flete]"
+                      name="Flete"
+                      precision="37"
+                      scale="20" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad_q]"
+                      dataType="numeric"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad_q]"
+                      name="Cantidad_q"
+                      precision="38"
+                      scale="15" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Despachado_q]"
+                      dataType="numeric"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Despachado_q]"
+                      name="Despachado_q"
+                      precision="38"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Saldo_q]"
+                      dataType="numeric"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Saldo_q]"
+                      name="Saldo_q"
+                      precision="38"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_inicio]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_inicio]"
+                      name="Fecha_inicio" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha_vencimiento]"
+                      name="Fecha_vencimiento" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Vendedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="150"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Vendedor]"
+                      name="Vendedor" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga FacttAvancesContratos.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga FacttAvancesContratos\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga FacttAvancesContratos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia FactAvancesContratos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{C890D1D3-A0D3-46A4-925C-B737C5A624C6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia FactAvancesContratos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="truncate table FactAvancesContratos;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{4E402338-3325-4257-9AB6-CDAA520EAE08}"
+      DTS:From="Package\Limpia FactAvancesContratos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga FacttAvancesContratos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Carga FacttAvancesContratos"
+          TopLeft="209.5,154.5" />
+        <NodeLayout
+          Size="216,42"
+          Id="Package\Limpia FactAvancesContratos"
+          TopLeft="205.5,72.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="315.75,114.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga FacttAvancesContratos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga FacttAvancesContratos\Origen de OLE DB"
+          TopLeft="347.5,38.5" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Carga FacttAvancesContratos\Destino de OLE DB 1"
+          TopLeft="344.5,127.5" />
+        <EdgeLayout
+          Id="Package\Carga FacttAvancesContratos.Paths[Salida de origen de OLE DB]"
+          TopLeft="431.25,80.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47"
+              Start="0,0"
+              End="0,39.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga FacttAvancesContratos\Destino de OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga FacttAvancesContratos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

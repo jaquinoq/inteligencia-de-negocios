@@ -1,0 +1,550 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:44:18 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{3E04167D-9D8A-41DF-8A4E-C4D9846209B9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_TipoCambioEmpresa"
+  DTS:PackageType="5"
+  DTS:VersionBuild="46"
+  DTS:VersionGUID="{68FF8BE9-3ECE-49A9-BE3A-6FE9F861CF5B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D67747A8-60F9-4E23-B24B-75EBA80EF4D3}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DB5F78AF-8CE0-489B-B464-0EEF4E40AA47}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga Tipo Cambio x Empresa"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{01BDA370-49C7-42D1-9B79-FFCCE5ECBB8E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga Tipo Cambio x Empresa"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[TipoCambioXEmpresa]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ratedate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ratedate"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ratedate]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ratedate]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Currency]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="Currency"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Currency]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Currency]" />
+                    <inputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[rate]"
+                      cachedDataType="numeric"
+                      cachedName="rate"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[rate]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[rate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ratedate]"
+                      dataType="dbTimeStamp"
+                      name="ratedate" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Currency]"
+                      dataType="wstr"
+                      length="3"
+                      name="Currency" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[rate]"
+                      dataType="numeric"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[TipoCambioXEmpresa]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+concat(?,'') IdEmpresa,
+ratedate,
+Currency,
+rate
+from ORTT where Currency='USD'</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="8000"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ratedate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ratedate]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ratedate]"
+                      name="ratedate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Currency]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Currency]"
+                      length="3"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Currency]"
+                      name="Currency"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[rate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[rate]"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[rate]"
+                      name="rate"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ratedate]"
+                      dataType="dbTimeStamp"
+                      name="ratedate" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Currency]"
+                      dataType="wstr"
+                      length="3"
+                      name="Currency" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[rate]"
+                      dataType="numeric"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ratedate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ratedate]"
+                      name="ratedate" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Currency]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Currency]"
+                      name="Currency" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[rate]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[rate]"
+                      name="rate"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga Tipo Cambio x Empresa.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Limpia Costo ProducciÃƒÂ³n"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{8407BBCB-1E03-4EBF-BDDB-CA632FD92EE8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Limpia Costo ProducciÃƒÂ³n"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table STG.TipoCambioXEmpresa;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{BAD2B13F-1096-481F-9BAF-91916FDC1F1D}"
+      DTS:From="Package\STG Limpia Costo ProducciÃƒÂ³n"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 1"
+      DTS:To="Package\STG Carga Tipo Cambio x Empresa" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="244,42"
+          Id="Package\STG Carga Tipo Cambio x Empresa"
+          TopLeft="337.5,380.5" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\STG Limpia Costo ProducciÃƒÂ³n"
+          TopLeft="345,245" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+          TopLeft="456.5,287">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,93.5"
+              Start="0,0"
+              End="0,86">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,86" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\STG Carga Tipo Cambio x Empresa">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB"
+          TopLeft="276.5,84.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB"
+          TopLeft="242.5,232.5" />
+        <EdgeLayout
+          Id="Package\STG Carga Tipo Cambio x Empresa.Paths[Salida de origen de OLE DB]"
+          TopLeft="358.5,126.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-32,106"
+              Start="0,0"
+              End="-32,98.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,49"
+                    Point2="0,53"
+                    Point3="-4,53" />
+                  <mssgle:LineSegment
+                    End="-28,53" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-28,53"
+                    Point2="-32,53"
+                    Point3="-32,57" />
+                  <mssgle:LineSegment
+                    End="-32,98.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Tipo Cambio x Empresa\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Tipo Cambio x Empresa\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

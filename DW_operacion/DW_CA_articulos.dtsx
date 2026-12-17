@@ -1,0 +1,711 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/6/2022 4:46:25 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{D759B8FF-5EC7-47A9-BAA3-392A3374163D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{9FB01B07-9D0E-44D6-8AF8-8F53F7839B35}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Genera y Carga DimArticulosCA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{15C5FEDC-8948-4D41-98E7-722A38627514}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera y Carga DimArticulosCA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga DimArticulosCA"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DimArticulosCA]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="62"
+                      cachedName="IdCodigoArticulo"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[ItemName]"
+                      cachedDataType="wstr"
+                      cachedLength="350"
+                      cachedName="ItemName"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[ItemName]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[CA_NIV1]"
+                      cachedDataType="wstr"
+                      cachedLength="373"
+                      cachedName="CA_NIV1"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV1]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV1]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[CA_NIV2]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CA_NIV2"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV2]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV2]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[CA_NIV3]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CA_NIV3"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV3]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV3]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[CA_NIV4]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CA_NIV4"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV4]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV4]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[CA_NIV5]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CA_NIV5"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV5]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV5]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].Columns[UM]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="11"
+                      cachedName="UM"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[UM]"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[UM]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="350"
+                      name="ItemName" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV1]"
+                      dataType="wstr"
+                      length="373"
+                      name="CA_NIV1" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV2]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV2" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV3]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV3" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV4]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV4" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CA_NIV5]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV5" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[UM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      name="UM" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera DimArticulosCA"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+	CUENTA				ItemCode
+	,IdAcctCode			IdCodigoArticulo
+	,AcctName			ItemName
+	,DisplayCuenta		CA_NIV1
+	,''					CA_NIV2
+	,''					CA_NIV3
+	,''					CA_NIV4
+	,''					CA_NIV5
+	,''					UM
+--INTO DW_GCA..DimArticulosCA
+FROM DW_GCA..DimCatalogoCuentas
+UNION ALL
+SELECT 
+* 
+FROM STG.CA_articulos
+WHERE ItemCode!='54'
+UNION ALL
+SELECT 
+	Codigo
+	,IdCliente
+	,Nombre
+	,CONCAT(NOMBRE,' (',CODIGO,')')
+	,''
+	,''
+	,''
+	,''
+	,''
+FROM 
+	DW_GCA..DimClientes</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      length="62"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      length="350"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV1]"
+                      length="373"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV1]"
+                      name="CA_NIV1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV2]"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV2]"
+                      name="CA_NIV2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV3]"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV3]"
+                      name="CA_NIV3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV4]"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV4]"
+                      name="CA_NIV4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV5]"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[CA_NIV5]"
+                      name="CA_NIV5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[UM]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[UM]"
+                      length="11"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].Columns[UM]"
+                      name="UM"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="350"
+                      name="ItemName" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV1]"
+                      dataType="wstr"
+                      length="373"
+                      name="CA_NIV1" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV2]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV2" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV3]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV3" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV4]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV4" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CA_NIV5]"
+                      dataType="wstr"
+                      length="100"
+                      name="CA_NIV5" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB].ExternalColumns[UM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      name="UM" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      length="350"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV1]"
+                      dataType="wstr"
+                      length="373"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV1]"
+                      name="CA_NIV1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV2]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV2]"
+                      name="CA_NIV2" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV3]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV3]"
+                      name="CA_NIV3" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV4]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV4]"
+                      name="CA_NIV4" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV5]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[CA_NIV5]"
+                      name="CA_NIV5" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[UM]"
+                      codePage="1252"
+                      dataType="str"
+                      length="11"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[UM]"
+                      name="UM" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Genera y Carga DimArticulosCA.Paths[Salida de origen de OLE DB]"
+              endId="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia DimArticulosCA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{BE446D65-7374-4FB8-87E9-064B30F69C96}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia DimArticulosCA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE DIMARTICULOSCA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{DD93B039-4F40-4660-9AD2-9F1F0E5AFD16}"
+      DTS:From="Package\Limpia DimArticulosCA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Genera y Carga DimArticulosCA" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="227,42"
+          Id="Package\Genera y Carga DimArticulosCA"
+          TopLeft="106.5,122.5" />
+        <NodeLayout
+          Size="185,42"
+          Id="Package\Limpia DimArticulosCA"
+          TopLeft="139.5,14.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="232,56.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-12,66"
+              Start="0,0"
+              End="-12,58.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29"
+                    Point2="0,33"
+                    Point3="-4,33" />
+                  <mssgle:LineSegment
+                    End="-8,33" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8,33"
+                    Point2="-12,33"
+                    Point3="-12,37" />
+                  <mssgle:LineSegment
+                    End="-12,58.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Genera y Carga DimArticulosCA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="188,42"
+          Id="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA"
+          TopLeft="407.5,23.5" />
+        <NodeLayout
+          Size="181,42"
+          Id="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA"
+          TopLeft="403.5,145.5" />
+        <EdgeLayout
+          Id="Package\Genera y Carga DimArticulosCA.Paths[Salida de origen de OLE DB]"
+          TopLeft="497.75,65.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,80"
+              Start="0,0"
+              End="0,72.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga DimArticulosCA\Carga DimArticulosCA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga DimArticulosCA\Genera DimArticulosCA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

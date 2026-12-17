@@ -1,0 +1,905 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:44:18 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{E613587C-36F1-40F9-9F73-3047A8AD66F1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_EstadoResultadosNCuentas"
+  DTS:PackageType="5"
+  DTS:VersionBuild="82"
+  DTS:VersionGUID="{D0F5985A-1244-483F-B9F3-CEDBCAFF101A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E905E77E-119E-4817-B145-7364E031FFEA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{89ABB968-D8EA-4BE2-B58B-99E31F39E3AB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A38DA06D-AC70-42F7-B539-60ABB6B83E50}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Fecha_Final2">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:11:59 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{446B6F6B-EAD1-4263-98DA-AF1D5B052504}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Fecha_Inicial2">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:12:09 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A5470F0F-DFFD-40C7-9DE6-4138483421ED}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxDate1">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:13:37 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{99D96B0C-94B4-4382-A9AA-C906CFEF3969}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MinDate1">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:13:26 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Limpia FactEstadoResultadosCuentas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{BA3BB2EA-05AD-42C7-AA49-9A1A14D3CA4A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Limpia FactEstadoResultadosCuentas"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="delete from dw_gca..FactEstadoResultadosCuentas where IdEmpresa=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_Carga Catalogo"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{3EB5EE54-0D88-41DB-8DC3-198B6CE90A73}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_Carga Catalogo"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW_Carga Catalogo\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactEstadoResultadosCuentas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_Carga Catalogo\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ord]"
+                      cachedDataType="numeric"
+                      cachedName="ord"
+                      cachedPrecision="2"
+                      cachedScale="1"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Ord]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[ord]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="62"
+                      cachedName="IdCuenta"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_1]"
+                      cachedDataType="wstr"
+                      cachedLength="80"
+                      cachedName="Nivel_1"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_1]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_1]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_2]"
+                      cachedDataType="wstr"
+                      cachedLength="80"
+                      cachedName="Nivel_2"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_2]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_2]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_3"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_3]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_3]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_4"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_4]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_4]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_5]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nivel_5"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_5]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_5]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_6]"
+                      cachedDataType="wstr"
+                      cachedLength="308"
+                      cachedName="Nivel_6"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_6]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_6]" />
+                    <inputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nivel_7]"
+                      cachedDataType="wstr"
+                      cachedLength="308"
+                      cachedName="Nivel_7"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_7]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_7]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Ord]"
+                      dataType="numeric"
+                      name="Ord"
+                      precision="2"
+                      scale="1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="30"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_6]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nivel_7]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW_Carga Catalogo\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW_Carga Catalogo\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">DECLARE @empresa INT = ?;
+
+--//Ventas
+SELECT
+	ord,
+	CAST(CONCAT(@empresa,cuenta) AS NVARCHAR(30)) IdCuenta,
+	CAST(CONCAT(@empresa,'') AS int)IdEmpresa, 
+	CAST('Utilidad Neta' AS NVARCHAR(80))Nivel_1,
+	CAST('Utilidad Bruta'  AS NVARCHAR(80))Nivel_2,
+	CAST('Ventas' AS NVARCHAR(80))Nivel_3,
+	CAST(ISNULL(Nivel_2,'') AS NVARCHAR(80)) Nivel_4,
+	CAST(ISNULL(Nivel_3,'') AS NVARCHAR(80)) Nivel_5,
+	CAST(ISNULL(Nivel_4,'') AS NVARCHAR(80)) Nivel_6,
+	CAST(ISNULL(Nivel_5,'') +' ('+Cuenta+')'AS NVARCHAR(255))Nivel_7
+FROM STG.EstadoResultadosCuentas b
+WHERE Nivel_1='Ingresos'
+
+UNION ALL 
+
+--//Costos
+SELECT 
+	Ord,
+	concat(@empresa,cuenta) AS IdCuenta,
+	concat(@empresa,'') AS  IdEmpresa, 
+	'Utilidad Neta' AS Nivel_1,
+	'Utilidad Bruta' AS Nivel_2,
+	'Costo'  AS Nivel_3,
+	'Costos'  AS Nivel_4,
+	isnull(Nivel_2,'')  AS Nivel_5,
+	isnull(Nivel_3,'')  AS Nivel_6,
+	isnull(Nivel_5,'')+' ('+Cuenta+')' AS Nivel_7
+FROM stg_gca.stg.EstadoResultadosCuentas b
+WHERE Nivel_1='Costo de Ventas' 
+
+UNION ALL 
+
+--//Gastos AdministraciÓn
+SELECT 
+	Ord,
+	concat(@empresa,cuenta) AS IdCuenta,
+	concat(@empresa,'') AS IdEmpresa, 
+	'Utilidad Neta' AS Nivel_1 ,
+	'Gastos de Admin' AS Nivel_2,
+	isnull(Nivel_2,'') AS Nivel_3,
+	isnull(Nivel_3,'') AS Nivel_4,
+	isnull(Nivel_4,'') AS Nivel_5,
+	isnull(Nivel_5,'')+' ('+Cuenta+')'AS Nivel_6,
+	'' AS Nivel_7
+FROM stg_gca.stg.EstadoResultadosCuentas b
+WHERE Nivel_1='Gastos' and Nivel_2='GASTOS DE ADMINISTRACIÓN'
+
+UNION ALL 
+
+--//Gastos Operación
+SELECT 
+	Ord,
+	concat(@empresa,cuenta) AS IdCuenta,
+	concat(@empresa,'') AS IdEmpresa, 
+	'Utilidad Neta' AS Nivel_1,
+	'Gastos de Operación' AS Nivel_2,
+	isnull(Nivel_2,'') AS Nivel_3,
+	isnull(Nivel_3,'') AS Nivel_4,
+	isnull(Nivel_4,'') AS Nivel_5,
+	isnull(Nivel_5,'')+' ('+Cuenta+')'AS Nivel_6,
+	'' AS Nivel_7
+FROM stg_gca.stg.EstadoResultadosCuentas b
+WHERE Nivel_1='Gastos' and Nivel_2='GASTOS DE OPERACIÓN'
+
+UNION ALL 
+
+--//Gastos Ventas
+SELECT 
+	Ord,
+	concat(@empresa,cuenta) AS IdCuenta,
+	concat(@empresa,'') AS IdEmpresa, 
+	'Utilidad Neta' AS Nivel_1,
+	'Gastos de Venta'  AS Nivel_2,
+	isnull(Nivel_2,'') AS Nivel_3,
+	isnull(Nivel_3,'') AS Nivel_4,
+	isnull(Nivel_4,'') AS Nivel_5,
+	isnull(Nivel_5,'')+' ('+Cuenta+')'AS Nivel_6,
+	'' AS Nivel_7
+FROM stg_gca.stg.EstadoResultadosCuentas b
+WHERE Nivel_1='Gastos' and Nivel_2='GASTOS DE VENTAS'
+
+UNION ALL 
+
+--//Otros Gastos
+SELECT 
+	Ord,
+	concat(@empresa,cuenta) AS IdCuenta,
+	concat(@empresa,'') AS IdEmpresa, 
+	'Utilidad Neta'AS Nivel_1,
+	'Otros Gastos' AS Nivel_2,
+	isnull(Nivel_2,'') AS Nivel_3,
+	isnull(Nivel_3,'') AS Nivel_4,
+	isnull(Nivel_4,'') AS Nivel_5,
+	isnull(Nivel_5,'')+' ('+Cuenta+')'AS Nivel_6,
+	'' AS Nivel_7
+FROM stg_gca.stg.EstadoResultadosCuentas b
+WHERE Nivel_1='Otros Gastos' 
+
+UNION ALL 
+
+--//Otros Ingresos
+SELECT 
+	Ord,
+	concat(@empresa,cuenta) AS IdCuenta,
+	concat(@empresa,'') AS IdEmpresa, 
+	'Utilidad Neta' AS Nivel_1,
+	'Otros Ingresos'   AS Nivel_2,
+	isnull(Nivel_2,'') AS Nivel_3,
+	isnull(Nivel_3,'') AS Nivel_4,
+	isnull(Nivel_4,'') AS Nivel_5,
+	isnull(Nivel_5,'')+' ('+Cuenta+')' AS Nivel_6,
+	'' AS Nivel_7
+FROM stg_gca.stg.EstadoResultadosCuentas b
+WHERE Nivel_1='Otros Ingresos'</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_Carga Catalogo\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[ord]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ord]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[ord]"
+                      name="ord"
+                      precision="2"
+                      scale="1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      length="62"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      name="IdCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_1]"
+                      length="80"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_1]"
+                      name="Nivel_1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_2]"
+                      length="80"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_2]"
+                      name="Nivel_2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_3]"
+                      length="255"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_3]"
+                      name="Nivel_3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_4]"
+                      length="255"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_4]"
+                      name="Nivel_4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_5]"
+                      length="255"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_5]"
+                      name="Nivel_5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_6]"
+                      length="308"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_6]"
+                      name="Nivel_6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_7]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_7]"
+                      length="308"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nivel_7]"
+                      name="Nivel_7"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ord]"
+                      dataType="numeric"
+                      name="ord"
+                      precision="2"
+                      scale="1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="80"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="80"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_6]"
+                      dataType="wstr"
+                      length="308"
+                      name="Nivel_6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nivel_7]"
+                      dataType="wstr"
+                      length="308"
+                      name="Nivel_7" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ord]"
+                      dataType="numeric"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ord]"
+                      name="ord"
+                      precision="2"
+                      scale="1" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      dataType="wstr"
+                      length="62"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      name="IdCuenta" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_1]"
+                      dataType="wstr"
+                      length="80"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_1]"
+                      name="Nivel_1" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_2]"
+                      dataType="wstr"
+                      length="80"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_2]"
+                      name="Nivel_2" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_3]"
+                      name="Nivel_3" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_4]"
+                      name="Nivel_4" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_5]"
+                      name="Nivel_5" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_6]"
+                      dataType="wstr"
+                      length="308"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_6]"
+                      name="Nivel_6" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_7]"
+                      dataType="wstr"
+                      length="308"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nivel_7]"
+                      name="Nivel_7" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW_Carga Catalogo.Paths[OLE DB Source Output]"
+              endId="Package\DW_Carga Catalogo\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DW_Carga Catalogo\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{80E97CCF-F36A-4C27-AA37-9CE8D85B0BBD}"
+      DTS:From="Package\DW Limpia FactEstadoResultadosCuentas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 1"
+      DTS:To="Package\DW_Carga Catalogo" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="273,42"
+          Id="Package\DW Limpia FactEstadoResultadosCuentas"
+          TopLeft="153.5,97.5" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\DW_Carga Catalogo"
+          TopLeft="287.5,209.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+          TopLeft="290,139.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,70"
+              Start="0,0"
+              End="84,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31"
+                    Point2="0,35"
+                    Point3="4,35" />
+                  <mssgle:LineSegment
+                    End="80,35" />
+                  <mssgle:CubicBezierSegment
+                    Point1="80,35"
+                    Point2="84,35"
+                    Point3="84,39" />
+                  <mssgle:LineSegment
+                    End="84,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW_Carga Catalogo">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DW_Carga Catalogo\OLE DB Source"
+          TopLeft="208,63" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DW_Carga Catalogo\OLE DB Destination"
+          TopLeft="287,167" />
+        <EdgeLayout
+          Id="Package\DW_Carga Catalogo.Paths[OLE DB Source Output]"
+          TopLeft="283,105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89.5,62"
+              Start="0,0"
+              End="89.5,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27"
+                    Point2="0,31"
+                    Point3="4,31" />
+                  <mssgle:LineSegment
+                    End="85.5,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="85.5,31"
+                    Point2="89.5,31"
+                    Point3="89.5,35" />
+                  <mssgle:LineSegment
+                    End="89.5,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_Carga Catalogo\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_Carga Catalogo\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

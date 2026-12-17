@@ -1,0 +1,735 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/11/2020 5:20:03 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{EBA02771-D1B9-43D8-8378-8CDC273A89C1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_StockArticulos"
+  DTS:PackageType="5"
+  DTS:VersionBuild="42"
+  DTS:VersionGUID="{05F1DE1E-6522-4DDA-BBEA-5C666AC6F14F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Stock Articulos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B9788A82-5E89-4A49-BE1C-A58775C3AA7E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Stock Articulos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Stock Articulos\OLE DB Destination 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactStockArticulos]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Stock Articulos\OLE DB Destination 1.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[IdCodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdCodigoArticulo"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[Codigo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Codigo"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[StockActual]"
+                      cachedDataType="numeric"
+                      cachedName="StockActual"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[StockActual]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[StockActual]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[Costo]"
+                      cachedDataType="numeric"
+                      cachedName="Costo"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[CostoPromedio]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Costo]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[Comprometido]"
+                      cachedDataType="numeric"
+                      cachedName="Comprometido"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Comprometido]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Comprometido]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[Pedido]"
+                      cachedDataType="numeric"
+                      cachedName="Pedido"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Pedido]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Pedido]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[Almacen]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Almacen"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Almacen]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Almacen]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[FrecVenta]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="FrecVenta"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[FrecuenciaVenta]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FrecVenta]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[StockActual]"
+                      dataType="numeric"
+                      name="StockActual"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[CostoPromedio]"
+                      dataType="numeric"
+                      name="CostoPromedio"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Comprometido]"
+                      dataType="numeric"
+                      name="Comprometido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Pedido]"
+                      dataType="numeric"
+                      name="Pedido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="50"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[FrecuenciaVenta]"
+                      dataType="wstr"
+                      length="50"
+                      name="FrecuenciaVenta" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Stock Articulos\OLE DB Destination 1.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Articulos\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Articulos\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Stock Articulos\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+	CONCAT(?,T0.Itemcode) [IdCodigoArticulo]
+	,T0.Itemcode [Codigo]
+	,CONCAT(?,'')IdEmpresa
+	,WhsCode [Almacen]
+	,id_sucursal [IdSucursal]
+	,AVGPrice [Costo]
+	,T0.OnHand [StockActual]
+	,T0.IsCommited [Comprometido]
+	,T0.OnOrder [Pedido]
+	,T0.FrecVenta
+FROM stg.OITW T0</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"ParÃ¡metro0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"ParÃ¡metro1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Stock Articulos\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      length="4000"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Codigo]"
+                      length="50"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Codigo]"
+                      name="Codigo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      length="50"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Costo]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Costo]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Costo]"
+                      name="Costo"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[StockActual]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[StockActual]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[StockActual]"
+                      name="StockActual"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Comprometido]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Comprometido]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Comprometido]"
+                      name="Comprometido"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Pedido]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Pedido]"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Pedido]"
+                      name="Pedido"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="8000"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FrecVenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FrecVenta]"
+                      length="50"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FrecVenta]"
+                      name="FrecVenta"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Codigo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="50"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Costo]"
+                      dataType="numeric"
+                      name="Costo"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[StockActual]"
+                      dataType="numeric"
+                      name="StockActual"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Comprometido]"
+                      dataType="numeric"
+                      name="Comprometido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Pedido]"
+                      dataType="numeric"
+                      name="Pedido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FrecVenta]"
+                      dataType="wstr"
+                      length="50"
+                      name="FrecVenta" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Codigo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Codigo]"
+                      name="Codigo" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Costo]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Costo]"
+                      name="Costo"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[StockActual]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[StockActual]"
+                      name="StockActual"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Comprometido]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Comprometido]"
+                      name="Comprometido"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Pedido]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Pedido]"
+                      name="Pedido"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FrecVenta]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FrecVenta]"
+                      name="FrecVenta" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Stock Articulos.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga Stock Articulos\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga Stock Articulos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia Stock Articulos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{CFC4540D-BFF6-489E-9EAE-CBA2361E8ABA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia Stock Articulos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM FactStockArticulos WHERE IdEmpresa=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{160A3138-488E-45A2-ACAA-295D6D85B644}"
+      DTS:From="Package\Limpia Stock Articulos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n"
+      DTS:To="Package\Carga Stock Articulos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="179,42"
+          Id="Package\Carga Stock Articulos"
+          TopLeft="54.5,133.5" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Limpia Stock Articulos"
+          TopLeft="59.5,35.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n]"
+          TopLeft="147.25,77.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56"
+              Start="0,0"
+              End="0,48.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Stock Articulos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga Stock Articulos\Origen de OLE DB"
+          TopLeft="39.5,33.5" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Carga Stock Articulos\OLE DB Destination 1"
+          TopLeft="30.5,165.5" />
+        <EdgeLayout
+          Id="Package\Carga Stock Articulos.Paths[Salida de origen de OLE DB]"
+          TopLeft="121,75.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,90"
+              Start="0,0"
+              End="0,82.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,82.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Stock Articulos\OLE DB Destination 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Stock Articulos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

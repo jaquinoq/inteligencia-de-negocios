@@ -1,0 +1,2635 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:44:18 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{1D3AD184-019B-4225-9FD1-85070CA3AFF3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_NotasCredito"
+  DTS:PackageType="5"
+  DTS:VersionBuild="88"
+  DTS:VersionGUID="{F78574D2-DDC9-42B0-8FCD-C047218AEA5C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D1595BFF-AF2D-417A-AC0F-DD2C048C42FD}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{588BFCF2-3D30-438A-B5F0-E13C3053C686}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Actualizacion de Canal"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5ed8276c-09a1-4d94-b167-177258dfdcf1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Actualizacion de Canal"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="UPDATE T1&#xA;SET T1.Canal = &#xA;CASE &#xA; WHEN IdEmpresa = 11 AND CodigoCliente = 'C0590' THEN 'B2C'&#xA;    WHEN IdEmpresa = 11 AND (SELECT LEFT(sT1.NombreVendedor,6) FROM DimVendedores sT1 WHERE sT1.IdCodigoVendedor = T1.IdCodigoVendedor) = 'Ventas' THEN 'B2C'&#xA;    WHEN IdEmpresa = 11 AND PaisDestino &lt;&gt; 'GT' THEN 'B2B exportaciÃ³n'&#xA;    WHEN IdEmpresa = 11 AND CodigoCliente = 'C0602' THEN 'Intercompany'&#xA;    WHEN IdEmpresa = 11 THEN 'B2B local'&#xA;    WHEN IdSucursal = 0 THEN 'B2B'&#xA;    WHEN IdSucursal &gt; 1 THEN 'B2C'&#xA;ELSE 'No clasificado'&#xA;END,&#xA;&#xA;T1.IdCanal = &#xA;CASE &#xA; WHEN IdEmpresa = 11 AND CodigoCliente = 'C0590' THEN 3&#xA;    WHEN IdEmpresa = 11 AND (SELECT LEFT(sT1.NombreVendedor,6) FROM DimVendedores sT1 WHERE sT1.IdCodigoVendedor = T1.IdCodigoVendedor) = 'Ventas' THEN 3&#xA;    WHEN IdEmpresa = 11 AND PaisDestino &lt;&gt; 'GT' THEN 1&#xA;    WHEN IdEmpresa = 11 AND CodigoCliente = 'C0602' THEN 4&#xA;    WHEN IdEmpresa = 11 THEN 2&#xA;    WHEN IdSucursal = 0 THEN 2&#xA;    WHEN IdSucursal &gt; 1 THEN 3&#xA;ELSE -1&#xA;END&#xA;&#xA;&#xA;FROM FactNC T1&#xA;WHERE T1.Canal IS NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Asegura documento generico"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Crea registro -1 para NC sin docbase"
+      DTS:DTSID="{CA9A5958-3EDD-46DC-8305-CC88E70D828D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Asegura documento generico"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="&#xA;MERGE DimVentas as T0&#xA;USING  DimEmpresa as T1 ON T0.IdEmpresa = T1.IdEmpresa AND T0.DocEntry = -1 AND T0.LineNum = -1&#xA;&#xA;WHEN NOT MATCHED THEN&#xA;INSERT (IdEmpresa, DocEntry,LineNum)&#xA;VALUES (T1.IdEmpresa,-1,-1 );&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW Fix cambio de signo para Notas de Abono"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{940c73a1-de20-4763-91c3-cf62849eb856}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Fix cambio de signo para Notas de Abono"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="--Fix Notas Abono&#xA;UPDATE FactNC&#xA; SET &#xA;  CantidadOriginal = CantidadOriginal *-1&#xA;  ,CantidadKG = CantidadKG *-1&#xA;  ,CantidadTM = CantidadTM *-1&#xA;  ,MontoCostoLocal = MontoCostoLocal *-1&#xA;  ,MontoVentaLocal = MontoVentaLocal *-1&#xA;  ,MontoImpuestoLocal = MontoImpuestoLocal*-1&#xA;  , MontoVentaNetaLocal = MontoVentaNetaLocal*-1&#xA;  ,MontoCostoSistema = MontoCostoSistema *-1&#xA;  ,MontoImpuestoSistema = MontoImpuestoSistema *-1&#xA;  ,MontoVentaSistema = MontoVentaSistema *-1&#xA;  ,MontoVentaNetaSistema = MontoVentaNetaSistema *-1&#xA;WHERE TIPONC='Abono'&#xA;AND CantidadOriginal  &gt; 0;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW Limpia FactNC"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{eba04961-b577-4894-a56a-c4605d027e64}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Limpia FactNC"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="delete from FactNC where fechaCreacion between ? and ? and IdEmpresa=? ;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::FechaInicial"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::FechaFinal"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW selecciona fecha"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{966a5b85-8489-4afe-8468-179e319fe2e7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW selecciona fecha"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="select Fecha_Inicial, Fecha_Final from Ctr_ActTablas&#xA; where IdEmpresa = ?  and Nombre='ORIN';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial"
+            SQLTask:DtsVariableName="User::FechaInicial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final"
+            SQLTask:DtsVariableName="User::FechaFinal" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_FactNC"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{D02818CA-CCAC-4562-9559-C1F2995C7D2C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_FactNC"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW_FactNC\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT
+	IdVenta, CAST(IdEmpresa AS INT) AS IdEmpresa, DocEntry, LineNum
+FROM DimVentas</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT
+	IdVenta, CAST(IdEmpresa AS INT) AS IdEmpresa, DocEntry, LineNum
+FROM DimVentas) [refTable]
+where [refTable].[IdEmpresa] = ? and [refTable].[DocEntry] = ? and [refTable].[LineNum] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="IdVenta" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="IdEmpresa" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DocEntry" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="LineNum" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]};#{Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseEntry]};#{Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseLine]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_FactNC\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW_FactNC\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW_FactNC\Lookup.Inputs[Lookup Input].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">IdEmpresa</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DW_FactNC\Lookup.Inputs[Lookup Input].Columns[BaseEntry]"
+                      cachedDataType="i4"
+                      cachedName="BaseEntry"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseEntry]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DocEntry</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DW_FactNC\Lookup.Inputs[Lookup Input].Columns[BaseLine]"
+                      cachedDataType="i4"
+                      cachedName="BaseLine"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseLine]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">LineNum</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW_FactNC\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DW_FactNC\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactNC\Lookup.Outputs[Lookup Match Output].Columns[IdVenta]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DW_FactNC\Lookup.Outputs[Lookup Match Output].Columns[IdVenta]"
+                      name="IdVenta"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">IdVenta</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DW_FactNC\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DW_FactNC\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DW_FactNC\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DW_FactNC\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactNC\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW_FactNC\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactNC]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_FactNC\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCodigoCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="27"
+                      cachedName="IdCodigoCliente"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoCliente]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoCliente]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="CodigoCliente"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoCliente]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoCliente]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="Fecha"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fecha]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Hora]"
+                      cachedDataType="i2"
+                      cachedName="Hora"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Hora]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Hora]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCodigoVendedor]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="IdCodigoVendedor"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoVendedor]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoVendedor]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoVendedor]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CodigoVendedor"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoVendedor]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoVendedor]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SerieFac]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="SerieFac"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SerieFac]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[SerieFac]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="62"
+                      cachedName="IdCodigoArticulo"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UnidadMedida1]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="UnidadMedida1"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnidadMedida1]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[UnidadMedida1]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CantidadOriginal]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadOriginal"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CantidadOriginal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadOriginal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UnidadMedidaOriginal]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="UnidadMedidaOriginal"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnidadMedidaOriginal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[UnidadMedidaOriginal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CantidadTM]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadTM"
+                      cachedPrecision="16"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CantidadTM]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadTM]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CantidadKG]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadKG"
+                      cachedPrecision="16"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CantidadKG]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadKG]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoMonedaSistema]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CodigoMonedaSistema"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoMonedaSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoMonedaSistema]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoCostoSistema]"
+                      cachedDataType="numeric"
+                      cachedName="MontoCostoSistema"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoCostoSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoCostoSistema]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoImpuestoSistema]"
+                      cachedDataType="numeric"
+                      cachedName="MontoImpuestoSistema"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoImpuestoSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoImpuestoSistema]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoVentaNetaSistema]"
+                      cachedDataType="numeric"
+                      cachedName="MontoVentaNetaSistema"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaNetaSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaNetaSistema]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoVentaSistema]"
+                      cachedDataType="numeric"
+                      cachedName="MontoVentaSistema"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaSistema]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoMonedaLocal]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CodigoMonedaLocal"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoMonedaLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoMonedaLocal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoCostoLocal]"
+                      cachedDataType="numeric"
+                      cachedName="MontoCostoLocal"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoCostoLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoCostoLocal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoImpuestoLocal]"
+                      cachedDataType="numeric"
+                      cachedName="MontoImpuestoLocal"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoImpuestoLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoImpuestoLocal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoVentaNetaLocal]"
+                      cachedDataType="numeric"
+                      cachedName="MontoVentaNetaLocal"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaNetaLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaNetaLocal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MontoVentaLocal]"
+                      cachedDataType="numeric"
+                      cachedName="MontoVentaLocal"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaLocal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TasaCambio]"
+                      cachedDataType="numeric"
+                      cachedName="TasaCambio"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TasaCambio]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TasaCambio]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCodigoAlmacen]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="IdCodigoAlmacen"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoAlmacen]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoAlmacen]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoAlmacen]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="CodigoAlmacen"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAlmacen]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoAlmacen]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuentaContable]"
+                      cachedDataType="wstr"
+                      cachedLength="27"
+                      cachedName="IdCuentaContable"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuentaContable]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaContable]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCodigoNormaReparto]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="IdCodigoNormaReparto"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoNormaReparto]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoNormaReparto]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCoordenada]"
+                      cachedDataType="i4"
+                      cachedName="IdCoordenada"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCoordenada]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCoordenada]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DocEntry]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DocEntry]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[DocEntry]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LineNum]"
+                      cachedDataType="i4"
+                      cachedName="LineNum"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Linenum]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[LineNum]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaCreacion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaCreacion"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCreacion]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaCreacion]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Lote]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Lote"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Lote]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Lote]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_FEL_UUID]"
+                      cachedDataType="wstr"
+                      cachedLength="60"
+                      cachedName="U_FEL_UUID"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[U_FEL_UUID]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_FEL_UUID]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_FEL_UUID_BASE]"
+                      cachedDataType="wstr"
+                      cachedLength="60"
+                      cachedName="U_FEL_UUID_BASE"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[U_FEL_UUID_BASE]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_FEL_UUID_BASE]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NumAtCard]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NumAtCard"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NumAtCard]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumAtCard]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_OL]"
+                      cachedDataType="i4"
+                      cachedName="U_OL"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[U_OL]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_OL]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TotalDocMaestro]"
+                      cachedDataType="numeric"
+                      cachedName="TotalDocMaestro"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalDocMaestro]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalDocMaestro]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TIPONC]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TIPONC"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoNC]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TIPONC]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PaisDestino]"
+                      cachedDataType="wstr"
+                      cachedLength="254"
+                      cachedName="PaisDestino"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PaisDestino]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaisDestino]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BaseEntry]"
+                      cachedDataType="i4"
+                      cachedName="BaseEntry"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BaseEntry]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseEntry]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BaseLine]"
+                      cachedDataType="i4"
+                      cachedName="BaseLine"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BaseLine]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseLine]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DocBase]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="DocBase"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DocBase]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[DocBase]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CodigoArticulo"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoArticulo]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoNormaReparto]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="CodigoNormaReparto"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoNormaReparto]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoNormaReparto]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaVencimiento]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaVencimiento"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaVencimientoDoc]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaVencimiento]" />
+                    <inputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdVenta]"
+                      cachedDataType="i8"
+                      cachedName="IdVenta"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdVentaBase]"
+                      lineageId="Package\DW_FactNC\Lookup.Outputs[Lookup Match Output].Columns[IdVenta]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="8"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoCliente]"
+                      dataType="wstr"
+                      length="8"
+                      name="CodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Hora]"
+                      dataType="i2"
+                      name="Hora" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="5"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoVendedor]"
+                      dataType="i4"
+                      name="CodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SerieFac]"
+                      dataType="i4"
+                      name="SerieFac" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CantidadOriginal]"
+                      dataType="numeric"
+                      name="CantidadOriginal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      length="50"
+                      name="UnidadMedidaOriginal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CantidadTM]"
+                      dataType="numeric"
+                      name="CantidadTM"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CantidadKG]"
+                      dataType="numeric"
+                      name="CantidadKG"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaLocal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoCostoLocal]"
+                      dataType="numeric"
+                      name="MontoCostoLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoImpuestoLocal]"
+                      dataType="numeric"
+                      name="MontoImpuestoLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaNetaLocal]"
+                      dataType="numeric"
+                      name="MontoVentaNetaLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaLocal]"
+                      dataType="numeric"
+                      name="MontoVentaLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaSistema" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoCostoSistema]"
+                      dataType="numeric"
+                      name="MontoCostoSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoImpuestoSistema]"
+                      dataType="numeric"
+                      name="MontoImpuestoSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaNetaSistema]"
+                      dataType="numeric"
+                      name="MontoVentaNetaSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MontoVentaSistema]"
+                      dataType="numeric"
+                      name="MontoVentaSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TasaCambio]"
+                      dataType="numeric"
+                      name="TasaCambio"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoAlmacen]"
+                      dataType="wstr"
+                      length="8"
+                      name="IdCodigoAlmacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoAlmacen]"
+                      dataType="wstr"
+                      length="8"
+                      name="CodigoAlmacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuentaContable]"
+                      dataType="wstr"
+                      length="20"
+                      name="IdCuentaContable" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoNormaReparto]"
+                      dataType="wstr"
+                      length="8"
+                      name="IdCodigoNormaReparto" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoNormaReparto]"
+                      dataType="wstr"
+                      length="8"
+                      name="CodigoNormaReparto" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCoordenada]"
+                      dataType="i4"
+                      name="IdCoordenada" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Unidades]"
+                      dataType="numeric"
+                      name="Unidades"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cajas]"
+                      dataType="numeric"
+                      name="Cajas"
+                      precision="23"
+                      scale="10" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Categoria]"
+                      dataType="wstr"
+                      length="100"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cliente]"
+                      dataType="wstr"
+                      length="100"
+                      name="Cliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Tienda]"
+                      dataType="wstr"
+                      length="50"
+                      name="Tienda" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Linenum]"
+                      dataType="i4"
+                      name="Linenum" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCreacion]"
+                      dataType="dbDate"
+                      name="FechaCreacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="50"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[U_FEL_UUID]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID_BASE" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CuentaIngresos]"
+                      dataType="wstr"
+                      length="50"
+                      name="CuentaIngresos" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NumAtCard]"
+                      dataType="wstr"
+                      length="100"
+                      name="NumAtCard" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[U_OL]"
+                      dataType="i4"
+                      name="U_OL" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnidadMedida1]"
+                      dataType="wstr"
+                      length="50"
+                      name="UnidadMedida1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalPagoEnDoc]"
+                      dataType="numeric"
+                      name="TotalPagoEnDoc"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalEnPagos]"
+                      dataType="numeric"
+                      name="TotalEnPagos"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TotalDocMaestro]"
+                      dataType="numeric"
+                      name="TotalDocMaestro"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaKPI]"
+                      dataType="dbDate"
+                      name="FechaKPI" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaVencimientoDoc]"
+                      dataType="dbDate"
+                      name="FechaVencimientoDoc" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaUltimoPago]"
+                      dataType="dbDate"
+                      name="FechaUltimoPago" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiasVencido]"
+                      dataType="i4"
+                      name="DiasVencido" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoNC]"
+                      dataType="wstr"
+                      length="100"
+                      name="TipoNC" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PaisDestino]"
+                      dataType="wstr"
+                      length="5"
+                      name="PaisDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Canal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCanal]"
+                      dataType="i4"
+                      name="IdCanal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BaseEntry]"
+                      dataType="i4"
+                      name="BaseEntry" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BaseLine]"
+                      dataType="i4"
+                      name="BaseLine" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DocBase]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="DocBase" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdVentaBase]"
+                      dataType="i8"
+                      name="IdVentaBase" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdNotaCredito]"
+                      dataType="i8"
+                      name="IdNotaCredito" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW_FactNC\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW_FactNC\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">DECLARE @Empresa INT = ?
+
+DECLARE @TipoReferencia INT = 13;--NormaReparto 
+DECLARE @valorDefault INT = CASE WHEN @Empresa IN (10) THEN 0 ELSE -1*(@Empresa) END; --VALOR POR DEFECTO, SUCURSAL
+
+SELECT
+	CONCAT(@Empresa, A.CardCode) AS [IdCodigoCliente],
+	A.CardCode AS [CodigoCliente],
+	CAST (A.DocDate AS date) AS [Fecha],
+	A.DocTime AS [Hora],
+	CAST(CONCAT(@Empresa , A.SlpCode) AS NVARCHAR(20)) AS [IdCodigoVendedor],
+	A.SlpCode AS [CodigoVendedor],
+	CONCAT(@Empresa, A.Series) AS [SerieFac],
+	CONCAT(@Empresa, ISNULL(B.ItemCode,'SERVICIO')) AS [IdCodigoArticulo],
+	ISNULL(B.ItemCode,'SERVICIO') AS [CodigoArticulo],
+	ISNULL(B.unitMsr,'') AS [UnidadMedida1],
+	(B.Quantity * B.NumPerMsr) CantidadOriginal,
+	ISNULL(ISNULL(B.unitMsr2,B.unitMsr),'Servicio') UnidadMedidaOriginal,
+	(stg.fnConvertirUoM(ISNULL(B.unitMsr2, B.unitMsr), 'TM', (B.Quantity * B.NumPerMsr))) CantidadTM, -- Parametros: Origen, Destino, Cantidad
+	(stg.fnConvertirUoM(ISNULL(B.unitMsr2, B.unitMsr), 'Kg', (B.Quantity * B.NumPerMsr))) CantidadKG, -- Parametros: Origen, Destino, Cantidad
+	(select SysCurrncy from stg.OADM) CodigoMonedaSistema,
+	((B.Quantity * B.NumPerMsr )*(case when B.StockPrice &gt;0 then (B.StockPrice / A.SysRate) else 0 end)/ case when B.NumPerMsr =0 then 1 else B.NumPerMsr end) AS [MontoCostoSistema],
+	B.VatSumSy AS [MontoImpuestoSistema],
+	B.TotalSumSy AS [MontoVentaNetaSistema],
+	B.GTotalSC AS [MontoVentaSistema],
+	(select MainCurncy from stg.OADM) CodigoMonedaLocal,
+	B.StockValue AS [MontoCostoLocal],
+	B.VatSum AS [MontoImpuestoLocal],
+	B.LineTotal - ((B.LineTotal * A.DiscPrcnt)/100) AS [MontoVentaNetaLocal],
+	B.GTotal AS [MontoVentaLocal],
+	(A.SysRate) AS [TasaCambio],
+	CONCAT(@Empresa, B.WhsCode) AS [IdCodigoAlmacen],
+	ISNULL(B.WhsCode,'') AS [CodigoAlmacen],
+	CONCAT(@Empresa, B.AcctCode) AS [IdCuentaContable],
+	CONCAT(@Empresa, B.OcrCode) AS [IdCodigoNormaReparto],
+	B.OcrCode AS [CodigoNormaReparto],
+	ISNULL(C.IdSucursal,@valorDefault) AS [IdSucursal]
+	,0 IdCoordenada
+	,A.DocEntry
+	,B.LineNum
+	,CAST (A.CreateDate AS date) AS [FechaCreacion]
+	,@Empresa AS [IdEmpresa]
+	,Lote
+	,U_FEL_UUID
+	,U_FEL_UUID_BASE
+	,NumAtCard
+	,U_OL
+	,DocDueDate AS [FechaVencimiento]
+	,DocTotal AS [TotalDocMaestro]
+	,CASE WHEN SUBSTRING(JrnlMemo,1,5)='Abono' THEN CAST('Abono'  AS NVARCHAR(50)) ELSE CAST('NC' AS NVARCHAR(50)) END AS [TIPONC]
+	,Address2 AS [PaisDestino]
+	,CASE WHEN B.BaseType = 13 THEN ISNULL(B.BaseEntry,-1) ELSE -1 END AS BaseEntry
+	,CASE WHEN B.BaseType = 13 THEN ISNULL(B.BaseLine,-1) ELSE -1 END AS BaseLine
+	,CASE 
+        WHEN B.BaseType = -1 THEN 'a Cuenta'
+        WHEN B.BaseType = 13 THEN 'Fact Cliente'
+        ELSE 'Otro'
+    END AS DocBase
+
+FROM stg.ORIN A
+INNER JOIN stg.RIN1 B on A.DocEntry=B.DocEntry
+LEFT JOIN (
+	stg.CatalogoSucursalesReferencias C 
+	INNER JOIN stg.CatalogoSucursales D ON D.Empresa=@Empresa AND D.IdSucursal= C.IdSucursal
+) ON C.TipoReferencia = @TipoReferencia AND C.ValorSAP = B.OcrCode</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_FactNC\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoCliente]"
+                      length="27"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoCliente]"
+                      length="15"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoCliente]"
+                      name="CodigoCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Hora]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Hora]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Hora]"
+                      name="Hora"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoVendedor]"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoVendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoVendedor]"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoVendedor]"
+                      name="CodigoVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[SerieFac]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SerieFac]"
+                      length="18"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[SerieFac]"
+                      name="SerieFac"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoArticulo]"
+                      length="62"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[UnidadMedida1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UnidadMedida1]"
+                      length="100"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[UnidadMedida1]"
+                      name="UnidadMedida1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadOriginal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CantidadOriginal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadOriginal]"
+                      name="CantidadOriginal"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UnidadMedidaOriginal]"
+                      length="100"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[UnidadMedidaOriginal]"
+                      name="UnidadMedidaOriginal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadTM]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CantidadTM]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadTM]"
+                      name="CantidadTM"
+                      precision="16"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadKG]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CantidadKG]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CantidadKG]"
+                      name="CantidadKG"
+                      precision="16"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoMonedaSistema]"
+                      length="3"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoMonedaSistema]"
+                      name="CodigoMonedaSistema"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoCostoSistema]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoCostoSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoCostoSistema]"
+                      name="MontoCostoSistema"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoImpuestoSistema]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoImpuestoSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoImpuestoSistema]"
+                      name="MontoImpuestoSistema"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaNetaSistema]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaNetaSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaNetaSistema]"
+                      name="MontoVentaNetaSistema"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaSistema]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaSistema]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaSistema]"
+                      name="MontoVentaSistema"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoMonedaLocal]"
+                      length="3"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoMonedaLocal]"
+                      name="CodigoMonedaLocal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoCostoLocal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoCostoLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoCostoLocal]"
+                      name="MontoCostoLocal"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoImpuestoLocal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoImpuestoLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoImpuestoLocal]"
+                      name="MontoImpuestoLocal"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaNetaLocal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaNetaLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaNetaLocal]"
+                      name="MontoVentaNetaLocal"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaLocal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaLocal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[MontoVentaLocal]"
+                      name="MontoVentaLocal"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TasaCambio]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TasaCambio]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TasaCambio]"
+                      name="TasaCambio"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoAlmacen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoAlmacen]"
+                      length="20"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoAlmacen]"
+                      name="IdCodigoAlmacen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoAlmacen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoAlmacen]"
+                      length="8"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoAlmacen]"
+                      name="CodigoAlmacen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaContable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuentaContable]"
+                      length="27"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuentaContable]"
+                      name="IdCuentaContable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoNormaReparto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoNormaReparto]"
+                      length="20"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoNormaReparto]"
+                      name="IdCodigoNormaReparto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSucursal]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCoordenada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCoordenada]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCoordenada]"
+                      name="IdCoordenada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[DocEntry]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DocEntry]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[DocEntry]"
+                      name="DocEntry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[LineNum]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LineNum]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[LineNum]"
+                      name="LineNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaCreacion]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaCreacion]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaCreacion]"
+                      name="FechaCreacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Lote]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Lote]"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[Lote]"
+                      name="Lote"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_FEL_UUID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_FEL_UUID]"
+                      length="60"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_FEL_UUID]"
+                      name="U_FEL_UUID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_FEL_UUID_BASE]"
+                      length="60"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_FEL_UUID_BASE]"
+                      name="U_FEL_UUID_BASE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumAtCard]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumAtCard]"
+                      length="100"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[NumAtCard]"
+                      name="NumAtCard"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_OL]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_OL]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_OL]"
+                      name="U_OL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaVencimiento]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaVencimiento]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaVencimiento]"
+                      name="FechaVencimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalDocMaestro]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalDocMaestro]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TotalDocMaestro]"
+                      name="TotalDocMaestro"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TIPONC]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TIPONC]"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[TIPONC]"
+                      name="TIPONC"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaisDestino]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PaisDestino]"
+                      length="254"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[PaisDestino]"
+                      name="PaisDestino"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseEntry]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BaseEntry]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseEntry]"
+                      name="BaseEntry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseLine]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BaseLine]"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[BaseLine]"
+                      name="BaseLine"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[DocBase]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DocBase]"
+                      length="12"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[DocBase]"
+                      name="DocBase"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoArticulo]"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoArticulo]"
+                      name="CodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoNormaReparto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoNormaReparto]"
+                      length="8"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoNormaReparto]"
+                      name="CodigoNormaReparto"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoCliente]"
+                      dataType="wstr"
+                      length="15"
+                      name="CodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Hora]"
+                      dataType="i2"
+                      name="Hora" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="20"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoVendedor]"
+                      dataType="i4"
+                      name="CodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SerieFac]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="SerieFac" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UnidadMedida1]"
+                      dataType="wstr"
+                      length="100"
+                      name="UnidadMedida1" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CantidadOriginal]"
+                      dataType="numeric"
+                      name="CantidadOriginal"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      length="100"
+                      name="UnidadMedidaOriginal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CantidadTM]"
+                      dataType="numeric"
+                      name="CantidadTM"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CantidadKG]"
+                      dataType="numeric"
+                      name="CantidadKG"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaSistema" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoCostoSistema]"
+                      dataType="numeric"
+                      name="MontoCostoSistema"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoImpuestoSistema]"
+                      dataType="numeric"
+                      name="MontoImpuestoSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaNetaSistema]"
+                      dataType="numeric"
+                      name="MontoVentaNetaSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaSistema]"
+                      dataType="numeric"
+                      name="MontoVentaSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaLocal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoCostoLocal]"
+                      dataType="numeric"
+                      name="MontoCostoLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoImpuestoLocal]"
+                      dataType="numeric"
+                      name="MontoImpuestoLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaNetaLocal]"
+                      dataType="numeric"
+                      name="MontoVentaNetaLocal"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MontoVentaLocal]"
+                      dataType="numeric"
+                      name="MontoVentaLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TasaCambio]"
+                      dataType="numeric"
+                      name="TasaCambio"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoAlmacen]"
+                      dataType="wstr"
+                      length="20"
+                      name="IdCodigoAlmacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoAlmacen]"
+                      dataType="wstr"
+                      length="8"
+                      name="CodigoAlmacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuentaContable]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdCuentaContable" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoNormaReparto]"
+                      dataType="wstr"
+                      length="20"
+                      name="IdCodigoNormaReparto" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCoordenada]"
+                      dataType="i4"
+                      name="IdCoordenada" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LineNum]"
+                      dataType="i4"
+                      name="LineNum" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaCreacion]"
+                      dataType="dbDate"
+                      name="FechaCreacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="50"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_FEL_UUID]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID_BASE" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NumAtCard]"
+                      dataType="wstr"
+                      length="100"
+                      name="NumAtCard" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_OL]"
+                      dataType="i4"
+                      name="U_OL" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaVencimiento]"
+                      dataType="dbTimeStamp"
+                      name="FechaVencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TotalDocMaestro]"
+                      dataType="numeric"
+                      name="TotalDocMaestro"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TIPONC]"
+                      dataType="wstr"
+                      length="50"
+                      name="TIPONC" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PaisDestino]"
+                      dataType="wstr"
+                      length="254"
+                      name="PaisDestino" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BaseEntry]"
+                      dataType="i4"
+                      name="BaseEntry" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BaseLine]"
+                      dataType="i4"
+                      name="BaseLine" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DocBase]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="DocBase" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoNormaReparto]"
+                      dataType="wstr"
+                      length="8"
+                      name="CodigoNormaReparto" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="27"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoCliente]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoCliente]"
+                      name="CodigoCliente" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Hora]"
+                      dataType="i2"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Hora]"
+                      name="Hora" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoVendedor]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoVendedor]"
+                      name="CodigoVendedor" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SerieFac]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SerieFac]"
+                      name="SerieFac" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoArticulo]"
+                      name="CodigoArticulo" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UnidadMedida1]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UnidadMedida1]"
+                      name="UnidadMedida1" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CantidadOriginal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CantidadOriginal]"
+                      name="CantidadOriginal"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UnidadMedidaOriginal]"
+                      name="UnidadMedidaOriginal" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CantidadTM]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CantidadTM]"
+                      name="CantidadTM"
+                      precision="16"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CantidadKG]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CantidadKG]"
+                      name="CantidadKG"
+                      precision="16"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoMonedaSistema]"
+                      name="CodigoMonedaSistema" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoCostoSistema]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoCostoSistema]"
+                      name="MontoCostoSistema"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoImpuestoSistema]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoImpuestoSistema]"
+                      name="MontoImpuestoSistema"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaNetaSistema]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaNetaSistema]"
+                      name="MontoVentaNetaSistema"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaSistema]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaSistema]"
+                      name="MontoVentaSistema"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoMonedaLocal]"
+                      name="CodigoMonedaLocal" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoCostoLocal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoCostoLocal]"
+                      name="MontoCostoLocal"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoImpuestoLocal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoImpuestoLocal]"
+                      name="MontoImpuestoLocal"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaNetaLocal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaNetaLocal]"
+                      name="MontoVentaNetaLocal"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaLocal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MontoVentaLocal]"
+                      name="MontoVentaLocal"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TasaCambio]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TasaCambio]"
+                      name="TasaCambio"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoAlmacen]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoAlmacen]"
+                      name="IdCodigoAlmacen" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoAlmacen]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoAlmacen]"
+                      name="CodigoAlmacen" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuentaContable]"
+                      dataType="wstr"
+                      length="27"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuentaContable]"
+                      name="IdCuentaContable" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoNormaReparto]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoNormaReparto]"
+                      name="IdCodigoNormaReparto" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoNormaReparto]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoNormaReparto]"
+                      name="CodigoNormaReparto" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCoordenada]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCoordenada]"
+                      name="IdCoordenada" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DocEntry]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DocEntry]"
+                      name="DocEntry" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LineNum]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LineNum]"
+                      name="LineNum" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaCreacion]"
+                      dataType="dbDate"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaCreacion]"
+                      name="FechaCreacion" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Lote]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Lote]"
+                      name="Lote" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_FEL_UUID]"
+                      dataType="wstr"
+                      length="60"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_FEL_UUID]"
+                      name="U_FEL_UUID" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      length="60"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_FEL_UUID_BASE]"
+                      name="U_FEL_UUID_BASE" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumAtCard]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NumAtCard]"
+                      name="NumAtCard" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_OL]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_OL]"
+                      name="U_OL" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaVencimiento]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaVencimiento]"
+                      name="FechaVencimiento" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalDocMaestro]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TotalDocMaestro]"
+                      name="TotalDocMaestro"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TIPONC]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TIPONC]"
+                      name="TIPONC" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PaisDestino]"
+                      dataType="wstr"
+                      length="254"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PaisDestino]"
+                      name="PaisDestino" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BaseEntry]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BaseEntry]"
+                      name="BaseEntry" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BaseLine]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BaseLine]"
+                      name="BaseLine" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DocBase]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DocBase]"
+                      name="DocBase" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW_FactNC.Paths[Lookup Match Output]"
+              endId="Package\DW_FactNC\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\DW_FactNC\Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DW_FactNC.Paths[OLE DB Source Output]"
+              endId="Package\DW_FactNC\Lookup.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\DW_FactNC\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1E0A2532-838F-4D5E-B6D5-7A7B4B8FDA35}"
+      DTS:From="Package\DW_FactNC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DW Fix cambio de signo para Notas de Abono" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4C69880A-EE7B-4B4A-A6EE-7145F4962316}"
+      DTS:From="Package\DW Fix cambio de signo para Notas de Abono"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Actualizacion de Canal" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{1EE2EFC4-44B3-4F4B-B8BD-3A9F2D98B311}"
+      DTS:From="Package\DW Limpia FactNC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Asegura documento generico" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{B9A71BAA-2D1B-40CF-AD4A-4CA5E3EA0721}"
+      DTS:From="Package\Asegura documento generico"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\DW_FactNC" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{1623FE35-4024-41C1-8DBF-C1D17BF1D503}"
+      DTS:From="Package\DW selecciona fecha"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n"
+      DTS:To="Package\DW Limpia FactNC" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="184,42"
+          Id="Package\Actualizacion de Canal"
+          TopLeft="136.5,180.1" />
+        <NodeLayout
+          Size="216,42"
+          Id="Package\Asegura documento generico"
+          TopLeft="737,30" />
+        <NodeLayout
+          Size="295,42"
+          Id="Package\DW Fix cambio de signo para Notas de Abono"
+          TopLeft="389.5,180.5" />
+        <NodeLayout
+          Size="167,42"
+          Id="Package\DW Limpia FactNC"
+          TopLeft="454,29" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\DW selecciona fecha"
+          TopLeft="140,32" />
+        <NodeLayout
+          Size="135,42"
+          Id="Package\DW_FactNC"
+          TopLeft="784.5,179.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="784.5,201">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-100,0"
+              Start="0,0"
+              End="-92.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-92.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="389.5,201.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-69,0"
+              Start="0,0"
+              End="-61.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-61.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="621,50.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="116,0"
+              Start="0,0"
+              End="108.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="108.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="848.5,72">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,107.5"
+              Start="0,0"
+              End="0,100">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,100" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n]"
+          TopLeft="318,51.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="136,0"
+              Start="0,0"
+              End="128.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="128.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW_FactNC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DW_FactNC\OLE DB Destination"
+          TopLeft="356,317" />
+        <NodeLayout
+          Size="113,42"
+          Id="Package\DW_FactNC\Lookup"
+          TopLeft="230,224" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\DW_FactNC\OLE DB Source"
+          TopLeft="113,141" />
+        <EdgeLayout
+          Id="Package\DW_FactNC.Paths[Lookup Match Output]"
+          TopLeft="286.5,266">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="155,51"
+              Start="0,0"
+              End="155,43.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.5"
+                    Point2="0,25.5"
+                    Point3="4,25.5" />
+                  <mssgle:LineSegment
+                    End="151,25.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="151,25.5"
+                    Point2="155,25.5"
+                    Point3="155,29.5" />
+                  <mssgle:LineSegment
+                    End="155,43.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="29.30861328125,30.5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DW_FactNC.Paths[OLE DB Source Output]"
+          TopLeft="188,183">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="98.5,41"
+              Start="0,0"
+              End="98.5,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.5"
+                    Point2="0,20.5"
+                    Point3="4,20.5" />
+                  <mssgle:LineSegment
+                    End="94.5,20.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="94.5,20.5"
+                    Point2="98.5,20.5"
+                    Point3="98.5,24.5" />
+                  <mssgle:LineSegment
+                    End="98.5,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_FactNC\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_FactNC\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_FactNC\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

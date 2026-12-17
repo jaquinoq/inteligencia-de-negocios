@@ -1,0 +1,1604 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/6/2022 8:57:35 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{5C4328C0-516C-4E0D-AE55-186722313CC1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{9C3B5B3F-5333-4AA6-AFA4-28AD8EEC621F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Genera y Carga CA_LotesNCAgro"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{04658501-3311-4421-A627-3C6A90ADF633}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera y Carga CA_LotesNCAgro"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga CA_LotesNCAGro"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[CA_LotesNCAgro]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[DocEntry]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[DocEntry]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[CardCode]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="CardCode"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[CardCode]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[LineNum]"
+                      cachedDataType="i4"
+                      cachedName="LineNum"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineNum]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[LineNum]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[ItemName]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="ItemName"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[ItemName]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[DistNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="36"
+                      cachedName="DistNumber"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[DistNumber]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[DistNumber]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[SysNumber]"
+                      cachedDataType="i4"
+                      cachedName="SysNumber"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[SysNumber]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[SysNumber]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[Quantity]"
+                      cachedDataType="numeric"
+                      cachedName="Quantity"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[Quantity]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[Quantity]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[Price]"
+                      cachedDataType="numeric"
+                      cachedName="Price"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[Price]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[Price]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[StockPrice]"
+                      cachedDataType="numeric"
+                      cachedName="StockPrice"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[StockPrice]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[StockPrice]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[UB]"
+                      cachedDataType="numeric"
+                      cachedName="UB"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[UB]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[UB]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineNum]"
+                      dataType="i4"
+                      name="LineNum" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[DistNumber]"
+                      dataType="wstr"
+                      length="36"
+                      name="DistNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[SysNumber]"
+                      dataType="i4"
+                      name="SysNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[Quantity]"
+                      dataType="numeric"
+                      name="Quantity"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[StockPrice]"
+                      dataType="numeric"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[UB]"
+                      dataType="numeric"
+                      name="UB"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera CA_LotesNCAGro"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">--NC AGRO con lotes
+SELECT 	
+	--sum(T3.[Quantity]) 'CantidadLote',	
+	t0.DocEntry
+	,t0.CardCode
+,T1.LineNum
+	,t1.ItemCode
+	,T5.ItemName
+	,t4.DistNumber
+	,t3.SysNumber
+	,SUM((t3.Quantity) * -1	)							Quantity
+	,cast((T1.Price / t1.NumPerMsr)						as decimal(19,6))Price
+	,cast((T1.StockPrice / t1.NumPerMsr)				as decimal(19,6))StockPrice
+	,cast((T1.Price - T1.StockPrice)/t1.NumPerMsr		as decimal(19,6))UB              
+	,11 IdEmpresa
+--INTO STG.CA_LotesNCAgro
+--INTO  STG_GCA.STG.LotesFacturadosB2C
+FROM		[AGRO IMPORTACIONES]..ORIN  T0
+INNER JOIN	[AGRO IMPORTACIONES]..RIN1  T1 ON T0.[DocEntry] = T1.[DocEntry]
+INNER JOIN	[AGRO IMPORTACIONES]..OITL  T2 ON T0.DocEntry=T2.ApplyEntry AND T2.ApplyType=T0.ObjType AND T2.StockEff=1 AND T1.LineNum=T2.ApplyLine 
+INNER JOIN	[AGRO IMPORTACIONES]..ITL1  T3 ON T2.LogEntry=T3.LogEntry
+INNER JOIN	[AGRO IMPORTACIONES]..OBTN  T4 ON T4.SysNumber=T3.SysNumber AND T4.ItemCode=T1.ItemCode
+INNER JOIN	[AGRO IMPORTACIONES]..OITM  T5 ON T5.ItemCode=T1.ItemCode
+WHERE T0.DocDate&gt;='2021-01-01' --AND T0.DocEntry=148664
+--AND T0.DocDate&lt;='2021-01-31' --AND T0.DocEntry=148664
+GROUP BY 
+	t0.DocEntry
+,T1.LineNum
+	,t0.CardCode
+	,t1.ItemCode
+	,T5.ItemName
+	,t4.DistNumber
+	,t3.SysNumber
+	,T1.Price
+	,T1.StockPrice
+	,t1.NumPerMsr</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      length="15"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[LineNum]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[LineNum]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[LineNum]"
+                      name="LineNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      length="200"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[DistNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[DistNumber]"
+                      length="36"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[DistNumber]"
+                      name="DistNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[SysNumber]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[SysNumber]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[SysNumber]"
+                      name="SysNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[Price]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[Price]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[Price]"
+                      name="Price"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[StockPrice]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPrice]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[StockPrice]"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[UB]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[UB]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[UB]"
+                      name="UB"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[LineNum]"
+                      dataType="i4"
+                      name="LineNum" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="200"
+                      name="ItemName" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[DistNumber]"
+                      dataType="wstr"
+                      length="36"
+                      name="DistNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[SysNumber]"
+                      dataType="i4"
+                      name="SysNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      dataType="numeric"
+                      name="Quantity"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPrice]"
+                      dataType="numeric"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[UB]"
+                      dataType="numeric"
+                      name="UB"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[LineNum]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[LineNum]"
+                      name="LineNum" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[DistNumber]"
+                      dataType="wstr"
+                      length="36"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[DistNumber]"
+                      name="DistNumber" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[SysNumber]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[SysNumber]"
+                      name="SysNumber" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[Price]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[Price]"
+                      name="Price"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[StockPrice]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[StockPrice]"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[UB]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[UB]"
+                      name="UB"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Genera y Carga CA_LotesNCAgro.Paths[Salida de origen de OLE DB]"
+              endId="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Genera y carga CA_LotesNCAgroConUBDNA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{077B7AFD-F9F3-41F7-8B8D-1C68005CF7FE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera y carga CA_LotesNCAgroConUBDNA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga CA_LotesNCAgroConUBDNA"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[CA_LotesNCAgroConUBDNA]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[DocEntry]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[DocEntry]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[CardCode]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="CardCode"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[CardCode]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[LineNum]"
+                      cachedDataType="i4"
+                      cachedName="LineNum"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineNum]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[LineNum]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[ItemName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ItemName"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[ItemName]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[DistNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="36"
+                      cachedName="DistNumber"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[DistNumber]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[DistNumber]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[SysNumber]"
+                      cachedDataType="i4"
+                      cachedName="SysNumber"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[SysNumber]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[SysNumber]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[Quantity]"
+                      cachedDataType="numeric"
+                      cachedName="Quantity"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Quantity]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[Quantity]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[Price]"
+                      cachedDataType="numeric"
+                      cachedName="Price"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Price]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[Price]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[StockPrice]"
+                      cachedDataType="numeric"
+                      cachedName="StockPrice"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[StockPrice]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[StockPrice]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[UB]"
+                      cachedDataType="numeric"
+                      cachedName="UB"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[UB]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[UB]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].Columns[UBMATCHDNA]"
+                      cachedDataType="numeric"
+                      cachedName="UBMATCHDNA"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[UBMATCHDNA]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[UBMATCHDNA]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineNum]"
+                      dataType="i4"
+                      name="LineNum" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[DistNumber]"
+                      dataType="wstr"
+                      length="36"
+                      name="DistNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[SysNumber]"
+                      dataType="i4"
+                      name="SysNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Quantity]"
+                      dataType="numeric"
+                      name="Quantity"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[StockPrice]"
+                      dataType="numeric"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[UB]"
+                      dataType="numeric"
+                      name="UB"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB].ExternalColumns[UBMATCHDNA]"
+                      dataType="numeric"
+                      name="UBMATCHDNA"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera CA_LotesNCAgroConUBDNA"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+	* 
+	,(SELECT TOP 1 UBMATCHDNA FROM STG.CA_LotesFacAgroConUBDNA B WHERE A.DistNumber =B.DistNumber)UBMATCHDNA
+,CONCAT(99,CardCode)IdCodigoClienteCA
+FROM 
+	STG.CA_LotesNCAgro A</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      length="15"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[LineNum]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[LineNum]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[LineNum]"
+                      name="LineNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      length="100"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[DistNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[DistNumber]"
+                      length="36"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[DistNumber]"
+                      name="DistNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[SysNumber]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[SysNumber]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[SysNumber]"
+                      name="SysNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[Price]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[Price]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[Price]"
+                      name="Price"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[StockPrice]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPrice]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[StockPrice]"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[UB]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[UB]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[UB]"
+                      name="UB"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[UBMATCHDNA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[UBMATCHDNA]"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[UBMATCHDNA]"
+                      name="UBMATCHDNA"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoClienteCA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoClienteCA]"
+                      length="27"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoClienteCA]"
+                      name="IdCodigoClienteCA"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[LineNum]"
+                      dataType="i4"
+                      name="LineNum" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[DistNumber]"
+                      dataType="wstr"
+                      length="36"
+                      name="DistNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[SysNumber]"
+                      dataType="i4"
+                      name="SysNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      dataType="numeric"
+                      name="Quantity"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[Price]"
+                      dataType="numeric"
+                      name="Price"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPrice]"
+                      dataType="numeric"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[UB]"
+                      dataType="numeric"
+                      name="UB"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[UBMATCHDNA]"
+                      dataType="numeric"
+                      name="UBMATCHDNA"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoClienteCA]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdCodigoClienteCA" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[LineNum]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[LineNum]"
+                      name="LineNum" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[DistNumber]"
+                      dataType="wstr"
+                      length="36"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[DistNumber]"
+                      name="DistNumber" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[SysNumber]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[SysNumber]"
+                      name="SysNumber" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[Price]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[Price]"
+                      name="Price"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[StockPrice]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[StockPrice]"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[UB]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[UB]"
+                      name="UB"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[UBMATCHDNA]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[UBMATCHDNA]"
+                      name="UBMATCHDNA"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoClienteCA]"
+                      dataType="wstr"
+                      length="27"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoClienteCA]"
+                      name="IdCodigoClienteCA" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Genera y carga CA_LotesNCAgroConUBDNA.Paths[Salida de origen de OLE DB]"
+              endId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpiar STG CA_LotesNCAgro"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{BD7B7F85-E3A6-4029-BC54-2F4D3CF72E93}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpiar STG CA_LotesNCAgro"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG.CA_LotesNCAgro;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{71D94482-AD76-4095-A516-A64F5768D33B}"
+      DTS:From="Package\Limpiar STG CA_LotesNCAgro"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Genera y Carga CA_LotesNCAgro" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{65A471C9-5523-411B-9107-6C8AA21B3B12}"
+      DTS:From="Package\Genera y Carga CA_LotesNCAgro"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Genera y carga CA_LotesNCAgroConUBDNA" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta secciÃƒÂ³n CDATA contiene la informaciÃƒÂ³n de diseÃƒÂ±o del paquete. Esta secciÃƒÂ³n incluye informaciÃƒÂ³n como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta secciÃƒÂ³n y comete un error, puede eliminarlo. -->
+<!--El paquete podrÃƒÂ¡ cargarse normalmente, pero se perderÃƒÂ¡ la informaciÃƒÂ³n de diseÃƒÂ±o anterior y el diseÃƒÂ±ador reorganizarÃƒÂ¡ los elementos automÃƒÂ¡ticamente en la superficie de diseÃƒÂ±o.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecuciÃƒÂ³n.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="235,42"
+          Id="Package\Genera y Carga CA_LotesNCAgro"
+          TopLeft="115.5,144.5" />
+        <NodeLayout
+          Size="285,42"
+          Id="Package\Genera y carga CA_LotesNCAgroConUBDNA"
+          TopLeft="103.5,234.5" />
+        <NodeLayout
+          Size="219,42"
+          Id="Package\Limpiar STG CA_LotesNCAgro"
+          TopLeft="109.5,45.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="219,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14,57"
+              Start="0,0"
+              End="14,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.5"
+                    Point2="0,28.5"
+                    Point3="4,28.5" />
+                  <mssgle:LineSegment
+                    End="10,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10,28.5"
+                    Point2="14,28.5"
+                    Point3="14,32.5" />
+                  <mssgle:LineSegment
+                    End="14,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="233,186.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13,48"
+              Start="0,0"
+              End="13,40.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20"
+                    Point2="0,24"
+                    Point3="4,24" />
+                  <mssgle:LineSegment
+                    End="9,24" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9,24"
+                    Point2="13,24"
+                    Point3="13,28" />
+                  <mssgle:LineSegment
+                    End="13,40.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Genera y Carga CA_LotesNCAgro">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="190,42"
+          Id="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro"
+          TopLeft="110.5,125.5" />
+        <NodeLayout
+          Size="196,42"
+          Id="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro"
+          TopLeft="113.5,31.5" />
+        <EdgeLayout
+          Id="Package\Genera y Carga CA_LotesNCAgro.Paths[Salida de origen de OLE DB]"
+          TopLeft="208.5,73.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga CA_LotesNCAgro\Carga CA_LotesNCAGro">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga CA_LotesNCAgro\Genera CA_LotesNCAGro">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Genera y carga CA_LotesNCAgroConUBDNA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="247,42"
+          Id="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA"
+          TopLeft="90.5,26.5" />
+        <NodeLayout
+          Size="241,42"
+          Id="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA"
+          TopLeft="111.5,128.5" />
+        <EdgeLayout
+          Id="Package\Genera y carga CA_LotesNCAgroConUBDNA.Paths[Salida de origen de OLE DB]"
+          TopLeft="214,68.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18,60"
+              Start="0,0"
+              End="18,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="14,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14,30"
+                    Point2="18,30"
+                    Point3="18,34" />
+                  <mssgle:LineSegment
+                    End="18,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y carga CA_LotesNCAgroConUBDNA\Carga CA_LotesNCAgroConUBDNA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y carga CA_LotesNCAgroConUBDNA\Genera CA_LotesNCAgroConUBDNA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,651 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2022 8:35:55 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{E70FB8F8-F0EB-4609-BD24-7F2B98A83A10}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_KPIComprasRechazosMP"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{10BE6286-ACE8-4B00-B49A-90A2BCD2BEE0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Genera y Carga FactComprasRechazosMP"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{BD564847-D50B-4A9E-AED8-165D9F966E0D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera y Carga FactComprasRechazosMP"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga FactComprasRechazosMP"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactComprasRechazosMP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[Inportacion]"
+                      cachedDataType="i4"
+                      cachedName="Inportacion"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Inportacion]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Inportacion]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[Fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="Fecha"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Fecha]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[Producto]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Producto"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Producto]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Producto]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[OrigenRechazo]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="OrigenRechazo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[OrigenRechazo]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[OrigenRechazo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[Motivo]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Motivo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Motivo]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Motivo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[observaciones]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="observaciones"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[observaciones]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[observaciones]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[Rechazado]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="Rechazado"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rechazado]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Rechazado]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Inportacion]"
+                      dataType="i4"
+                      name="Inportacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="30"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[OrigenRechazo]"
+                      dataType="wstr"
+                      length="40"
+                      name="OrigenRechazo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Motivo]"
+                      dataType="wstr"
+                      length="100"
+                      name="Motivo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[observaciones]"
+                      dataType="wstr"
+                      length="500"
+                      name="observaciones" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rechazado]"
+                      dataType="wstr"
+                      length="2"
+                      name="Rechazado" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="100"
+                      name="Empresa" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera FactComprasRechazosMP"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ComprasRechazosMP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Inportacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Inportacion]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Inportacion]"
+                      name="Inportacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Producto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Producto]"
+                      length="30"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Producto]"
+                      name="Producto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[OrigenRechazo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[OrigenRechazo]"
+                      length="40"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[OrigenRechazo]"
+                      name="OrigenRechazo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Motivo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Motivo]"
+                      length="100"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Motivo]"
+                      name="Motivo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[observaciones]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[observaciones]"
+                      length="500"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[observaciones]"
+                      name="observaciones"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Rechazado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Rechazado]"
+                      length="2"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Rechazado]"
+                      name="Rechazado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="100"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Inportacion]"
+                      dataType="i4"
+                      name="Inportacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Producto]"
+                      dataType="wstr"
+                      length="30"
+                      name="Producto" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[OrigenRechazo]"
+                      dataType="wstr"
+                      length="40"
+                      name="OrigenRechazo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Motivo]"
+                      dataType="wstr"
+                      length="100"
+                      name="Motivo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[observaciones]"
+                      dataType="wstr"
+                      length="500"
+                      name="observaciones" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Rechazado]"
+                      dataType="wstr"
+                      length="2"
+                      name="Rechazado" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="100"
+                      name="Empresa" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Inportacion]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Inportacion]"
+                      name="Inportacion" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Rechazado]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Rechazado]"
+                      name="Rechazado" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Producto]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Producto]"
+                      name="Producto" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[OrigenRechazo]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[OrigenRechazo]"
+                      name="OrigenRechazo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Motivo]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[Motivo]"
+                      name="Motivo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[observaciones]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[observaciones]"
+                      name="observaciones" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Genera y Carga FactComprasRechazosMP.Paths[Salida de origen de OLE DB]"
+              endId="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia FactComprasRechazosMP"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{FC894F5B-2A53-4E69-9385-48EFD8DD3D23}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia FactComprasRechazosMP"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactComprasRechazosMP;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{3FFEBF38-0477-4834-B719-46886F3E0C8A}"
+      DTS:From="Package\Limpia FactComprasRechazosMP"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Genera y Carga FactComprasRechazosMP" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="274,42"
+          Id="Package\Genera y Carga FactComprasRechazosMP"
+          TopLeft="94.5,160.5" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\Limpia FactComprasRechazosMP"
+          TopLeft="102.5,33.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="218.5,75.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13,85"
+              Start="0,0"
+              End="13,77.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38.5"
+                    Point2="0,42.5"
+                    Point3="4,42.5" />
+                  <mssgle:LineSegment
+                    End="9,42.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9,42.5"
+                    Point2="13,42.5"
+                    Point3="13,46.5" />
+                  <mssgle:LineSegment
+                    End="13,77.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Genera y Carga FactComprasRechazosMP">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="235,42"
+          Id="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP"
+          TopLeft="192.5,17.5" />
+        <NodeLayout
+          Size="229,42"
+          Id="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP"
+          TopLeft="184.5,117.5" />
+        <EdgeLayout
+          Id="Package\Genera y Carga FactComprasRechazosMP.Paths[Salida de origen de OLE DB]"
+          TopLeft="310,59.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11,58"
+              Start="0,0"
+              End="-11,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="-4,29" />
+                  <mssgle:LineSegment
+                    End="-7,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7,29"
+                    Point2="-11,29"
+                    Point3="-11,33" />
+                  <mssgle:LineSegment
+                    End="-11,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga FactComprasRechazosMP\Carga FactComprasRechazosMP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga FactComprasRechazosMP\Genera FactComprasRechazosMP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

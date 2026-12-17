@@ -1,0 +1,559 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{0F6F5F48-EA18-4C8E-9EB7-DBF0DFD0FBF7}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_ImportacionesGastosDetallesXImportacion"
+  DTS:PackageType="5"
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{22297D8D-351C-49A2-81F8-9AAA4B304042}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Carga Gastos Detalles"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{227C39D7-EFBC-4E00-80C6-2CC70E4283F6}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Carga Gastos Detalles"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DW carga Detalle Gastos x Importacion"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactGastosImportacionesDetalles]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].Columns[CodigoGasto]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CodigoGasto"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoGasto]"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]" />
+                    <inputColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].Columns[Costos]"
+                      cachedDataType="numeric"
+                      cachedName="Costos"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Costos]"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Costos]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoGasto]"
+                      dataType="wstr"
+                      length="2"
+                      name="CodigoGasto" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="30"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Costos]"
+                      dataType="numeric"
+                      name="Costos"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (Detalle Gastos x Importacion)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select *, concat(?,'') dummy
+from stg.ImportacionesGastosDetalleXImportacion</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      length="16"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[dummy]"
+                      length="8000"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[dummy]"
+                      name="dummy"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoGasto]"
+                      length="2"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]"
+                      name="CodigoGasto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      length="30"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Costos]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Costos]"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].Columns[Costos]"
+                      name="Costos"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="dummy" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoGasto]"
+                      dataType="wstr"
+                      length="2"
+                      name="CodigoGasto" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="30"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Costos]"
+                      dataType="numeric"
+                      name="Costos"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[CodigoGasto]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[CodigoGasto]"
+                      name="CodigoGasto" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Costos]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Costos]"
+                      name="Costos"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[dummy]"
+                      name="dummy" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW Carga Gastos Detalles.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion).Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW limpia ImportacionesDetalles"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{A05A1D8D-6DFD-4435-8CD4-2EA23AEA355F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW limpia ImportacionesDetalles"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactGastosImportacionesDetalles;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{599414F8-FC21-4CAA-B18A-825C0C0FA7C4}"
+      DTS:From="Package\DW limpia ImportacionesDetalles"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\DW Carga Gastos Detalles" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="202,42"
+          Id="Package\DW Carga Gastos Detalles"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="235,42"
+          Id="Package\DW limpia ImportacionesDetalles"
+          TopLeft="143.5,50.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="261,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.5,70"
+              Start="0,0"
+              End="-8.5,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31"
+                    Point2="0,35"
+                    Point3="-4,35" />
+                  <mssgle:LineSegment
+                    End="-4.5,35" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.5,35"
+                    Point2="-8.5,35"
+                    Point3="-8.5,39" />
+                  <mssgle:LineSegment
+                    End="-8.5,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW Carga Gastos Detalles">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="312,42"
+          Id="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion)"
+          TopLeft="119.5,45.5" />
+        <NodeLayout
+          Size="265,42"
+          Id="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion"
+          TopLeft="71.5,160.5" />
+        <EdgeLayout
+          Id="Package\DW Carga Gastos Detalles.Paths[Salida de origen de OLE DB]"
+          TopLeft="275.5,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-71.5,73"
+              Start="0,0"
+              End="-71.5,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-67.5,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-67.5,36.5"
+                    Point2="-71.5,36.5"
+                    Point3="-71.5,40.5" />
+                  <mssgle:LineSegment
+                    End="-71.5,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga Gastos Detalles\DW carga Detalle Gastos x Importacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga Gastos Detalles\Origen de OLE DB (Detalle Gastos x Importacion)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

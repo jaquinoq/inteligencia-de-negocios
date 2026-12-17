@@ -1,0 +1,45 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31424.327
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "DW_operacion", "DW_operacion\DW_operacion.dtproj", "{B3A7DC2F-EC30-417C-8044-F6384DAA4B6E}"
+EndProject
+Project("{6870E480-7721-4708-BFB8-9AE898AA21B3}") = "AS_GCA", "AS_GCA\AS_GCA.smproj", "{8CE414BB-95B2-4C99-9E03-51BA72086E22}"
+EndProject
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "ETL_Kaxin", "ETL_Kaxin\ETL_Kaxin.dtproj", "{607C6AE4-AA31-4CAD-991D-A219928558A5}"
+EndProject
+Project("{6870E480-7721-4708-BFB8-9AE898AA21B3}") = "SSAS_CA", "SSAS_CA\SSAS_CA.smproj", "{02FA32B0-1AE9-4439-A7D1-A4ACD946BB90}"
+EndProject
+Project("{6870E480-7721-4708-BFB8-9AE898AA21B3}") = "SSAS_COMERCIAL", "SSAS_COMERCIAL\SSAS_COMERCIAL.smproj", "{B7B8740F-8AF9-4E7A-A030-0E23EF31C144}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|x86 = Development|x86
+		Productiva|x86 = Productiva|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B3A7DC2F-EC30-417C-8044-F6384DAA4B6E}.Development|x86.ActiveCfg = Development
+		{B3A7DC2F-EC30-417C-8044-F6384DAA4B6E}.Development|x86.Build.0 = Development
+		{B3A7DC2F-EC30-417C-8044-F6384DAA4B6E}.Productiva|x86.ActiveCfg = Development
+		{B3A7DC2F-EC30-417C-8044-F6384DAA4B6E}.Productiva|x86.Build.0 = Development
+		{8CE414BB-95B2-4C99-9E03-51BA72086E22}.Development|x86.ActiveCfg = Development|x86
+		{8CE414BB-95B2-4C99-9E03-51BA72086E22}.Productiva|x86.ActiveCfg = Development|x86
+		{607C6AE4-AA31-4CAD-991D-A219928558A5}.Development|x86.ActiveCfg = Development
+		{607C6AE4-AA31-4CAD-991D-A219928558A5}.Productiva|x86.ActiveCfg = Development
+		{02FA32B0-1AE9-4439-A7D1-A4ACD946BB90}.Development|x86.ActiveCfg = Development|x86
+		{02FA32B0-1AE9-4439-A7D1-A4ACD946BB90}.Development|x86.Build.0 = Development|x86
+		{02FA32B0-1AE9-4439-A7D1-A4ACD946BB90}.Development|x86.Deploy.0 = Development|x86
+		{02FA32B0-1AE9-4439-A7D1-A4ACD946BB90}.Productiva|x86.ActiveCfg = Productiva|x86
+		{02FA32B0-1AE9-4439-A7D1-A4ACD946BB90}.Productiva|x86.Build.0 = Productiva|x86
+		{02FA32B0-1AE9-4439-A7D1-A4ACD946BB90}.Productiva|x86.Deploy.0 = Productiva|x86
+		{B7B8740F-8AF9-4E7A-A030-0E23EF31C144}.Development|x86.ActiveCfg = Development|x86
+		{B7B8740F-8AF9-4E7A-A030-0E23EF31C144}.Productiva|x86.ActiveCfg = Development|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BF5FFF19-5752-4EC0-A387-A8431F0C88FB}
+	EndGlobalSection
+EndGlobal

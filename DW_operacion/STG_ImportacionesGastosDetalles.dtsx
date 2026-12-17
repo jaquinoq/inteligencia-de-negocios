@@ -1,0 +1,1084 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{DAC49EBE-42B4-4CB0-A730-9FB91B931A60}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_ImportacionesGastosDetalles"
+  DTS:PackageType="5"
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{DCE31605-473E-4F9A-856C-4B4CC0D4C593}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga Adicion de RI al detalle"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{3b898280-2ac4-443c-85fd-8a4806511bfb}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga Adicion de RI al detalle"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (selecciona RI x Importacion)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+concat(?,'')Dummy,
+Importacion
+,cast('00' as nvarchar(5)) CodigoGasto
+,cast('Revalorizacion Inventario' as nvarchar(25)) Nombre
+,sum(RAjuste)Costo
+from STG_GCA.stg.ImportacionesRIxArticulo
+group by Importacion</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      length="16"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoGasto]"
+                      length="2"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]"
+                      name="CodigoGasto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      length="30"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Costo]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Costo]"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Costo]"
+                      name="Costo"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Dummy]"
+                      length="8000"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Dummy]"
+                      name="Dummy"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoGasto]"
+                      dataType="wstr"
+                      length="5"
+                      name="CodigoGasto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="25"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Costo]"
+                      dataType="numeric"
+                      name="Costo"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="Dummy" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Dummy]"
+                      name="Dummy" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[CodigoGasto]"
+                      dataType="wstr"
+                      length="5"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[CodigoGasto]"
+                      name="CodigoGasto" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      length="25"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Costo]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[Costo]"
+                      name="Costo"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion)"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="STG carga (RI x Importacion)"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ImportacionesGastosDetalleXImportacion]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].Columns[CodigoGasto]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CodigoGasto"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoGasto]"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]" />
+                    <inputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].Columns[Costo]"
+                      cachedDataType="numeric"
+                      cachedName="Costo"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[Costos]"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB].Columns[Costo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoGasto]"
+                      dataType="wstr"
+                      length="2"
+                      name="CodigoGasto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="30"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB].ExternalColumns[Costos]"
+                      dataType="numeric"
+                      name="Costos"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga Adicion de RI al detalle.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion).Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion).Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga ImportacionesGastosDetalleXImportacion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{92938851-EA2C-4960-94D9-259FD0D01AB0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga ImportacionesGastosDetalleXImportacion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (DetalleGastosXImportacion)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">/* SELECT T0.[docdate] FROM OIPF T0 */
+DECLARE @FechaIni DATETIME
+/* WHERE */
+SET @FechaIni = /* T0.DocDate */  '2021-01-01'
+DECLARE @FechaFin DATETIME
+/* WHERE */
+SET @FechaFin = /* T0.DocDate */  getdate()
+
+SELECT   
+concat(?,'')Dummy,
+--CASE WHEN T1.TargetDoc &gt;0 THEN 'Preliminar' ELSE 'DEFINITIVO' END 'TIPO',
+replace(replace(T0.AgentNum,'Imp: ',''),'IMP ','') 'Importacion'
+,Tx.AlcCode 'CodigoGasto'
+,T4.AlcName 'Nombre'
+,Tx.OpenCost  'Costos' 
+--,sum(Tx.OpenCost)  'Costos' 
+--into STG_GCA.stg.ImportacionesGastosDetalleXImportacion
+From [DNA]..IPF2 Tx 
+INNER JOIN [DNA]..OIPF T0  on  T0.DocEntry = Tx.DocEntry 
+INNER JOIN [DNA]..IPF1 T1 ON T0.DocEntry = T1.DocEntry 
+INNER JOIN [DNA]..OALC T4 on Tx.AlcCode = T4.AlcCode
+Where T0.[docdate]&gt;= @FechaIni
+AND T0.[docdate]&lt;= @FechaFin
+and T0.AgentNum is not null
+--and T0.AgentNum='Imp: 714'
+and CASE WHEN T1.TargetDoc &gt;0 THEN 1 ELSE 0 END = 0
+group by 
+CASE WHEN T1.TargetDoc &gt;0 THEN 'Preliminar' ELSE 'DEFINITIVO' END
+--,T0.DocDate
+,T0.AgentNum
+--,T0.Ref1 
+--,T0.DocNum
+--,T0.CardCode ,
+--T0.SuppName ,
+--T0.Descr
+,Tx.AlcCode
+,T4.AlcName
+,Tx.OpenCost</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      length="16"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoGasto]"
+                      length="2"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]"
+                      name="CodigoGasto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      length="30"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Costos]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Costos]"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Costos]"
+                      name="Costos"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Dummy]"
+                      length="8000"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Dummy]"
+                      name="Dummy"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoGasto]"
+                      dataType="wstr"
+                      length="2"
+                      name="CodigoGasto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="30"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Costos]"
+                      dataType="numeric"
+                      name="Costos"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].ExternalColumns[Dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="Dummy" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Dummy]"
+                      name="Dummy" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[CodigoGasto]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[CodigoGasto]"
+                      name="CodigoGasto" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Costos]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[Costos]"
+                      name="Costos"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="STG carga DetalleGastosXImportacion"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ImportacionesGastosDetalleXImportacion]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].Columns[CodigoGasto]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="CodigoGasto"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoGasto]"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[CodigoGasto]" />
+                    <inputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].Columns[Costos]"
+                      cachedDataType="numeric"
+                      cachedName="Costos"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Costos]"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB].Columns[Costos]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoGasto]"
+                      dataType="wstr"
+                      length="2"
+                      name="CodigoGasto" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="30"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Costos]"
+                      dataType="numeric"
+                      name="Costos"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga ImportacionesGastosDetalleXImportacion.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion).Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG limpia ImportacionesGastosDetalleXImportacion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{913007EC-2686-4F6D-881F-578872D70010}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG limpia ImportacionesGastosDetalleXImportacion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="Truncate table stg.ImportacionesGastosDetalleXImportacion;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A8658FA6-915B-467D-A3FB-6740347BB71B}"
+      DTS:From="Package\STG Carga ImportacionesGastosDetalleXImportacion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\STG Carga Adicion de RI al detalle" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{9CDD3140-DDE9-498F-90A8-D89000EE2885}"
+      DTS:From="Package\STG limpia ImportacionesGastosDetalleXImportacion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\STG Carga ImportacionesGastosDetalleXImportacion" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="241,42"
+          Id="Package\STG Carga Adicion de RI al detalle"
+          TopLeft="143.5,264.5" />
+        <NodeLayout
+          Size="326,42"
+          Id="Package\STG Carga ImportacionesGastosDetalleXImportacion"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="327,42"
+          Id="Package\STG limpia ImportacionesGastosDetalleXImportacion"
+          TopLeft="143.5,50.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="314.5,204.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-50.5,60"
+              Start="0,0"
+              End="-50.5,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-46.5,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-46.5,30"
+                    Point2="-50.5,30"
+                    Point3="-50.5,34" />
+                  <mssgle:LineSegment
+                    End="-50.5,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="310.75,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,70"
+              Start="0,0"
+              End="0,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\STG Carga Adicion de RI al detalle">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="218,42"
+          Id="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion)"
+          TopLeft="71.5,160.5" />
+        <NodeLayout
+          Size="306,42"
+          Id="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion)"
+          TopLeft="119.5,45.5" />
+        <EdgeLayout
+          Id="Package\STG Carga Adicion de RI al detalle.Paths[Salida de origen de OLE DB]"
+          TopLeft="272.5,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-92,73"
+              Start="0,0"
+              End="-92,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-88,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-88,36.5"
+                    Point2="-92,36.5"
+                    Point3="-92,40.5" />
+                  <mssgle:LineSegment
+                    End="-92,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Adicion de RI al detalle\Origen de OLE DB (selecciona RI x Importacion)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Adicion de RI al detalle\STG carga (RI x Importacion)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\STG Carga ImportacionesGastosDetalleXImportacion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="258,42"
+          Id="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion"
+          TopLeft="71.5,160.5" />
+        <NodeLayout
+          Size="303,42"
+          Id="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion)"
+          TopLeft="119.5,45.5" />
+        <EdgeLayout
+          Id="Package\STG Carga ImportacionesGastosDetalleXImportacion.Paths[Salida de origen de OLE DB]"
+          TopLeft="271,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-70.5,73"
+              Start="0,0"
+              End="-70.5,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-66.5,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-66.5,36.5"
+                    Point2="-70.5,36.5"
+                    Point3="-70.5,40.5" />
+                  <mssgle:LineSegment
+                    End="-70.5,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga ImportacionesGastosDetalleXImportacion\Origen de OLE DB (DetalleGastosXImportacion)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga ImportacionesGastosDetalleXImportacion\STG carga DetalleGastosXImportacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

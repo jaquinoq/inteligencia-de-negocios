@@ -1,0 +1,1880 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/26/2022 11:59:07 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{CE0A16A3-F6A7-4C4C-A81B-063AD869E709}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package2"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{E3E7CE80-937A-41E2-A80A-D6EB73D599A0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Lee y  Carga STG CXP_CXC_CA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{B5832680-B537-42E9-B734-061942242567}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Lee y  Carga STG CXP_CXC_CA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga CXP_CXC_CA"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[CXP_CXC_CA]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[GroupName]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="GroupName"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[GroupName]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[GroupName]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Tipo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="Tipo"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Tipo]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Semanal]"
+                      cachedDataType="numeric"
+                      cachedName="Semanal"
+                      cachedPrecision="1"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Semanal]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Semanal]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Quincenal]"
+                      cachedDataType="numeric"
+                      cachedName="Quincenal"
+                      cachedPrecision="1"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Quincenal]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Quincenal]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Mensual]"
+                      cachedDataType="numeric"
+                      cachedName="Mensual"
+                      cachedPrecision="1"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Mensual]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Mensual]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Fecha]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Fecha]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Cod. Cliente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Cod. Cliente"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cod. Cliente]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cod. Cliente]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Cliente]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Cliente"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cliente]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cliente]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Dias Credito]"
+                      cachedDataType="numeric"
+                      cachedName="Dias Credito"
+                      cachedPrecision="4"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias Credito]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Dias Credito]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Limite Credito]"
+                      cachedDataType="numeric"
+                      cachedName="Limite Credito"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Limite Credito]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Limite Credito]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Saldo Actual]"
+                      cachedDataType="numeric"
+                      cachedName="Saldo Actual"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo Actual]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Saldo Actual]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Corriente]"
+                      cachedDataType="numeric"
+                      cachedName="Corriente"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Corriente]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Corriente]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 0 a 5 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 0 a 5 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 0 a 5 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 0 a 5 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 6 a 30 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 6 a 30 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 6 a 30 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 6 a 30 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 31 a 60 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 31 a 60 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 31 a 60 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 31 a 60 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 61 a 90 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 61 a 90 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 61 a 90 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 61 a 90 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[A mas de 90 dias]"
+                      cachedDataType="numeric"
+                      cachedName="A mas de 90 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[A mas de 90 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[A mas de 90 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 1 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 1 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 1 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 1 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 2 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 2 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 2 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 2 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 3 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 3 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 3 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 3 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 4 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 4 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 4 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 4 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 5 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 5 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 5 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 5 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 6 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 6 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 6 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 6 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 7 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 7 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 7 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 7 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 8 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 8 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 8 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 8 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 9 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 9 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 9 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 9 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 10 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 10 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 10 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 10 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 11 a 15 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 11 a 15 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 11 a 15 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 11 a 15 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 16 a 20 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 16 a 20 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 16 a 20 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 16 a 20 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 21 a 25 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 21 a 25 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 21 a 25 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 21 a 25 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 26 a 30 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 26 a 30 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 26 a 30 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 26 a 30 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 31 a 35 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 31 a 35 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 31 a 35 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 31 a 35 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 36 a 40 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 36 a 40 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 36 a 40 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 36 a 40 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 41 a 45 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 41 a 45 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 41 a 45 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 41 a 45 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 46 a 50 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 46 a 50 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 46 a 50 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 46 a 50 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 51 a 55 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 51 a 55 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 51 a 55 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 51 a 55 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[De 56 a 60 dias]"
+                      cachedDataType="numeric"
+                      cachedName="De 56 a 60 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 56 a 60 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 56 a 60 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[A mas de 60 dias]"
+                      cachedDataType="numeric"
+                      cachedName="A mas de 60 dias"
+                      cachedPrecision="20"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[A mas de 60 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[A mas de 60 dias]" />
+                    <inputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].Columns[Cuenta]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Cuenta"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cuenta]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[GroupName]"
+                      dataType="wstr"
+                      length="20"
+                      name="GroupName" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Semanal]"
+                      dataType="numeric"
+                      name="Semanal"
+                      precision="1" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Quincenal]"
+                      dataType="numeric"
+                      name="Quincenal"
+                      precision="1" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Mensual]"
+                      dataType="numeric"
+                      name="Mensual"
+                      precision="1" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbTimeStamp"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cod. Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Cod. Cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="Cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias Credito]"
+                      dataType="numeric"
+                      name="Dias Credito"
+                      precision="4" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Limite Credito]"
+                      dataType="numeric"
+                      name="Limite Credito"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo Actual]"
+                      dataType="numeric"
+                      name="Saldo Actual"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Corriente]"
+                      dataType="numeric"
+                      name="Corriente"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 0 a 5 dias]"
+                      dataType="numeric"
+                      name="De 0 a 5 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 6 a 30 dias]"
+                      dataType="numeric"
+                      name="De 6 a 30 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 31 a 60 dias]"
+                      dataType="numeric"
+                      name="De 31 a 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 61 a 90 dias]"
+                      dataType="numeric"
+                      name="De 61 a 90 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[A mas de 90 dias]"
+                      dataType="numeric"
+                      name="A mas de 90 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 1 dias]"
+                      dataType="numeric"
+                      name="De 1 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 2 dias]"
+                      dataType="numeric"
+                      name="De 2 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 3 dias]"
+                      dataType="numeric"
+                      name="De 3 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 4 dias]"
+                      dataType="numeric"
+                      name="De 4 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 5 dias]"
+                      dataType="numeric"
+                      name="De 5 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 6 dias]"
+                      dataType="numeric"
+                      name="De 6 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 7 dias]"
+                      dataType="numeric"
+                      name="De 7 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 8 dias]"
+                      dataType="numeric"
+                      name="De 8 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 9 dias]"
+                      dataType="numeric"
+                      name="De 9 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 10 dias]"
+                      dataType="numeric"
+                      name="De 10 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 11 a 15 dias]"
+                      dataType="numeric"
+                      name="De 11 a 15 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 16 a 20 dias]"
+                      dataType="numeric"
+                      name="De 16 a 20 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 21 a 25 dias]"
+                      dataType="numeric"
+                      name="De 21 a 25 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 26 a 30 dias]"
+                      dataType="numeric"
+                      name="De 26 a 30 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 31 a 35 dias]"
+                      dataType="numeric"
+                      name="De 31 a 35 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 36 a 40 dias]"
+                      dataType="numeric"
+                      name="De 36 a 40 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 41 a 45 dias]"
+                      dataType="numeric"
+                      name="De 41 a 45 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 46 a 50 dias]"
+                      dataType="numeric"
+                      name="De 46 a 50 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 51 a 55 dias]"
+                      dataType="numeric"
+                      name="De 51 a 55 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[De 56 a 60 dias]"
+                      dataType="numeric"
+                      name="De 56 a 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[A mas de 60 dias]"
+                      dataType="numeric"
+                      name="A mas de 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Cuenta" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera CXP_CXC_CA"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+	ISNULL(b.GroupName,'No Definido')GroupName
+	,'CXP' Tipo
+	,C.* 	
+FROM VERIFICACIONES..CXP C 
+LEFT JOIN VERIFICACIONES..VWOCRD B ON C.EMPRESA=B.EMPRESA AND C.[Cod. Cliente]=B.cardcode
+WHERE MENSUAL=1 AND [Saldo Actual]&lt;0
+
+UNION ALL
+SELECT 
+	ISNULL(b.GroupName,'No Definido')GroupName
+	,'CXC' Tipo
+	,C.* 	
+FROM VERIFICACIONES..CXC C 
+LEFT JOIN VERIFICACIONES..VWOCRD B ON C.EMPRESA=B.EMPRESA AND C.[Cod. Cliente]=B.cardcode
+WHERE MENSUAL=1 AND [Saldo Actual]&lt;0</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[GroupName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[GroupName]"
+                      length="20"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[GroupName]"
+                      name="GroupName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      length="3"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="100"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Semanal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Semanal]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Semanal]"
+                      name="Semanal"
+                      precision="1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Quincenal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Quincenal]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Quincenal]"
+                      name="Quincenal"
+                      precision="1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Mensual]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Mensual]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Mensual]"
+                      name="Mensual"
+                      precision="1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cod. Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Cod. Cliente]"
+                      length="20"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cod. Cliente]"
+                      name="Cod. Cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Cliente]"
+                      length="200"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cliente]"
+                      name="Cliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Dias Credito]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias Credito]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Dias Credito]"
+                      name="Dias Credito"
+                      precision="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Limite Credito]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Limite Credito]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Limite Credito]"
+                      name="Limite Credito"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Saldo Actual]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo Actual]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Saldo Actual]"
+                      name="Saldo Actual"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Corriente]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Corriente]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Corriente]"
+                      name="Corriente"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 0 a 5 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 0 a 5 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 0 a 5 dias]"
+                      name="De 0 a 5 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 6 a 30 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 6 a 30 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 6 a 30 dias]"
+                      name="De 6 a 30 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 31 a 60 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 31 a 60 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 31 a 60 dias]"
+                      name="De 31 a 60 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 61 a 90 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 61 a 90 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 61 a 90 dias]"
+                      name="De 61 a 90 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[A mas de 90 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[A mas de 90 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[A mas de 90 dias]"
+                      name="A mas de 90 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 1 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 1 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 1 dias]"
+                      name="De 1 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 2 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 2 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 2 dias]"
+                      name="De 2 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 3 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 3 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 3 dias]"
+                      name="De 3 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 4 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 4 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 4 dias]"
+                      name="De 4 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 5 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 5 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 5 dias]"
+                      name="De 5 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 6 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 6 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 6 dias]"
+                      name="De 6 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 7 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 7 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 7 dias]"
+                      name="De 7 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 8 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 8 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 8 dias]"
+                      name="De 8 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 9 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 9 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 9 dias]"
+                      name="De 9 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 10 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 10 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 10 dias]"
+                      name="De 10 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 11 a 15 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 11 a 15 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 11 a 15 dias]"
+                      name="De 11 a 15 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 16 a 20 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 16 a 20 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 16 a 20 dias]"
+                      name="De 16 a 20 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 21 a 25 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 21 a 25 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 21 a 25 dias]"
+                      name="De 21 a 25 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 26 a 30 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 26 a 30 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 26 a 30 dias]"
+                      name="De 26 a 30 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 31 a 35 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 31 a 35 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 31 a 35 dias]"
+                      name="De 31 a 35 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 36 a 40 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 36 a 40 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 36 a 40 dias]"
+                      name="De 36 a 40 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 41 a 45 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 41 a 45 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 41 a 45 dias]"
+                      name="De 41 a 45 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 46 a 50 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 46 a 50 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 46 a 50 dias]"
+                      name="De 46 a 50 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 51 a 55 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 51 a 55 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 51 a 55 dias]"
+                      name="De 51 a 55 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 56 a 60 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 56 a 60 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[De 56 a 60 dias]"
+                      name="De 56 a 60 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[A mas de 60 dias]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[A mas de 60 dias]"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[A mas de 60 dias]"
+                      name="A mas de 60 dias"
+                      precision="20"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      length="7"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[GroupName]"
+                      dataType="wstr"
+                      length="20"
+                      name="GroupName" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Semanal]"
+                      dataType="numeric"
+                      name="Semanal"
+                      precision="1" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Quincenal]"
+                      dataType="numeric"
+                      name="Quincenal"
+                      precision="1" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Mensual]"
+                      dataType="numeric"
+                      name="Mensual"
+                      precision="1" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbTimeStamp"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Cod. Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Cod. Cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="Cliente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias Credito]"
+                      dataType="numeric"
+                      name="Dias Credito"
+                      precision="4" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Limite Credito]"
+                      dataType="numeric"
+                      name="Limite Credito"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo Actual]"
+                      dataType="numeric"
+                      name="Saldo Actual"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Corriente]"
+                      dataType="numeric"
+                      name="Corriente"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 0 a 5 dias]"
+                      dataType="numeric"
+                      name="De 0 a 5 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 6 a 30 dias]"
+                      dataType="numeric"
+                      name="De 6 a 30 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 31 a 60 dias]"
+                      dataType="numeric"
+                      name="De 31 a 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 61 a 90 dias]"
+                      dataType="numeric"
+                      name="De 61 a 90 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[A mas de 90 dias]"
+                      dataType="numeric"
+                      name="A mas de 90 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 1 dias]"
+                      dataType="numeric"
+                      name="De 1 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 2 dias]"
+                      dataType="numeric"
+                      name="De 2 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 3 dias]"
+                      dataType="numeric"
+                      name="De 3 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 4 dias]"
+                      dataType="numeric"
+                      name="De 4 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 5 dias]"
+                      dataType="numeric"
+                      name="De 5 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 6 dias]"
+                      dataType="numeric"
+                      name="De 6 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 7 dias]"
+                      dataType="numeric"
+                      name="De 7 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 8 dias]"
+                      dataType="numeric"
+                      name="De 8 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 9 dias]"
+                      dataType="numeric"
+                      name="De 9 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 10 dias]"
+                      dataType="numeric"
+                      name="De 10 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 11 a 15 dias]"
+                      dataType="numeric"
+                      name="De 11 a 15 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 16 a 20 dias]"
+                      dataType="numeric"
+                      name="De 16 a 20 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 21 a 25 dias]"
+                      dataType="numeric"
+                      name="De 21 a 25 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 26 a 30 dias]"
+                      dataType="numeric"
+                      name="De 26 a 30 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 31 a 35 dias]"
+                      dataType="numeric"
+                      name="De 31 a 35 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 36 a 40 dias]"
+                      dataType="numeric"
+                      name="De 36 a 40 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 41 a 45 dias]"
+                      dataType="numeric"
+                      name="De 41 a 45 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 46 a 50 dias]"
+                      dataType="numeric"
+                      name="De 46 a 50 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 51 a 55 dias]"
+                      dataType="numeric"
+                      name="De 51 a 55 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[De 56 a 60 dias]"
+                      dataType="numeric"
+                      name="De 56 a 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[A mas de 60 dias]"
+                      dataType="numeric"
+                      name="A mas de 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Cuenta" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[GroupName]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[GroupName]"
+                      name="GroupName" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Semanal]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Semanal]"
+                      name="Semanal"
+                      precision="1" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Quincenal]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Quincenal]"
+                      name="Quincenal"
+                      precision="1" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Mensual]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Mensual]"
+                      name="Mensual"
+                      precision="1" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Cod. Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Cod. Cliente]"
+                      name="Cod. Cliente" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Cliente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Cliente]"
+                      name="Cliente" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Dias Credito]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Dias Credito]"
+                      name="Dias Credito"
+                      precision="4" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Limite Credito]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Limite Credito]"
+                      name="Limite Credito"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Saldo Actual]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Saldo Actual]"
+                      name="Saldo Actual"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Corriente]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Corriente]"
+                      name="Corriente"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 0 a 5 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 0 a 5 dias]"
+                      name="De 0 a 5 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 6 a 30 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 6 a 30 dias]"
+                      name="De 6 a 30 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 31 a 60 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 31 a 60 dias]"
+                      name="De 31 a 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 61 a 90 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 61 a 90 dias]"
+                      name="De 61 a 90 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[A mas de 90 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[A mas de 90 dias]"
+                      name="A mas de 90 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 1 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 1 dias]"
+                      name="De 1 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 2 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 2 dias]"
+                      name="De 2 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 3 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 3 dias]"
+                      name="De 3 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 4 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 4 dias]"
+                      name="De 4 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 5 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 5 dias]"
+                      name="De 5 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 6 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 6 dias]"
+                      name="De 6 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 7 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 7 dias]"
+                      name="De 7 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 8 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 8 dias]"
+                      name="De 8 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 9 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 9 dias]"
+                      name="De 9 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 10 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 10 dias]"
+                      name="De 10 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 11 a 15 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 11 a 15 dias]"
+                      name="De 11 a 15 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 16 a 20 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 16 a 20 dias]"
+                      name="De 16 a 20 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 21 a 25 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 21 a 25 dias]"
+                      name="De 21 a 25 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 26 a 30 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 26 a 30 dias]"
+                      name="De 26 a 30 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 31 a 35 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 31 a 35 dias]"
+                      name="De 31 a 35 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 36 a 40 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 36 a 40 dias]"
+                      name="De 36 a 40 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 41 a 45 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 41 a 45 dias]"
+                      name="De 41 a 45 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 46 a 50 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 46 a 50 dias]"
+                      name="De 46 a 50 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 51 a 55 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 51 a 55 dias]"
+                      name="De 51 a 55 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 56 a 60 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[De 56 a 60 dias]"
+                      name="De 56 a 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[A mas de 60 dias]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[A mas de 60 dias]"
+                      name="A mas de 60 dias"
+                      precision="20"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Lee y  Carga STG CXP_CXC_CA.Paths[Salida de origen de OLE DB]"
+              endId="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia STG CXP_CXC_CA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{6E6FA759-F946-4A61-88AD-B090C9CA79A5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia STG CXP_CXC_CA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table [stg].[CXP_CXC_CA];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF0110F2-9954-41D7-B680-2CC0F18D8791}"
+      DTS:From="Package\Limpia STG CXP_CXC_CA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Lee y  Carga STG CXP_CXC_CA" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="226,42"
+          Id="Package\Lee y  Carga STG CXP_CXC_CA"
+          TopLeft="156.5,150.5" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Limpia STG CXP_CXC_CA"
+          TopLeft="152.5,52.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="251.5,94.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18,56"
+              Start="0,0"
+              End="18,48.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24"
+                    Point2="0,28"
+                    Point3="4,28" />
+                  <mssgle:LineSegment
+                    End="14,28" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14,28"
+                    Point2="18,28"
+                    Point3="18,32" />
+                  <mssgle:LineSegment
+                    End="18,48.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Lee y  Carga STG CXP_CXC_CA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA"
+          TopLeft="66.5,143.5" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA"
+          TopLeft="70.5,32.5" />
+        <EdgeLayout
+          Id="Package\Lee y  Carga STG CXP_CXC_CA.Paths[Salida de origen de OLE DB]"
+          TopLeft="156,74.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69"
+              Start="0,0"
+              End="0,61.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y  Carga STG CXP_CXC_CA\Carga CXP_CXC_CA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y  Carga STG CXP_CXC_CA\Genera CXP_CXC_CA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

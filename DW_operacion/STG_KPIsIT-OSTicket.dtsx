@@ -1,0 +1,1696 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/9/2023 10:31:39 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{0D180261-6C98-438C-9432-7378AF33E5AA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package2"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{21573275-320C-4C8B-8CDF-0F3E7FE38221}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Lee y carga ITOSTicket"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{22835DE9-270E-492C-9F31-3E75F46A72F0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Lee y carga ITOSTicket"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga STG ITOsTicket"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ITOSTicket]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[FechaCreado]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaCreado"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCreado]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[FechaCreado]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[FechaCerrado]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaCerrado"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCerrado]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[FechaCerrado]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Pendiente]"
+                      cachedDataType="i2"
+                      cachedName="Pendiente"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Pendiente]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Pendiente]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Minutos_Agente]"
+                      cachedDataType="i4"
+                      cachedName="Minutos_Agente"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Minutos_Agente]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_Agente]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Minutos_SLA]"
+                      cachedDataType="i4"
+                      cachedName="Minutos_SLA"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Minutos_SLA]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_SLA]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[SLA_Fuera]"
+                      cachedDataType="i4"
+                      cachedName="SLA_Fuera"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[SLA_fuera]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SLA_Fuera]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[SLA_Ok]"
+                      cachedDataType="i4"
+                      cachedName="SLA_Ok"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[SLA_Ok]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SLA_Ok]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Retroalimentado]"
+                      cachedDataType="i2"
+                      cachedName="Retroalimentado"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Retroalimentado]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Retroalimentado]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Satisfecho_Si]"
+                      cachedDataType="i4"
+                      cachedName="Satisfecho_Si"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Satisfecho_Si]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_Si]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Satisfecho_No]"
+                      cachedDataType="i4"
+                      cachedName="Satisfecho_No"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Satisfecho_No]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_No]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Satisfecho_SinResp]"
+                      cachedDataType="i4"
+                      cachedName="Satisfecho_SinResp"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Satisfecho_SinResp]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_SinResp]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Resuelto_Si]"
+                      cachedDataType="i4"
+                      cachedName="Resuelto_Si"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Resuelto_Si]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_Si]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Resuelto_No]"
+                      cachedDataType="i4"
+                      cachedName="Resuelto_No"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[REsuelto_No]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_No]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Resuelto_SinResp]"
+                      cachedDataType="i4"
+                      cachedName="Resuelto_SinResp"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Resuelto_SinResp]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_SinResp]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Minutos_RealAgente]"
+                      cachedDataType="numeric"
+                      cachedName="Minutos_RealAgente"
+                      cachedPrecision="32"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Minutos_RealAgente]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_RealAgente]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[LastUpdate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LastUpdate"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[LastUpdate]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[LastUpdate]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Ticket_ID]"
+                      cachedDataType="i4"
+                      cachedName="Ticket_ID"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[TicketID]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket_ID]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Ticket2]"
+                      cachedDataType="i4"
+                      cachedName="Ticket2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ticket]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Estatus2]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Estatus2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estatus]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estatus2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Estado2]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="Estado2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estado2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Departamento2]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Departamento2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Departamento2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Area2]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Area2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Area]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Area2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Agente2]"
+                      cachedDataType="wstr"
+                      cachedLength="65"
+                      cachedName="Agente2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Agente_email2]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="Agente_email2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente_email]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_email2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Agente_Username2]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="Agente_Username2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente_Username]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_Username2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Tema2]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="Tema2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tema]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Tema2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Subtema2]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="Subtema2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Subtema]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Subtema2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[UserEmail2]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="UserEmail2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[UserEmail]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[UserEmail2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[URLtxt2]"
+                      cachedDataType="wstr"
+                      cachedLength="78"
+                      cachedName="URLtxt2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[URLtxt]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[URLtxt2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[Empresa2]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Empresa2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Empresa2]" />
+                    <inputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].Columns[AreaUsuario2]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="AreaUsuario2"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[AreaUsuario]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[AreaUsuario2]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[TicketID]"
+                      dataType="i4"
+                      name="TicketID" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Ticket]"
+                      dataType="wstr"
+                      length="20"
+                      name="Ticket" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaHoraCreado]"
+                      dataType="dbTimeStamp"
+                      name="FechaHoraCreado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaHoraCerrado]"
+                      dataType="dbTimeStamp"
+                      name="FechaHoraCerrado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCreado]"
+                      dataType="dbDate"
+                      name="FechaCreado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCerrado]"
+                      dataType="dbDate"
+                      name="FechaCerrado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estatus]"
+                      dataType="wstr"
+                      length="60"
+                      name="Estatus" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado]"
+                      dataType="wstr"
+                      length="16"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      dataType="wstr"
+                      length="20"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Area]"
+                      dataType="wstr"
+                      length="15"
+                      name="Area" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente]"
+                      dataType="wstr"
+                      length="65"
+                      name="Agente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente_email]"
+                      dataType="wstr"
+                      length="128"
+                      name="Agente_email" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente_Username]"
+                      dataType="wstr"
+                      length="32"
+                      name="Agente_Username" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tema]"
+                      dataType="wstr"
+                      length="32"
+                      name="Tema" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Subtema]"
+                      dataType="wstr"
+                      length="32"
+                      name="Subtema" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[UserEmail]"
+                      dataType="wstr"
+                      length="128"
+                      name="UserEmail" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Pendiente]"
+                      dataType="i4"
+                      name="Pendiente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Minutos_Agente]"
+                      dataType="i4"
+                      name="Minutos_Agente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Minutos_SLA]"
+                      dataType="i4"
+                      name="Minutos_SLA" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[SLA_fuera]"
+                      dataType="i4"
+                      name="SLA_fuera" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[SLA_Ok]"
+                      dataType="i4"
+                      name="SLA_Ok" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Retroalimentado]"
+                      dataType="i4"
+                      name="Retroalimentado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Satisfecho_Si]"
+                      dataType="i4"
+                      name="Satisfecho_Si" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Satisfecho_No]"
+                      dataType="i4"
+                      name="Satisfecho_No" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Satisfecho_SinResp]"
+                      dataType="i4"
+                      name="Satisfecho_SinResp" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Resuelto_Si]"
+                      dataType="i4"
+                      name="Resuelto_Si" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[REsuelto_No]"
+                      dataType="i4"
+                      name="REsuelto_No" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Resuelto_SinResp]"
+                      dataType="i4"
+                      name="Resuelto_SinResp" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[URLtxt]"
+                      dataType="wstr"
+                      length="78"
+                      name="URLtxt" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Minutos_RealAgente]"
+                      dataType="numeric"
+                      name="Minutos_RealAgente"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="100"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[LastUpdate]"
+                      dataType="dbTimeStamp"
+                      name="LastUpdate" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB].ExternalColumns[AreaUsuario]"
+                      dataType="wstr"
+                      length="30"
+                      name="AreaUsuario" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Lee GCABI OST_Resumen"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+*
+,cast(Ticket as nvarchar(20)) Ticket2 
+,cast(Estatus as nvarchar(20)) Estatus2 
+,cast(Estado as nvarchar(16)) Estado2 
+,cast(Departamento as nvarchar(20)) Departamento2 
+,cast(Area as nvarchar(15)) Area2 
+,cast(Agente as nvarchar(65)) Agente2 
+,cast(Agente_email as nvarchar(128)) Agente_email2 
+,cast(Agente_Username as nvarchar(32)) Agente_Username2 
+,cast(Tema as nvarchar(32)) Tema2 
+,cast(Subtema as nvarchar(32)) Subtema2 
+,cast(UserEmail as nvarchar(128)) UserEmail2 
+,cast(URL as nvarchar(78)) URLtxt2 
+,cast(Empresa as nvarchar(100)) Empresa2 
+,cast(Area_Usuario as nvarchar(20)) AreaUsuario2 
+
+FROM GCABI.dbo.vwOST_Resumen
+WHERE Estado='closed' AND Departamento='IT'</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket_ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Ticket_ID]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket_ID]"
+                      name="Ticket_ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Ticket]"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket]"
+                      name="Ticket"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[FechaCreado]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCreado]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[FechaCreado]"
+                      name="FechaCreado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[FechaCerrado]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCerrado]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[FechaCerrado]"
+                      name="FechaCerrado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estatus]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estatus]"
+                      length="60"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estatus]"
+                      name="Estatus"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado]"
+                      length="16"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Departamento]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento]"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Departamento]"
+                      name="Departamento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Area]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Area]"
+                      length="15"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Area]"
+                      name="Area"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente]"
+                      length="65"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente]"
+                      name="Agente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_Email]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_Email]"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_Email]"
+                      name="Agente_Email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_Username]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_Username]"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_Username]"
+                      name="Agente_Username"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Tema]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Tema]"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Tema]"
+                      name="Tema"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SubTema]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[SubTema]"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SubTema]"
+                      name="SubTema"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[UserEmail]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[UserEmail]"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[UserEmail]"
+                      name="UserEmail"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Pendiente]"
+                      dataType="i2"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Pendiente]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Pendiente]"
+                      name="Pendiente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_Agente]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Minutos_Agente]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_Agente]"
+                      name="Minutos_Agente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_SLA]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Minutos_SLA]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_SLA]"
+                      name="Minutos_SLA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SLA_Fuera]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[SLA_Fuera]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SLA_Fuera]"
+                      name="SLA_Fuera"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SLA_Ok]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[SLA_Ok]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[SLA_Ok]"
+                      name="SLA_Ok"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Retroalimentado]"
+                      dataType="i2"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Retroalimentado]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Retroalimentado]"
+                      name="Retroalimentado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_Si]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Satisfecho_Si]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_Si]"
+                      name="Satisfecho_Si"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_No]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Satisfecho_No]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_No]"
+                      name="Satisfecho_No"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_SinResp]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Satisfecho_SinResp]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Satisfecho_SinResp]"
+                      name="Satisfecho_SinResp"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_Si]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Resuelto_Si]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_Si]"
+                      name="Resuelto_Si"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_No]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Resuelto_No]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_No]"
+                      name="Resuelto_No"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_SinResp]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Resuelto_SinResp]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Resuelto_SinResp]"
+                      name="Resuelto_SinResp"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[URL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[URL]"
+                      length="78"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[URL]"
+                      name="URL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_RealAgente]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Minutos_RealAgente]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Minutos_RealAgente]"
+                      name="Minutos_RealAgente"
+                      precision="32"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="100"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[LastUpdate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[LastUpdate]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[LastUpdate]"
+                      name="LastUpdate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[AREA_USUARIO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[AREA_USUARIO]"
+                      length="30"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[AREA_USUARIO]"
+                      name="AREA_USUARIO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket2]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Ticket2]"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Ticket2]"
+                      name="Ticket2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estatus2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estatus2]"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estatus2]"
+                      name="Estatus2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estado2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado2]"
+                      length="16"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Estado2]"
+                      name="Estado2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Departamento2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento2]"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Departamento2]"
+                      name="Departamento2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Area2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Area2]"
+                      length="15"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Area2]"
+                      name="Area2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente2]"
+                      length="65"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente2]"
+                      name="Agente2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_email2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_email2]"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_email2]"
+                      name="Agente_email2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_Username2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_Username2]"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Agente_Username2]"
+                      name="Agente_Username2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Tema2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Tema2]"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Tema2]"
+                      name="Tema2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Subtema2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Subtema2]"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Subtema2]"
+                      name="Subtema2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[UserEmail2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[UserEmail2]"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[UserEmail2]"
+                      name="UserEmail2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[URLtxt2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[URLtxt2]"
+                      length="78"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[URLtxt2]"
+                      name="URLtxt2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Empresa2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa2]"
+                      length="100"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[Empresa2]"
+                      name="Empresa2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[AreaUsuario2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[AreaUsuario2]"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].Columns[AreaUsuario2]"
+                      name="AreaUsuario2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Ticket_ID]"
+                      dataType="i4"
+                      name="Ticket_ID" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Ticket]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Ticket" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCreado]"
+                      dataType="dbTimeStamp"
+                      name="FechaCreado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCerrado]"
+                      dataType="dbTimeStamp"
+                      name="FechaCerrado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Estatus" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="16"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Area]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Area" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="65"
+                      name="Agente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="128"
+                      name="Agente_Email" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_Username]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      name="Agente_Username" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Tema]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      name="Tema" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[SubTema]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      name="SubTema" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[UserEmail]"
+                      codePage="1252"
+                      dataType="str"
+                      length="128"
+                      name="UserEmail" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Pendiente]"
+                      dataType="i2"
+                      name="Pendiente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Minutos_Agente]"
+                      dataType="i4"
+                      name="Minutos_Agente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Minutos_SLA]"
+                      dataType="i4"
+                      name="Minutos_SLA" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[SLA_Fuera]"
+                      dataType="i4"
+                      name="SLA_Fuera" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[SLA_Ok]"
+                      dataType="i4"
+                      name="SLA_Ok" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Retroalimentado]"
+                      dataType="i2"
+                      name="Retroalimentado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Satisfecho_Si]"
+                      dataType="i4"
+                      name="Satisfecho_Si" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Satisfecho_No]"
+                      dataType="i4"
+                      name="Satisfecho_No" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Satisfecho_SinResp]"
+                      dataType="i4"
+                      name="Satisfecho_SinResp" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Resuelto_Si]"
+                      dataType="i4"
+                      name="Resuelto_Si" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Resuelto_No]"
+                      dataType="i4"
+                      name="Resuelto_No" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Resuelto_SinResp]"
+                      dataType="i4"
+                      name="Resuelto_SinResp" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[URL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="78"
+                      name="URL" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Minutos_RealAgente]"
+                      dataType="numeric"
+                      name="Minutos_RealAgente"
+                      precision="32" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[LastUpdate]"
+                      dataType="dbTimeStamp"
+                      name="LastUpdate" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[AREA_USUARIO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="AREA_USUARIO" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Ticket2]"
+                      dataType="wstr"
+                      length="20"
+                      name="Ticket2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estatus2]"
+                      dataType="wstr"
+                      length="20"
+                      name="Estatus2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Estado2]"
+                      dataType="wstr"
+                      length="16"
+                      name="Estado2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento2]"
+                      dataType="wstr"
+                      length="20"
+                      name="Departamento2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Area2]"
+                      dataType="wstr"
+                      length="15"
+                      name="Area2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente2]"
+                      dataType="wstr"
+                      length="65"
+                      name="Agente2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_email2]"
+                      dataType="wstr"
+                      length="128"
+                      name="Agente_email2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Agente_Username2]"
+                      dataType="wstr"
+                      length="32"
+                      name="Agente_Username2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Tema2]"
+                      dataType="wstr"
+                      length="32"
+                      name="Tema2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Subtema2]"
+                      dataType="wstr"
+                      length="32"
+                      name="Subtema2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[UserEmail2]"
+                      dataType="wstr"
+                      length="128"
+                      name="UserEmail2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[URLtxt2]"
+                      dataType="wstr"
+                      length="78"
+                      name="URLtxt2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa2]"
+                      dataType="wstr"
+                      length="100"
+                      name="Empresa2" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB].ExternalColumns[AreaUsuario2]"
+                      dataType="wstr"
+                      length="20"
+                      name="AreaUsuario2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Ticket_ID]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Ticket_ID]"
+                      name="Ticket_ID" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Ticket]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Ticket]"
+                      name="Ticket" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[FechaCreado]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[FechaCreado]"
+                      name="FechaCreado" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[FechaCerrado]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[FechaCerrado]"
+                      name="FechaCerrado" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estatus]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estatus]"
+                      name="Estatus" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="16"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Departamento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Departamento]"
+                      name="Departamento" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Area]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Area]"
+                      name="Area" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente]"
+                      codePage="1252"
+                      dataType="str"
+                      length="65"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente]"
+                      name="Agente" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_Email]"
+                      name="Agente_Email" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_Username]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_Username]"
+                      name="Agente_Username" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Tema]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Tema]"
+                      name="Tema" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[SubTema]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[SubTema]"
+                      name="SubTema" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[UserEmail]"
+                      codePage="1252"
+                      dataType="str"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[UserEmail]"
+                      name="UserEmail" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Pendiente]"
+                      dataType="i2"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Pendiente]"
+                      name="Pendiente" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Minutos_Agente]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Minutos_Agente]"
+                      name="Minutos_Agente" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Minutos_SLA]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Minutos_SLA]"
+                      name="Minutos_SLA" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[SLA_Fuera]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[SLA_Fuera]"
+                      name="SLA_Fuera" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[SLA_Ok]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[SLA_Ok]"
+                      name="SLA_Ok" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Retroalimentado]"
+                      dataType="i2"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Retroalimentado]"
+                      name="Retroalimentado" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Satisfecho_Si]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Satisfecho_Si]"
+                      name="Satisfecho_Si" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Satisfecho_No]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Satisfecho_No]"
+                      name="Satisfecho_No" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Satisfecho_SinResp]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Satisfecho_SinResp]"
+                      name="Satisfecho_SinResp" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Resuelto_Si]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Resuelto_Si]"
+                      name="Resuelto_Si" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Resuelto_No]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Resuelto_No]"
+                      name="Resuelto_No" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Resuelto_SinResp]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Resuelto_SinResp]"
+                      name="Resuelto_SinResp" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[URL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="78"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[URL]"
+                      name="URL" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Minutos_RealAgente]"
+                      dataType="numeric"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Minutos_RealAgente]"
+                      name="Minutos_RealAgente"
+                      precision="32" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[LastUpdate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[LastUpdate]"
+                      name="LastUpdate" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[AREA_USUARIO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[AREA_USUARIO]"
+                      name="AREA_USUARIO" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Ticket2]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Ticket2]"
+                      name="Ticket2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estatus2]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estatus2]"
+                      name="Estatus2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estado2]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Estado2]"
+                      name="Estado2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Departamento2]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Departamento2]"
+                      name="Departamento2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Area2]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Area2]"
+                      name="Area2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente2]"
+                      dataType="wstr"
+                      length="65"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente2]"
+                      name="Agente2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_email2]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_email2]"
+                      name="Agente_email2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_Username2]"
+                      dataType="wstr"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Agente_Username2]"
+                      name="Agente_Username2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Tema2]"
+                      dataType="wstr"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Tema2]"
+                      name="Tema2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Subtema2]"
+                      dataType="wstr"
+                      length="32"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Subtema2]"
+                      name="Subtema2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[UserEmail2]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[UserEmail2]"
+                      name="UserEmail2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[URLtxt2]"
+                      dataType="wstr"
+                      length="78"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[URLtxt2]"
+                      name="URLtxt2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Empresa2]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[Empresa2]"
+                      name="Empresa2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[AreaUsuario2]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[AreaUsuario2]"
+                      name="AreaUsuario2" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Lee y carga ITOSTicket.Paths[Salida de origen de OLE DB]"
+              endId="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Limpiar ITOSTicket"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{36F6A972-3EBC-4B26-9BBB-2D7708C05A73}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Limpiar ITOSTicket"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="Truncate table Stg.ITOSTicket;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{888EACDF-268A-49F6-AD7B-D20176E5875A}"
+      DTS:From="Package\STG Limpiar ITOSTicket"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Lee y carga ITOSTicket" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="191,42"
+          Id="Package\STG Limpiar ITOSTicket"
+          TopLeft="173.5,31.5" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\Lee y carga ITOSTicket"
+          TopLeft="185.5,133.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="269,73.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.5,60"
+              Start="0,0"
+              End="10.5,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="6.5,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.5,30"
+                    Point2="10.5,30"
+                    Point3="10.5,34" />
+                  <mssgle:LineSegment
+                    End="10.5,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Lee y carga ITOSTicket">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="201,42"
+          Id="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen"
+          TopLeft="154.5,105.5" />
+        <NodeLayout
+          Size="183,42"
+          Id="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket"
+          TopLeft="144.5,206.5" />
+        <EdgeLayout
+          Id="Package\Lee y carga ITOSTicket.Paths[Salida de origen de OLE DB]"
+          TopLeft="255,147.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-19,59"
+              Start="0,0"
+              End="-19,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.5"
+                    Point2="0,29.5"
+                    Point3="-4,29.5" />
+                  <mssgle:LineSegment
+                    End="-15,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15,29.5"
+                    Point2="-19,29.5"
+                    Point3="-19,33.5" />
+                  <mssgle:LineSegment
+                    End="-19,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga ITOSTicket\Lee GCABI OST_Resumen">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga ITOSTicket\Carga STG ITOsTicket">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

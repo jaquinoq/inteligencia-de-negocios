@@ -1,0 +1,1002 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/12/2026 9:37:14 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL3-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{FD6C7627-C84B-4C78-A009-C0097BD507E6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="ProcesoComparativoResultadosPresupuesto"
+  DTS:PackageType="5"
+  DTS:VersionBuild="34"
+  DTS:VersionGUID="{B331B9D4-645F-4932-8C85-4A11764DEF52}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{59400264-3758-4EA7-9A82-322E794286DD}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Anio">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW_EstadoResultadosPpto"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{5A6992FA-3976-4A01-B85B-64D62AE4D94B}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_EstadoResultadosPpto"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>DW_EstadoResultadosNPpto.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia FactComparativoResultadosPpto"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{120BFFD1-ACDA-48E9-99E0-0A86DECE92C8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia FactComparativoResultadosPpto"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM FactComparativoResultadosPpto WHERE IdEmpresa=? AND YEAR(DateKey)&gt;=?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::Anio"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Obtiene anio a procesar"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9811F1DD-4EE7-4DD7-AB3F-2106697F454E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Obtiene anio a procesar"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DECLARE @Empresa INT = ?;&#xA;&#xA;SELECT&#xA;   CASE &#xA;        WHEN Activo = 1 THEN YEAR(Fecha_Inicial) &#xA;        ELSE (SELECT MAX(YEAR(DateKey))Anio FROM FactEstadoResultadosPpto WHERE IdEmpresa = @Empresa)-- obtiene el anio acual&#xA;    END AS Anio    &#xA;FROM [STG_GCA]..Ctr_ActTablas&#xA;WHERE IdEmpresa = @Empresa AND Nombre='EstadoResultados';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Anio"
+            SQLTask:DtsVariableName="User::Anio" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Procesa Comparativo Resultados Ppto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{9AD6A63E-4E28-4720-AE7F-6AAAE6BDDA70}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Procesa Comparativo Resultados Ppto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactComparativoResultadosPpto]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="dbDate"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCuenta]"
+                      cachedDataType="i8"
+                      cachedName="IdCuenta"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]" />
+                    <inputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdProducto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="IdProducto"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdProducto]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdProducto]" />
+                    <inputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Monto]"
+                      cachedDataType="numeric"
+                      cachedName="Monto"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Monto]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]" />
+                    <inputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Filler]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Filler"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Filler]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[Filler]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCuenta]"
+                      dataType="i4"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CentroCosto]"
+                      dataType="wstr"
+                      length="5"
+                      name="CentroCosto" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Filler]"
+                      dataType="wstr"
+                      length="10"
+                      name="Filler" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="dbDate"
+                      name="DateKey" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">-- [1] PARÁMETRO DE ENTRADA DESDE SSIS
+DECLARE @IdEmpresa INT = ?; 
+DECLARE @Anio INT = ?;
+
+-- [2] CONSTRUCCIÓN DINÁMICA DE CUENTAS 
+-- Se multiplica por 10,000,000 para concatenar matemáticamente
+DECLARE @Prefijo BIGINT = @IdEmpresa * 10000000;
+
+DECLARE @CtaUtilBruta     BIGINT = @Prefijo + 4999999;
+DECLARE @CtaUtilOperativa BIGINT = @Prefijo + 6999999;
+DECLARE @CtaUtilNeta      BIGINT = @Prefijo + 8999999;
+
+-- [3] VARIABLES DE CONTROL (Reglas de Negocio)
+DECLARE @CtaVentasLocal BIGINT = 0,
+        @CtaVentasOtra BIGINT = 0,
+        @CtaCosto BIGINT = 0;
+
+DECLARE @AplicaCosto BIT = 0;
+DECLARE @UsaFactPptoVentas BIT = 0; -- Bandera para controlar la lectura de tabla FactEstadoResultadosPpto
+
+-- Reglas para sociedades con dos tablas
+IF @IdEmpresa IN (10, 11)
+BEGIN
+    SET @CtaVentasLocal = @Prefijo + 4110101;
+    SET @CtaVentasOtra  = @Prefijo + 4110301;
+    SET @CtaCosto       = @Prefijo + 5210101;
+    SET @AplicaCosto    = 1;
+    SET @UsaFactPptoVentas = 1;
+END
+/*
+ELSE IF @IdEmpresa IN (17)
+BEGIN
+    SET @CtaVentasLocal = @Prefijo + 4110101;
+    SET @CtaVentasOtra  = @Prefijo + 4121501;
+    SET @CtaCosto       = @Prefijo + 5210101;
+    SET @AplicaCosto    = 1;
+    SET @UsaFactPptoVentas = 1;
+END*/
+--Aplicar un ELSE IF @IdEmpresa IN (12, 14) Si se necesita
+
+
+-- [4] EJECUCIÓN CTE
+;WITH HechosBase AS (
+    -- 4.1 Base de Resultados (Excluyendo cuentas recalculadas si aplican)
+    SELECT
+        IdCuenta,
+        IdEmpresa,
+        IdSucursal, 
+        CAST('' AS NVARCHAR(50)) AS IdProducto, 
+        Monto, 
+        '' AS Filler, 
+        DateKey
+    FROM FactEstadoResultadosPpto
+    WHERE IdEmpresa = @IdEmpresa
+      AND (@UsaFactPptoVentas = 0 OR IdCuenta NOT IN (@CtaVentasLocal, @CtaVentasOtra, @CtaCosto))
+      AND YEAR(DateKey) &gt;= @Anio
+
+    UNION ALL
+
+    -- 4.2 Ventas B2C (Se ejecuta solo si la bandera lo permite, filtramos con 1=0 si no)
+    SELECT    
+        @CtaVentasLocal AS IdCuenta, 
+        IdEmpresa, 
+        IdSucursal,
+        CAST(IdCodigoArticulo AS NVARCHAR(50)) AS IdProducto,
+        TotalVenta AS Monto,
+        CAST(IdCodigoCliente AS NVARCHAR(10)) AS Filler,
+        DATEFROMPARTS([Year], [MonthNumber], 1) AS DateKey
+    FROM FactPptoVentas
+    WHERE @UsaFactPptoVentas = 1 AND IdEmpresa = @IdEmpresa AND [Year] &gt;= @Anio
+
+    UNION ALL
+
+    -- 4.3 Costo de Ventas (Se ejecuta solo si ambas banderas lo permiten)
+    SELECT
+        @CtaCosto AS IdCuenta, 
+        IdEmpresa, 
+        IdSucursal, 
+        CAST(IdCodigoArticulo AS NVARCHAR(50)) AS IdProducto, 
+        (TotalCosto * -1) AS Monto, 
+        CAST(IdCodigoCliente AS NVARCHAR(10)) AS Filler,
+        DATEFROMPARTS([Year], [MonthNumber], 1) AS DateKey
+    FROM FactPptoVentas 
+    WHERE @AplicaCosto = 1 AND @UsaFactPptoVentas = 1 AND IdEmpresa = @IdEmpresa AND [Year] &gt;= @Anio
+),
+
+UtilidadBruta AS (
+    -- 4.4 Cálculo Utilidad Bruta
+    SELECT
+        @CtaUtilBruta AS IdCuenta, IdEmpresa, IdSucursal,
+        IdProducto,    
+        SUM(Monto) AS Monto,    
+        CAST('' AS NVARCHAR(10)) AS Filler, DateKey
+    FROM HechosBase 
+    WHERE IdCuenta &gt;= (@Prefijo + 4000000) AND IdCuenta &lt;= (@Prefijo + 6000000)
+    GROUP BY IdEmpresa, IdSucursal, DateKey, IdProducto
+),
+UtilidadOperativa AS (
+    -- 4.5 Cálculo Utilidad Operativa
+    SELECT
+        @CtaUtilOperativa AS IdCuenta, IdEmpresa, IdSucursal,
+        IdProducto,    
+        SUM(Monto) AS Monto,    
+        CAST('' AS NVARCHAR(10)) AS Filler, DateKey
+    FROM HechosBase 
+    WHERE IdCuenta &gt;= (@Prefijo + 4000000) AND IdCuenta &lt;= (@Prefijo + 6900000) 
+      AND IdCuenta &lt;&gt; @CtaUtilBruta
+    GROUP BY IdEmpresa, IdSucursal, DateKey, IdProducto
+),
+UtilidadNeta AS (
+    -- 4.6 Cálculo Utilidad Neta
+    SELECT
+        @CtaUtilNeta AS IdCuenta, IdEmpresa, IdSucursal,
+        IdProducto,    
+        SUM(Monto) AS Monto,    
+        CAST('' AS NVARCHAR(10)) AS Filler, DateKey
+    FROM HechosBase 
+    WHERE IdCuenta &gt;= (@Prefijo + 4000000) AND IdCuenta &lt;= (@Prefijo + 9000000) 
+      AND IdCuenta NOT IN (@CtaUtilBruta, @CtaUtilOperativa)
+    GROUP BY IdEmpresa, IdSucursal, DateKey,IdProducto
+)
+
+-- [5] RESULTADO FINAL HACIA SSIS
+SELECT * FROM HechosBase
+UNION ALL
+SELECT * FROM UtilidadBruta
+UNION ALL
+SELECT * FROM UtilidadOperativa
+UNION ALL
+SELECT * FROM UtilidadNeta;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"1:Input",{59400264-3758-4EA7-9A82-322E794286DD};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCuenta]"
+                      name="IdCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdProducto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdProducto]"
+                      length="50"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdProducto]"
+                      name="IdProducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Monto]"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[Monto]"
+                      name="Monto"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[Filler]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Filler]"
+                      length="10"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].Columns[Filler]"
+                      name="Filler"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      dataType="dbDate"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCuenta]"
+                      dataType="i8"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdProducto]"
+                      dataType="wstr"
+                      length="50"
+                      name="IdProducto" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Filler]"
+                      dataType="wstr"
+                      length="10"
+                      name="Filler" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      dataType="i8"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCuenta]"
+                      name="IdCuenta" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdProducto]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdProducto]"
+                      name="IdProducto" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Monto]"
+                      dataType="numeric"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Monto]"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Filler]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Filler]"
+                      name="Filler" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      dataType="dbDate"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Procesa Comparativo Resultados Ppto.Paths[OLE DB Source Output]"
+              endId="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Procesa Comparativo Resultados Ppto\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG_EstadoResultadosPpto"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{BE1E059F-27B0-40E4-A4F5-1574714403C1}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG_EstadoResultadosPpto"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>STG_EstadoResultadosPpto.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{116D3660-ABD6-4735-80A1-A7768B07CC83}"
+      DTS:From="Package\Obtiene anio a procesar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Limpia FactComparativoResultadosPpto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{735B433E-0C30-422E-9C44-5E716660D61D}"
+      DTS:From="Package\Limpia FactComparativoResultadosPpto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Procesa Comparativo Resultados Ppto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{4430E068-C157-4CC4-B64F-0AD1FFFECD87}"
+      DTS:From="Package\DW_EstadoResultadosPpto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Obtiene anio a procesar" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{9F78C4D8-D468-4F3E-A781-AA0FEAEFFB6C}"
+      DTS:From="Package\STG_EstadoResultadosPpto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\DW_EstadoResultadosPpto" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="205,42"
+          Id="Package\DW_EstadoResultadosPpto"
+          TopLeft="166,136" />
+        <NodeLayout
+          Size="264,42"
+          Id="Package\Limpia FactComparativoResultadosPpto"
+          TopLeft="285,313" />
+        <NodeLayout
+          Size="191,42"
+          Id="Package\Obtiene anio a procesar"
+          TopLeft="233,219" />
+        <NodeLayout
+          Size="257,42"
+          Id="Package\Procesa Comparativo Resultados Ppto"
+          TopLeft="323,420" />
+        <NodeLayout
+          Size="208,42"
+          Id="Package\STG_EstadoResultadosPpto"
+          TopLeft="100,37" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="328.5,261">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="88.5,52"
+              Start="0,0"
+              End="88.5,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22"
+                    Point2="0,26"
+                    Point3="4,26" />
+                  <mssgle:LineSegment
+                    End="84.5,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="84.5,26"
+                    Point2="88.5,26"
+                    Point3="88.5,30" />
+                  <mssgle:LineSegment
+                    End="88.5,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="417,355">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34.5,65"
+              Start="0,0"
+              End="34.5,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.5"
+                    Point2="0,32.5"
+                    Point3="4,32.5" />
+                  <mssgle:LineSegment
+                    End="30.5,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="30.5,32.5"
+                    Point2="34.5,32.5"
+                    Point3="34.5,36.5" />
+                  <mssgle:LineSegment
+                    End="34.5,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="268.5,178">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="60,41"
+              Start="0,0"
+              End="60,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.5"
+                    Point2="0,20.5"
+                    Point3="4,20.5" />
+                  <mssgle:LineSegment
+                    End="56,20.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="56,20.5"
+                    Point2="60,20.5"
+                    Point3="60,24.5" />
+                  <mssgle:LineSegment
+                    End="60,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="204,79">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64.5,57"
+              Start="0,0"
+              End="64.5,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.5"
+                    Point2="0,28.5"
+                    Point3="4,28.5" />
+                  <mssgle:LineSegment
+                    End="60.5,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="60.5,28.5"
+                    Point2="64.5,28.5"
+                    Point3="64.5,32.5" />
+                  <mssgle:LineSegment
+                    End="64.5,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Obtiene data SAP por Anio&#xA;Anio = YEAR(GETDATE())"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="171,56"
+          Id="4256d8f4-426a-4438-9c22-b34cbfbbd817"
+          TopLeft="328,26" />
+        <AnnotationLayout
+          Text="Obtien data STG por anio&#xA; MAX(YEAR(datekey))Anio FROM stg.EstadoResultadosPpto"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="342,56"
+          Id="a75789b3-226d-4358-9587-e1472777bc89"
+          TopLeft="402,109" />
+        <AnnotationLayout
+          Text="Obtiene data de [FactEstadoResultadosPpto] por anio&#xA;MAX(YEAR(DateKey))Anio FROM FactEstadoResultadosPpto &#xA;"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="346,72"
+          Id="a41b3622-4009-491d-83de-1b3739583786"
+          TopLeft="465,211" />
+        <AnnotationLayout
+          Text="Para EstadoResultados AgroImportacioens&#xA;se debe cargar por excel&#xA;proceso esta proyecto &quot;Carga presupuesto&quot;"
+          ParentId="Package"
+          Size="259,65"
+          Id="3bad1344-1f84-4976-b46c-40eda590ef49"
+          TopLeft="20,265">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FFFF0000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Procesa Comparativo Resultados Ppto">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Procesa Comparativo Resultados Ppto\OLE DB Source"
+          TopLeft="311,114" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination"
+          TopLeft="393,224" />
+        <EdgeLayout
+          Id="Package\Procesa Comparativo Resultados Ppto.Paths[OLE DB Source Output]"
+          TopLeft="386,156">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="92.5,68"
+              Start="0,0"
+              End="92.5,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30"
+                    Point2="0,34"
+                    Point3="4,34" />
+                  <mssgle:LineSegment
+                    End="88.5,34" />
+                  <mssgle:CubicBezierSegment
+                    Point1="88.5,34"
+                    Point2="92.5,34"
+                    Point3="92.5,38" />
+                  <mssgle:LineSegment
+                    End="92.5,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Procesa Comparativo Resultados Ppto\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Procesa Comparativo Resultados Ppto\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

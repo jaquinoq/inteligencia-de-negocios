@@ -1,0 +1,753 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/5/2020 6:19:50 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{ABE4D368-674D-44BA-8658-2C07D8BBDB0D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_DimCuentas"
+  DTS:PackageType="5"
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{32B368F6-FC04-4A17-A3CA-3F85BF5CF6D3}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga DW DimCuentas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{75F971E7-14E1-4E26-BE97-E8AD5FF1978C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga DW DimCuentas"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga DW DimCuentas\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DimCatalogoCuentas]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga DW DimCuentas\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[AcctCode]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="AcctCode"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[AcctCode]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[AcctName]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="AcctName"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[AcctName]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctName]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[GroupMask]"
+                      cachedDataType="i2"
+                      cachedName="GroupMask"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[GroupMask]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[GroupMask]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ActCurr]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="ActCurr"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ActCurr]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ActCurr]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FormatCode]"
+                      cachedDataType="wstr"
+                      cachedLength="210"
+                      cachedName="FormatCode"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FormatCode]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FormatCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdAcctCode]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdAcctCode"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdAcctCode]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdAcctCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdCuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdCuenta"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCuenta]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCuenta]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdFormatCode]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdFormatCode"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdFormatCode]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdFormatCode]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[DisplayCuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="223"
+                      cachedName="DisplayCuenta"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[DisplayCuenta]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DisplayCuenta]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Cuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Cuenta"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cuenta]" />
+                    <inputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[AcctCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="AcctCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[AcctName]"
+                      dataType="wstr"
+                      length="200"
+                      name="AcctName" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[GroupMask]"
+                      dataType="i2"
+                      name="GroupMask" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ActCurr]"
+                      dataType="wstr"
+                      length="3"
+                      name="ActCurr" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FormatCode]"
+                      dataType="wstr"
+                      length="210"
+                      name="FormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdAcctCode]"
+                      dataType="wstr"
+                      length="17"
+                      name="IdAcctCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="22"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdFormatCode]"
+                      dataType="wstr"
+                      length="212"
+                      name="IdFormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[DisplayCuenta]"
+                      dataType="wstr"
+                      length="123"
+                      name="DisplayCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga DW DimCuentas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW DimCuentas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW DimCuentas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga DW DimCuentas\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[CRD1]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+CONCAT(?,'')IdEmpresa
+	,CONCAT(?,ACCTCODE) IdAcctCode 	
+	,CONCAT(?,Segment_0) IdCuenta
+	,CONCAT(?,FormatCode) IdFormatCode
+	,CONCAT(AcctName,' (',Segment_0,')') DisplayCuenta
+	,AcctCode 	
+	,Segment_0 Cuenta
+	,FormatCode
+	,AcctName
+	,ActCurr
+	,GroupMask
+FROM STG_GCA.STG.OACT</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter2:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter3:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga DW DimCuentas\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctCode]"
+                      length="15"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctCode]"
+                      name="AcctCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctName]"
+                      length="200"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[AcctName]"
+                      name="AcctName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[GroupMask]"
+                      dataType="i2"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[GroupMask]"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[GroupMask]"
+                      name="GroupMask"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ActCurr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ActCurr]"
+                      length="3"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ActCurr]"
+                      name="ActCurr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FormatCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FormatCode]"
+                      length="210"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FormatCode]"
+                      name="FormatCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="8000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdAcctCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdAcctCode]"
+                      length="4000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdAcctCode]"
+                      name="IdAcctCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdFormatCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdFormatCode]"
+                      length="4000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdFormatCode]"
+                      name="IdFormatCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DisplayCuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DisplayCuenta]"
+                      length="223"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DisplayCuenta]"
+                      name="DisplayCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCuenta]"
+                      length="4000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCuenta]"
+                      name="IdCuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      length="20"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="AcctCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctName]"
+                      dataType="wstr"
+                      length="200"
+                      name="AcctName" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[GroupMask]"
+                      dataType="i2"
+                      name="GroupMask" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ActCurr]"
+                      dataType="wstr"
+                      length="3"
+                      name="ActCurr" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FormatCode]"
+                      dataType="wstr"
+                      length="210"
+                      name="FormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdAcctCode]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdAcctCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdFormatCode]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdFormatCode" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DisplayCuenta]"
+                      dataType="wstr"
+                      length="223"
+                      name="DisplayCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCuenta]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdCuenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      name="Cuenta" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdAcctCode]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdAcctCode]"
+                      name="IdAcctCode" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCuenta]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCuenta]"
+                      name="IdCuenta" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdFormatCode]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdFormatCode]"
+                      name="IdFormatCode" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DisplayCuenta]"
+                      dataType="wstr"
+                      length="223"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DisplayCuenta]"
+                      name="DisplayCuenta" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[AcctCode]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[AcctCode]"
+                      name="AcctCode" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[AcctName]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[AcctName]"
+                      name="AcctName" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[GroupMask]"
+                      dataType="i2"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[GroupMask]"
+                      name="GroupMask" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ActCurr]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ActCurr]"
+                      name="ActCurr" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FormatCode]"
+                      dataType="wstr"
+                      length="210"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FormatCode]"
+                      name="FormatCode" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga DW DimCuentas.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga DW DimCuentas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga DW DimCuentas\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia DimCuentas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{7D9EC93A-D5AF-48E2-9030-358A096DD35A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia DimCuentas"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE from DimCatalogoCuentas&#xA;WHERE IDEMPRESA=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{93222DB9-EE3E-43A2-A148-B836F2838E37}"
+      DTS:From="Package\Limpia DimCuentas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga DW DimCuentas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta secciÃƒÂ³n CDATA contiene la informaciÃƒÂ³n de diseÃƒÂ±o del paquete. Esta secciÃƒÂ³n incluye informaciÃƒÂ³n como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta secciÃƒÂ³n y comete un error, puede eliminarlo. -->
+<!--El paquete podrÃƒÂ¡ cargarse normalmente, pero se perderÃƒÂ¡ la informaciÃƒÂ³n de diseÃƒÂ±o anterior y el diseÃƒÂ±ador reorganizarÃƒÂ¡ los elementos automÃƒÂ¡ticamente en la superficie de diseÃƒÂ±o.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecuciÃƒÂ³n.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Carga DW DimCuentas"
+          TopLeft="132.5,207.5" />
+        <NodeLayout
+          Size="169,42"
+          Id="Package\Limpia DimCuentas"
+          TopLeft="136.5,76.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="223.25,118.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,89"
+              Start="0,0"
+              End="0,81.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga DW DimCuentas">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga DW DimCuentas\Origen de OLE DB"
+          TopLeft="146.5,45.5" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga DW DimCuentas\Destino de OLE DB"
+          TopLeft="145.5,139.5" />
+        <EdgeLayout
+          Id="Package\Carga DW DimCuentas.Paths[Salida de origen de OLE DB]"
+          TopLeft="229,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga DW DimCuentas\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga DW DimCuentas\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

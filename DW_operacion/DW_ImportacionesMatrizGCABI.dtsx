@@ -1,0 +1,2152 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{3CD7A320-A810-4B16-8A36-AA3B4CE3FA20}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_ImportacionesMatrizGCABI"
+  DTS:PackageType="5"
+  DTS:VersionBuild="32"
+  DTS:VersionGUID="{869E48C3-346E-4D3F-8458-FAAAADA63410}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Carga FactComprasImportaciones"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{14BF497D-313B-46A8-98AA-31331E430247}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Carga FactComprasImportaciones"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz)"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga FactComprasImportaciones (Matriz)"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactComprasImportaciones]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Estado_Liquidacion]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Estado_Liquidacion"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado_Liquidacion]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Estado_Liquidacion]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[FechaCierreSAP]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaCierreSAP"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCierreSAP]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FechaCierreSAP]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="i4"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[CardCode]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="CardCode"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[CardCode]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[SuppName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="SuppName"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[SuppName]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[SuppName]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Valor Docto Base QTZ]"
+                      cachedDataType="numeric"
+                      cachedName="Valor Docto Base QTZ"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor Docto Base QTZ]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Valor Docto Base QTZ]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Valor Docto Base $$]"
+                      cachedDataType="numeric"
+                      cachedName="Valor Docto Base $$"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor Docto Base $$]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Valor Docto Base $$]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Flete extranjero]"
+                      cachedDataType="numeric"
+                      cachedName="Flete extranjero"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete extranjero]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Flete extranjero]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Seguro extranjero]"
+                      cachedDataType="numeric"
+                      cachedName="Seguro extranjero"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Seguro extranjero]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Seguro extranjero]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Seguridad]"
+                      cachedDataType="numeric"
+                      cachedName="Seguridad"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Seguridad]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Seguridad]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Agente aduanal]"
+                      cachedDataType="numeric"
+                      cachedName="Agente aduanal"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente aduanal]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Agente aduanal]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Flete local]"
+                      cachedDataType="numeric"
+                      cachedName="Flete local"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete local]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Flete local]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Almacenaje]"
+                      cachedDataType="numeric"
+                      cachedName="Almacenaje"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacenaje]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Almacenaje]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Gastos aduanales]"
+                      cachedDataType="numeric"
+                      cachedName="Gastos aduanales"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Gastos aduanales]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos aduanales]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Carga y Estiba]"
+                      cachedDataType="numeric"
+                      cachedName="Carga y Estiba"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Carga y Estiba]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Carga y Estiba]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Honorarios Aduaneros]"
+                      cachedDataType="numeric"
+                      cachedName="Honorarios Aduaneros"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Honorarios Aduaneros]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Honorarios Aduaneros]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Licencia Fitosanitaria]"
+                      cachedDataType="numeric"
+                      cachedName="Licencia Fitosanitaria"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Licencia Fitosanitaria]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Licencia Fitosanitaria]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Timbres]"
+                      cachedDataType="numeric"
+                      cachedName="Timbres"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Timbres]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Timbres]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Gastos Portuarios]"
+                      cachedDataType="numeric"
+                      cachedName="Gastos Portuarios"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Gastos Portuarios]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos Portuarios]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Descarga]"
+                      cachedDataType="numeric"
+                      cachedName="Descarga"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Descarga]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Descarga]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Derechos Arancelarios]"
+                      cachedDataType="numeric"
+                      cachedName="Derechos Arancelarios"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Derechos Arancelarios]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Derechos Arancelarios]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Demoras]"
+                      cachedDataType="numeric"
+                      cachedName="Demoras"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Demoras]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Demoras]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Liberacion Contenedor]"
+                      cachedDataType="numeric"
+                      cachedName="Liberacion Contenedor"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Liberacion Contenedor]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Liberacion Contenedor]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Permisos MAGA]"
+                      cachedDataType="numeric"
+                      cachedName="Permisos MAGA"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Permisos MAGA]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Permisos MAGA]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Gastos Varios]"
+                      cachedDataType="numeric"
+                      cachedName="Gastos Varios"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Gastos Varios]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos Varios]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Otros]"
+                      cachedDataType="numeric"
+                      cachedName="Otros"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Otros]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Otros]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Buque]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Buque"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Buque]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Buque]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Invoice]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Invoice"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Invoice]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Invoice]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[O. Compra]"
+                      cachedDataType="i4"
+                      cachedName="O. Compra"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[O. Compra]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[O. Compra]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[FacReserva_SAP]"
+                      cachedDataType="i4"
+                      cachedName="FacReserva_SAP"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[FacReserva_SAP]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FacReserva_SAP]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Fecha_Eta]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha_Eta"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_Eta]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fecha_Eta]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[BL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="BL"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[BL]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[BL]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Tipo_flete]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Tipo_flete"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_flete]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Tipo_flete]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Aduana]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="60"
+                      cachedName="Aduana"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Aduana]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Aduana]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Fecha Registro]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha Registro"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Registro]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fecha Registro]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Usuario Registro]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Usuario Registro"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Usuario Registro]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Usuario Registro]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[NoDocumento]"
+                      cachedDataType="i4"
+                      cachedName="NoDocumento"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[No. Documento]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[NoDocumento]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[TIPO]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="TIPO"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TIPO]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[FECHA]"
+                      cachedDataType="dbDate"
+                      cachedName="FECHA"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FECHA]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[MetaKG]"
+                      cachedDataType="numeric"
+                      cachedName="MetaKG"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[MetaUSDxKG]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[MetaKG]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[TotalGastosRealesUSD]"
+                      cachedDataType="numeric"
+                      cachedName="TotalGastosRealesUSD"
+                      cachedPrecision="38"
+                      cachedScale="19"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosRealesTotalesUSD]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosRealesUSD]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[TotalGastosEstimadosUSD]"
+                      cachedDataType="numeric"
+                      cachedName="TotalGastosEstimadosUSD"
+                      cachedPrecision="38"
+                      cachedScale="19"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosEstimadosTotalesUSD]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosEstimadosUSD]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[TotalAjustesRIUSD]"
+                      cachedDataType="numeric"
+                      cachedName="TotalAjustesRIUSD"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosRIUSD]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalAjustesRIUSD]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[DiasLaborales]"
+                      cachedDataType="i4"
+                      cachedName="DiasLaborales"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasHabilesCierreImp]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[DiasLaborales]" />
+                    <inputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].Columns[Fumigación]"
+                      cachedDataType="numeric"
+                      cachedName="Fumigación"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fumigación]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fumigación]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Estado_Liquidacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Estado_Liquidacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCierreSAP]"
+                      dataType="dbTimeStamp"
+                      name="FechaCierreSAP" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="i4"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[SuppName]"
+                      dataType="wstr"
+                      length="100"
+                      name="SuppName" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor Docto Base QTZ]"
+                      dataType="numeric"
+                      name="Valor Docto Base QTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor Docto Base $$]"
+                      dataType="numeric"
+                      name="Valor Docto Base $$"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete extranjero]"
+                      dataType="numeric"
+                      name="Flete extranjero"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Seguro extranjero]"
+                      dataType="numeric"
+                      name="Seguro extranjero"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Seguridad]"
+                      dataType="numeric"
+                      name="Seguridad"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente aduanal]"
+                      dataType="numeric"
+                      name="Agente aduanal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Flete local]"
+                      dataType="numeric"
+                      name="Flete local"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacenaje]"
+                      dataType="numeric"
+                      name="Almacenaje"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Gastos aduanales]"
+                      dataType="numeric"
+                      name="Gastos aduanales"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Carga y Estiba]"
+                      dataType="numeric"
+                      name="Carga y Estiba"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Honorarios Aduaneros]"
+                      dataType="numeric"
+                      name="Honorarios Aduaneros"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Licencia Fitosanitaria]"
+                      dataType="numeric"
+                      name="Licencia Fitosanitaria"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Timbres]"
+                      dataType="numeric"
+                      name="Timbres"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Gastos Portuarios]"
+                      dataType="numeric"
+                      name="Gastos Portuarios"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Descarga]"
+                      dataType="numeric"
+                      name="Descarga"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Derechos Arancelarios]"
+                      dataType="numeric"
+                      name="Derechos Arancelarios"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Demoras]"
+                      dataType="numeric"
+                      name="Demoras"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Liberacion Contenedor]"
+                      dataType="numeric"
+                      name="Liberacion Contenedor"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Permisos MAGA]"
+                      dataType="numeric"
+                      name="Permisos MAGA"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Gastos Varios]"
+                      dataType="numeric"
+                      name="Gastos Varios"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Otros]"
+                      dataType="numeric"
+                      name="Otros"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Buque]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Buque" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Invoice]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Invoice" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[O. Compra]"
+                      dataType="i4"
+                      name="O. Compra" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[FacReserva_SAP]"
+                      dataType="i4"
+                      name="FacReserva_SAP" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha_Eta]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_Eta" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[BL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="BL" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo_flete]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Tipo_flete" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Aduana]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Aduana" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Registro]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Registro" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Usuario Registro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Usuario Registro" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[No. Documento]"
+                      dataType="i4"
+                      name="No. Documento" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[MetaUSDxKG]"
+                      dataType="numeric"
+                      name="MetaUSDxKG"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosRealesTotalesUSD]"
+                      dataType="numeric"
+                      name="GastosRealesTotalesUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosEstimadosTotalesUSD]"
+                      dataType="numeric"
+                      name="GastosEstimadosTotalesUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[GastosRIUSD]"
+                      dataType="numeric"
+                      name="GastosRIUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasHabilesCierreImp]"
+                      dataType="i4"
+                      name="DiasHabilesCierreImp" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB].ExternalColumns[Fumigación]"
+                      dataType="numeric"
+                      name="Fumigación"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Lee FactComprasImportaciones (Matriz)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+	* 
+	,TotalGastosRealesGTQ / TC TotalGastosRealesUSD
+	,TotalGastosEstimadosGTQ / tc TotalGastosEstimadosUSD
+FROM STG.ComprasImportacionesMatriz  A
+WHERE TIPO='Definitivo' AND Estado_Liquidacion='Finalizado'</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Estado_Liquidacion]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Estado_Liquidacion]"
+                      length="10"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Estado_Liquidacion]"
+                      name="Estado_Liquidacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FechaCierreSAP]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCierreSAP]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FechaCierreSAP]"
+                      name="FechaCierreSAP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[NoDocumento]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[NoDocumento]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[NoDocumento]"
+                      name="NoDocumento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TIPO]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TIPO]"
+                      length="10"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TIPO]"
+                      name="TIPO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FECHA]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[FECHA]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FECHA]"
+                      name="FECHA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      length="15"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[SuppName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[SuppName]"
+                      length="100"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[SuppName]"
+                      name="SuppName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Valor Docto Base QTZ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Valor Docto Base QTZ]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Valor Docto Base QTZ]"
+                      name="Valor Docto Base QTZ"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Valor Docto Base $$]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Valor Docto Base $$]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Valor Docto Base $$]"
+                      name="Valor Docto Base $$"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Flete extranjero]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Flete extranjero]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Flete extranjero]"
+                      name="Flete extranjero"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Seguro extranjero]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Seguro extranjero]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Seguro extranjero]"
+                      name="Seguro extranjero"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Seguridad]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Seguridad]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Seguridad]"
+                      name="Seguridad"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Agente aduanal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Agente aduanal]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Agente aduanal]"
+                      name="Agente aduanal"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Flete local]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Flete local]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Flete local]"
+                      name="Flete local"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Almacenaje]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Almacenaje]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Almacenaje]"
+                      name="Almacenaje"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos aduanales]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Gastos aduanales]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos aduanales]"
+                      name="Gastos aduanales"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Carga y Estiba]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Carga y Estiba]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Carga y Estiba]"
+                      name="Carga y Estiba"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Honorarios Aduaneros]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Honorarios Aduaneros]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Honorarios Aduaneros]"
+                      name="Honorarios Aduaneros"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Licencia Fitosanitaria]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Licencia Fitosanitaria]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Licencia Fitosanitaria]"
+                      name="Licencia Fitosanitaria"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Timbres]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Timbres]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Timbres]"
+                      name="Timbres"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos Portuarios]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Gastos Portuarios]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos Portuarios]"
+                      name="Gastos Portuarios"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Descarga]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Descarga]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Descarga]"
+                      name="Descarga"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Derechos Arancelarios]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Derechos Arancelarios]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Derechos Arancelarios]"
+                      name="Derechos Arancelarios"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Demoras]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Demoras]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Demoras]"
+                      name="Demoras"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Liberacion Contenedor]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Liberacion Contenedor]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Liberacion Contenedor]"
+                      name="Liberacion Contenedor"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Permisos MAGA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Permisos MAGA]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Permisos MAGA]"
+                      name="Permisos MAGA"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos Varios]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Gastos Varios]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Gastos Varios]"
+                      name="Gastos Varios"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Otros]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Otros]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Otros]"
+                      name="Otros"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Buque]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Buque]"
+                      length="50"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Buque]"
+                      name="Buque"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Invoice]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Invoice]"
+                      length="50"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Invoice]"
+                      name="Invoice"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[O. Compra]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[O. Compra]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[O. Compra]"
+                      name="O. Compra"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FacReserva_SAP]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[FacReserva_SAP]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[FacReserva_SAP]"
+                      name="FacReserva_SAP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fecha_Eta]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_Eta]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fecha_Eta]"
+                      name="Fecha_Eta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[BL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[BL]"
+                      length="30"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[BL]"
+                      name="BL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Tipo_flete]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_flete]"
+                      length="30"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Tipo_flete]"
+                      name="Tipo_flete"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Aduana]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Aduana]"
+                      length="60"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Aduana]"
+                      name="Aduana"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fecha Registro]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Registro]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fecha Registro]"
+                      name="Fecha Registro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Usuario Registro]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Usuario Registro]"
+                      length="50"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Usuario Registro]"
+                      name="Usuario Registro"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TC]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TC]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TC]"
+                      name="TC"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosRealesGTQ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosRealesGTQ]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosRealesGTQ]"
+                      name="TotalGastosRealesGTQ"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosEstimadosGTQ]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosEstimadosGTQ]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosEstimadosGTQ]"
+                      name="TotalGastosEstimadosGTQ"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalAjustesRIUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalAjustesRIUSD]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalAjustesRIUSD]"
+                      name="TotalAjustesRIUSD"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[MetaKG]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[MetaKG]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[MetaKG]"
+                      name="MetaKG"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosRealesUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosRealesUSD]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosRealesUSD]"
+                      name="TotalGastosRealesUSD"
+                      precision="38"
+                      scale="19"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosEstimadosUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosEstimadosUSD]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[TotalGastosEstimadosUSD]"
+                      name="TotalGastosEstimadosUSD"
+                      precision="38"
+                      scale="19"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[DiasLaborales]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[DiasLaborales]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[DiasLaborales]"
+                      name="DiasLaborales"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fumigación]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Fumigación]"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].Columns[Fumigación]"
+                      name="Fumigación"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Estado_Liquidacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Estado_Liquidacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaCierreSAP]"
+                      dataType="dbTimeStamp"
+                      name="FechaCierreSAP" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[NoDocumento]"
+                      dataType="i4"
+                      name="NoDocumento" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TIPO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="TIPO" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[FECHA]"
+                      dataType="dbDate"
+                      name="FECHA" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="i4"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[SuppName]"
+                      dataType="wstr"
+                      length="100"
+                      name="SuppName" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Valor Docto Base QTZ]"
+                      dataType="numeric"
+                      name="Valor Docto Base QTZ"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Valor Docto Base $$]"
+                      dataType="numeric"
+                      name="Valor Docto Base $$"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Flete extranjero]"
+                      dataType="numeric"
+                      name="Flete extranjero"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Seguro extranjero]"
+                      dataType="numeric"
+                      name="Seguro extranjero"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Seguridad]"
+                      dataType="numeric"
+                      name="Seguridad"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Agente aduanal]"
+                      dataType="numeric"
+                      name="Agente aduanal"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Flete local]"
+                      dataType="numeric"
+                      name="Flete local"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Almacenaje]"
+                      dataType="numeric"
+                      name="Almacenaje"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Gastos aduanales]"
+                      dataType="numeric"
+                      name="Gastos aduanales"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Carga y Estiba]"
+                      dataType="numeric"
+                      name="Carga y Estiba"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Honorarios Aduaneros]"
+                      dataType="numeric"
+                      name="Honorarios Aduaneros"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Licencia Fitosanitaria]"
+                      dataType="numeric"
+                      name="Licencia Fitosanitaria"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Timbres]"
+                      dataType="numeric"
+                      name="Timbres"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Gastos Portuarios]"
+                      dataType="numeric"
+                      name="Gastos Portuarios"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Descarga]"
+                      dataType="numeric"
+                      name="Descarga"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Derechos Arancelarios]"
+                      dataType="numeric"
+                      name="Derechos Arancelarios"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Demoras]"
+                      dataType="numeric"
+                      name="Demoras"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Liberacion Contenedor]"
+                      dataType="numeric"
+                      name="Liberacion Contenedor"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Permisos MAGA]"
+                      dataType="numeric"
+                      name="Permisos MAGA"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Gastos Varios]"
+                      dataType="numeric"
+                      name="Gastos Varios"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Otros]"
+                      dataType="numeric"
+                      name="Otros"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Buque]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Buque" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Invoice]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Invoice" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[O. Compra]"
+                      dataType="i4"
+                      name="O. Compra" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[FacReserva_SAP]"
+                      dataType="i4"
+                      name="FacReserva_SAP" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha_Eta]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_Eta" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[BL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="BL" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo_flete]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Tipo_flete" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Aduana]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      name="Aduana" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Registro]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Registro" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Usuario Registro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Usuario Registro" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TC]"
+                      dataType="numeric"
+                      name="TC"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosRealesGTQ]"
+                      dataType="numeric"
+                      name="TotalGastosRealesGTQ"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosEstimadosGTQ]"
+                      dataType="numeric"
+                      name="TotalGastosEstimadosGTQ"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalAjustesRIUSD]"
+                      dataType="numeric"
+                      name="TotalAjustesRIUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[MetaKG]"
+                      dataType="numeric"
+                      name="MetaKG"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosRealesUSD]"
+                      dataType="numeric"
+                      name="TotalGastosRealesUSD"
+                      precision="38"
+                      scale="19" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[TotalGastosEstimadosUSD]"
+                      dataType="numeric"
+                      name="TotalGastosEstimadosUSD"
+                      precision="38"
+                      scale="19" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[DiasLaborales]"
+                      dataType="i4"
+                      name="DiasLaborales" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB].ExternalColumns[Fumigación]"
+                      dataType="numeric"
+                      name="Fumigación"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Estado_Liquidacion]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Estado_Liquidacion]"
+                      name="Estado_Liquidacion" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[FechaCierreSAP]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[FechaCierreSAP]"
+                      name="FechaCierreSAP" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[NoDocumento]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[NoDocumento]"
+                      name="NoDocumento" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TIPO]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TIPO]"
+                      name="TIPO" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[FECHA]"
+                      dataType="dbDate"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[FECHA]"
+                      name="FECHA" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[SuppName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[SuppName]"
+                      name="SuppName" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Valor Docto Base QTZ]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Valor Docto Base QTZ]"
+                      name="Valor Docto Base QTZ"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Valor Docto Base $$]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Valor Docto Base $$]"
+                      name="Valor Docto Base $$"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Flete extranjero]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Flete extranjero]"
+                      name="Flete extranjero"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Seguro extranjero]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Seguro extranjero]"
+                      name="Seguro extranjero"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Seguridad]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Seguridad]"
+                      name="Seguridad"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Agente aduanal]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Agente aduanal]"
+                      name="Agente aduanal"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Flete local]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Flete local]"
+                      name="Flete local"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Almacenaje]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Almacenaje]"
+                      name="Almacenaje"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Gastos aduanales]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Gastos aduanales]"
+                      name="Gastos aduanales"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Carga y Estiba]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Carga y Estiba]"
+                      name="Carga y Estiba"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Honorarios Aduaneros]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Honorarios Aduaneros]"
+                      name="Honorarios Aduaneros"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Fumigación]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Fumigación]"
+                      name="Fumigación"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Licencia Fitosanitaria]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Licencia Fitosanitaria]"
+                      name="Licencia Fitosanitaria"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Timbres]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Timbres]"
+                      name="Timbres"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Gastos Portuarios]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Gastos Portuarios]"
+                      name="Gastos Portuarios"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Descarga]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Descarga]"
+                      name="Descarga"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Derechos Arancelarios]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Derechos Arancelarios]"
+                      name="Derechos Arancelarios"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Demoras]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Demoras]"
+                      name="Demoras"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Liberacion Contenedor]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Liberacion Contenedor]"
+                      name="Liberacion Contenedor"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Permisos MAGA]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Permisos MAGA]"
+                      name="Permisos MAGA"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Gastos Varios]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Gastos Varios]"
+                      name="Gastos Varios"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Otros]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Otros]"
+                      name="Otros"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Buque]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Buque]"
+                      name="Buque" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Invoice]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Invoice]"
+                      name="Invoice" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[O. Compra]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[O. Compra]"
+                      name="O. Compra" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[FacReserva_SAP]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[FacReserva_SAP]"
+                      name="FacReserva_SAP" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Fecha_Eta]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Fecha_Eta]"
+                      name="Fecha_Eta" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[BL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[BL]"
+                      name="BL" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Tipo_flete]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Tipo_flete]"
+                      name="Tipo_flete" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Aduana]"
+                      codePage="1252"
+                      dataType="str"
+                      length="60"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Aduana]"
+                      name="Aduana" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Fecha Registro]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Fecha Registro]"
+                      name="Fecha Registro" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Usuario Registro]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[Usuario Registro]"
+                      name="Usuario Registro" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TC]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TC]"
+                      name="TC"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosRealesGTQ]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosRealesGTQ]"
+                      name="TotalGastosRealesGTQ"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosEstimadosGTQ]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosEstimadosGTQ]"
+                      name="TotalGastosEstimadosGTQ"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalAjustesRIUSD]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalAjustesRIUSD]"
+                      name="TotalAjustesRIUSD"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[MetaKG]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[MetaKG]"
+                      name="MetaKG"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[DiasLaborales]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[DiasLaborales]"
+                      name="DiasLaborales" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosRealesUSD]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosRealesUSD]"
+                      name="TotalGastosRealesUSD"
+                      precision="38"
+                      scale="19" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosEstimadosUSD]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[TotalGastosEstimadosUSD]"
+                      name="TotalGastosEstimadosUSD"
+                      precision="38"
+                      scale="19" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW Carga FactComprasImportaciones.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz).Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz).Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW limpia FactComprasImportaciones"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{3A7FC308-112F-42DF-8C51-85BBB0F28249}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW limpia FactComprasImportaciones"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM FactComprasImportaciones&#xA;WHERE IDEMPRESA=?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{0C6F1B3E-8A96-4630-BD8F-748F828D8C6B}"
+      DTS:From="Package\DW limpia FactComprasImportaciones"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\DW Carga FactComprasImportaciones" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="258,42"
+          Id="Package\DW Carga FactComprasImportaciones"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="258,42"
+          Id="Package\DW limpia FactComprasImportaciones"
+          TopLeft="143.5,50.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="272.5,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8,70"
+              Start="0,0"
+              End="8,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31"
+                    Point2="0,35"
+                    Point3="4,35" />
+                  <mssgle:LineSegment
+                    End="4,35" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4,35"
+                    Point2="8,35"
+                    Point3="8,39" />
+                  <mssgle:LineSegment
+                    End="8,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW Carga FactComprasImportaciones">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="278,42"
+          Id="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz)"
+          TopLeft="183.5,162.5" />
+        <NodeLayout
+          Size="267,42"
+          Id="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz)"
+          TopLeft="169.5,44.5" />
+        <EdgeLayout
+          Id="Package\DW Carga FactComprasImportaciones.Paths[Salida de origen de OLE DB]"
+          TopLeft="303,86.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.5,76"
+              Start="0,0"
+              End="19.5,68.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34"
+                    Point2="0,38"
+                    Point3="4,38" />
+                  <mssgle:LineSegment
+                    End="15.5,38" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.5,38"
+                    Point2="19.5,38"
+                    Point3="19.5,42" />
+                  <mssgle:LineSegment
+                    End="19.5,68.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga FactComprasImportaciones\Carga FactComprasImportaciones (Matriz)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga FactComprasImportaciones\Lee FactComprasImportaciones (Matriz)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

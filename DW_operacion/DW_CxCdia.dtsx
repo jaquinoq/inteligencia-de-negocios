@@ -1,0 +1,961 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{B600B7DA-7D4F-490D-9E8F-DD16042DDFE9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_CxCdia"
+  DTS:PackageType="5"
+  DTS:VersionBuild="25"
+  DTS:VersionGUID="{C039AF6C-7FDC-4311-ACA8-78A24DE37251}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Carga DimCxCdia"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{11CD483A-BBC8-4D9A-AA63-F4BDB9D9B15D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Carga DimCxCdia"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW Carga DimCxCdia\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DimCxCdia]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadOptions">TABLOCK</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[CardCode]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="CardCode"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CardCode]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoCliente]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="IdCodigoCliente"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[CardName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CardName"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardName]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CardName]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[DiasCredito]"
+                      cachedDataType="i4"
+                      cachedName="DiasCredito"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasCredito]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DiasCredito]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Limite]"
+                      cachedDataType="numeric"
+                      cachedName="Limite"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Limite]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Limite]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Saldo]"
+                      cachedDataType="numeric"
+                      cachedName="Saldo"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Sobregiro]"
+                      cachedDataType="numeric"
+                      cachedName="Sobregiro"
+                      cachedPrecision="20"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Sobregiro]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Sobregiro]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[sobregiroporcentaje]"
+                      cachedDataType="numeric"
+                      cachedName="sobregiroporcentaje"
+                      cachedPrecision="38"
+                      cachedScale="16"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[sobregiroporcentaje]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sobregiroporcentaje]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Corriente]"
+                      cachedDataType="numeric"
+                      cachedName="Corriente"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Corriente]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Corriente]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Dias_01_10]"
+                      cachedDataType="numeric"
+                      cachedName="Dias_01_10"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_01_10]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_01_10]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Dias_11_30]"
+                      cachedDataType="numeric"
+                      cachedName="Dias_11_30"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_11_30]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_11_30]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Dias_31_60]"
+                      cachedDataType="numeric"
+                      cachedName="Dias_31_60"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_31_60]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_31_60]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Dias_61_90]"
+                      cachedDataType="numeric"
+                      cachedName="Dias_61_90"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_61_90]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_61_90]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Dias_90]"
+                      cachedDataType="numeric"
+                      cachedName="Dias_90"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_90]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_90]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="Fecha"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="25"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[CardName]"
+                      dataType="wstr"
+                      length="100"
+                      name="CardName" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasCredito]"
+                      dataType="i4"
+                      name="DiasCredito" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Limite]"
+                      dataType="numeric"
+                      name="Limite"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Saldo]"
+                      dataType="numeric"
+                      name="Saldo"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Sobregiro]"
+                      dataType="numeric"
+                      name="Sobregiro"
+                      precision="20"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[sobregiroporcentaje]"
+                      dataType="numeric"
+                      name="sobregiroporcentaje"
+                      precision="38"
+                      scale="16" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Corriente]"
+                      dataType="numeric"
+                      name="Corriente"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_01_10]"
+                      dataType="numeric"
+                      name="Dias_01_10"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_11_30]"
+                      dataType="numeric"
+                      name="Dias_11_30"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_31_60]"
+                      dataType="numeric"
+                      name="Dias_31_60"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_61_90]"
+                      dataType="numeric"
+                      name="Dias_61_90"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Dias_90]"
+                      dataType="numeric"
+                      name="Dias_90"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga DimCxCdia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga DimCxCdia\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW Carga DimCxCdia\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ClientesKaxin]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT [CardCode],
+concat(?,CardCode)IdCodigoCliente
+      ,[CardName]
+      ,[DiasCredito]
+      ,[Limite]
+      ,[Saldo]
+      ,[Sobregiro]
+      ,isnull([sobregiroporcentaje],0) sobregiroporcentaje
+      ,[Corriente]
+      ,[Dias_01_10]
+      ,[Dias_11_30]
+      ,[Dias_31_60]
+      ,[Dias_61_90]
+      ,[Dias_90]
+      ,[Fecha]
+      ,concat(?,'') IdEmpresa
+  FROM [stg].[CxCdia]
+WHERE Saldo &lt;&gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"ParÃ¡metro0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      length="15"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      length="4000"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CardName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CardName]"
+                      length="100"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[CardName]"
+                      name="CardName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DiasCredito]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasCredito]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[DiasCredito]"
+                      name="DiasCredito"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Limite]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Limite]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Limite]"
+                      name="Limite"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Saldo]"
+                      name="Saldo"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Sobregiro]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Sobregiro]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Sobregiro]"
+                      name="Sobregiro"
+                      precision="20"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sobregiroporcentaje]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sobregiroporcentaje]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sobregiroporcentaje]"
+                      name="sobregiroporcentaje"
+                      precision="38"
+                      scale="16"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Corriente]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Corriente]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Corriente]"
+                      name="Corriente"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_01_10]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_01_10]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_01_10]"
+                      name="Dias_01_10"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_11_30]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_11_30]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_11_30]"
+                      name="Dias_11_30"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_31_60]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_31_60]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_31_60]"
+                      name="Dias_31_60"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_61_90]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_61_90]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_61_90]"
+                      name="Dias_61_90"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_90]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_90]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Dias_90]"
+                      name="Dias_90"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="8000"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="4000"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[CardName]"
+                      dataType="wstr"
+                      length="100"
+                      name="CardName" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasCredito]"
+                      dataType="i4"
+                      name="DiasCredito" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Limite]"
+                      dataType="numeric"
+                      name="Limite"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Saldo]"
+                      dataType="numeric"
+                      name="Saldo"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Sobregiro]"
+                      dataType="numeric"
+                      name="Sobregiro"
+                      precision="20"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sobregiroporcentaje]"
+                      dataType="numeric"
+                      name="sobregiroporcentaje"
+                      precision="38"
+                      scale="16" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Corriente]"
+                      dataType="numeric"
+                      name="Corriente"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_01_10]"
+                      dataType="numeric"
+                      name="Dias_01_10"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_11_30]"
+                      dataType="numeric"
+                      name="Dias_11_30"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_31_60]"
+                      dataType="numeric"
+                      name="Dias_31_60"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_61_90]"
+                      dataType="numeric"
+                      name="Dias_61_90"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Dias_90]"
+                      dataType="numeric"
+                      name="Dias_90"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="IdEmpresa" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoCliente]"
+                      name="IdCodigoCliente" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CardName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[CardName]"
+                      name="CardName" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DiasCredito]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[DiasCredito]"
+                      name="DiasCredito" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Limite]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Limite]"
+                      name="Limite"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Saldo]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Saldo]"
+                      name="Saldo"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Sobregiro]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Sobregiro]"
+                      name="Sobregiro"
+                      precision="20"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sobregiroporcentaje]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sobregiroporcentaje]"
+                      name="sobregiroporcentaje"
+                      precision="38"
+                      scale="16" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Corriente]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Corriente]"
+                      name="Corriente"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_01_10]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_01_10]"
+                      name="Dias_01_10"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_11_30]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_11_30]"
+                      name="Dias_11_30"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_31_60]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_31_60]"
+                      name="Dias_31_60"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_61_90]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_61_90]"
+                      name="Dias_61_90"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_90]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Dias_90]"
+                      name="Dias_90"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW Carga DimCxCdia.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW Carga DimCxCdia\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW Carga DimCxCdia\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Elimina repetido"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Elimina registros repetidos"
+      DTS:DTSID="{D4FD89A6-9DDA-4AA4-8219-45B57817DC16}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Elimina repetido"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="&#xA;WITH CTE_Duplicados AS (&#xA;    SELECT&#xA;        IdCodigoCliente, Fecha, IdEmpresa,&#xA;        ROW_NUMBER() OVER (&#xA;            PARTITION BY IdCodigoCliente, Fecha, IdEmpresa&#xA;            ORDER BY Fecha&#xA;        ) AS rn&#xA;    FROM DimCxCdia&#xA;)&#xA;DELETE FROM CTE_Duplicados&#xA;WHERE rn &gt; 1" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{44ACFF6E-FA4D-478C-9A90-511343419E97}"
+      DTS:From="Package\DW Carga DimCxCdia"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n"
+      DTS:To="Package\Elimina repetido" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta secciÃ³n CDATA contiene la informaciÃ³n de diseÃ±o del paquete. Esta secciÃ³n incluye informaciÃ³n como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta secciÃ³n y comete un error, puede eliminarlo. -->
+<!--El paquete podrÃ¡ cargarse normalmente, pero se perderÃ¡ la informaciÃ³n de diseÃ±o anterior y el diseÃ±ador reorganizarÃ¡ los elementos automÃ¡ticamente en la superficie de diseÃ±o.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecuciÃ³n.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="181,42"
+          Id="Package\DW Carga DimCxCdia"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="169,42"
+          Id="Package\Elimina repetido"
+          TopLeft="158,295" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n]"
+          TopLeft="242.25,204.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,90.5"
+              Start="0,0"
+              End="0,83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW Carga DimCxCdia">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\DW Carga DimCxCdia\Origen de OLE DB"
+          TopLeft="119.5,45.5" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\DW Carga DimCxCdia\Destino de OLE DB"
+          TopLeft="109.5,138.5" />
+        <EdgeLayout
+          Id="Package\DW Carga DimCxCdia.Paths[Salida de origen de OLE DB]"
+          TopLeft="200.75,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51"
+              Start="0,0"
+              End="0,43.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga DimCxCdia\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga DimCxCdia\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,1466 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2022 8:35:55 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{DB14930C-6CF0-44EB-AEA1-037B96298339}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_KPIComprasPlanNegociacion"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{2668910C-4869-491A-B1BC-7529B4FA7E5E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Genera y Carga FactComprasPlanNegociacion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{E6C1C4C2-86FA-48F1-8BB3-C499D2298813}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera y Carga FactComprasPlanNegociacion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga FactComprasPlanNegociacion"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactComprasPlanNegociacion]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="300"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[CentroTrabajo]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="CentroTrabajo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroTrabajo]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CentroTrabajo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Analista]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="Analista"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Analista]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Analista]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Tipo]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Tipo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Tipo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[CodArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="CodArticulo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodArticulo]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CodArticulo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[NombreEvento]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="NombreEvento"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreEvento]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[NombreEvento]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Articulo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Articulo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Articulo]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Articulo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Categoria"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Categoria]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Categoria]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Subcategoria]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Subcategoria"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Subcategoria]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Subcategoria]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[id]"
+                      cachedDataType="i4"
+                      cachedName="id"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[id]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[id]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[TipoProceso]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="TipoProceso"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoProceso]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[TipoProceso]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[AnioNegociacion]"
+                      cachedDataType="i4"
+                      cachedName="AnioNegociacion"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[AnioNegociacion]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[AnioNegociacion]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[MontoAnterior]"
+                      cachedDataType="numeric"
+                      cachedName="MontoAnterior"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoAnterior]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoAnterior]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[ProveedorAnterior]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ProveedorAnterior"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorAnterior]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[ProveedorAnterior]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[PrecioUniAnterior]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioUniAnterior"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniAnterior]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniAnterior]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                      cachedDataType="i4"
+                      cachedName="Cantidad"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[FechaInicioNegocia]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaInicioNegocia"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioNegocia]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioNegocia]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[FechaFinNegocia]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaFinNegocia"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinNegocia]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinNegocia]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[VigenciaMesesNegocia]"
+                      cachedDataType="i4"
+                      cachedName="VigenciaMesesNegocia"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaMesesNegocia]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[VigenciaMesesNegocia]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[PrecioUniProyectado]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioUniProyectado"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniProyectado]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniProyectado]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[MontoProyectado]"
+                      cachedDataType="numeric"
+                      cachedName="MontoProyectado"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoProyectado]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoProyectado]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[EstadoNegociacion]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="EstadoNegociacion"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[EstadoNegociacion]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[EstadoNegociacion]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[FechaInicioRealNegociacion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaInicioRealNegociacion"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioRealNegociacion]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioRealNegociacion]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[FechaFinRealNegociacion]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaFinRealNegociacion"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinRealNegociacion]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinRealNegociacion]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[FechaInicioReal]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaInicioReal"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioReal]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[FechaFinReal]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaFinReal"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[VigenciaReal]"
+                      cachedDataType="i4"
+                      cachedName="VigenciaReal"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[VigenciaReal]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[DifPrecioUni]"
+                      cachedDataType="numeric"
+                      cachedName="DifPrecioUni"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[DifPrecioUni]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[DifPrecioUni]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[MontoReal]"
+                      cachedDataType="numeric"
+                      cachedName="MontoReal"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoReal]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[ProveedorNuevo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ProveedorNuevo"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorNuevo]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[ProveedorNuevo]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[PrecioUniReal]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioUniReal"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniReal]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[CantidadReal]"
+                      cachedDataType="i4"
+                      cachedName="CantidadReal"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CantidadReal]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[BeneficioReal]"
+                      cachedDataType="numeric"
+                      cachedName="BeneficioReal"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[BeneficioReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[BeneficioReal]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="200"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroTrabajo]"
+                      dataType="wstr"
+                      length="100"
+                      name="CentroTrabajo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Analista]"
+                      dataType="wstr"
+                      length="30"
+                      name="Analista" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      dataType="wstr"
+                      length="20"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodArticulo]"
+                      dataType="wstr"
+                      length="30"
+                      name="CodArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreEvento]"
+                      dataType="wstr"
+                      length="50"
+                      name="NombreEvento" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Articulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Articulo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Categoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Subcategoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="Subcategoria" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[id]"
+                      dataType="i4"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoProceso]"
+                      dataType="wstr"
+                      length="20"
+                      name="TipoProceso" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[AnioNegociacion]"
+                      dataType="i4"
+                      name="AnioNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoAnterior]"
+                      dataType="numeric"
+                      name="MontoAnterior"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorAnterior]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProveedorAnterior" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniAnterior]"
+                      dataType="numeric"
+                      name="PrecioUniAnterior"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="i4"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioNegocia]"
+                      dataType="dbDate"
+                      name="FechaInicioNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinNegocia]"
+                      dataType="dbDate"
+                      name="FechaFinNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaMesesNegocia]"
+                      dataType="i4"
+                      name="VigenciaMesesNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniProyectado]"
+                      dataType="numeric"
+                      name="PrecioUniProyectado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoProyectado]"
+                      dataType="numeric"
+                      name="MontoProyectado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[EstadoNegociacion]"
+                      dataType="wstr"
+                      length="50"
+                      name="EstadoNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioRealNegociacion]"
+                      dataType="dbDate"
+                      name="FechaInicioRealNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinRealNegociacion]"
+                      dataType="dbDate"
+                      name="FechaFinRealNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioReal]"
+                      dataType="dbDate"
+                      name="FechaInicioReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaReal]"
+                      dataType="i4"
+                      name="VigenciaReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[DifPrecioUni]"
+                      dataType="numeric"
+                      name="DifPrecioUni"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoReal]"
+                      dataType="numeric"
+                      name="MontoReal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorNuevo]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProveedorNuevo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniReal]"
+                      dataType="numeric"
+                      name="PrecioUniReal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadReal]"
+                      dataType="i4"
+                      name="CantidadReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[BeneficioReal]"
+                      dataType="numeric"
+                      name="BeneficioReal"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera FactComprasPlanNegociacion"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ComprasPlanNegociacion]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="300"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CentroTrabajo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CentroTrabajo]"
+                      length="100"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CentroTrabajo]"
+                      name="CentroTrabajo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Analista]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Analista]"
+                      length="30"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Analista]"
+                      name="Analista"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CodArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CodArticulo]"
+                      length="30"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CodArticulo]"
+                      name="CodArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[NombreEvento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreEvento]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[NombreEvento]"
+                      name="NombreEvento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Articulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Articulo]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Articulo]"
+                      name="Articulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Categoria]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Categoria]"
+                      name="Categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Subcategoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Subcategoria]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Subcategoria]"
+                      name="Subcategoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[id]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[id]"
+                      name="id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[TipoProceso]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[TipoProceso]"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[TipoProceso]"
+                      name="TipoProceso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[AnioNegociacion]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[AnioNegociacion]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[AnioNegociacion]"
+                      name="AnioNegociacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoAnterior]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MontoAnterior]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoAnterior]"
+                      name="MontoAnterior"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[ProveedorAnterior]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ProveedorAnterior]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[ProveedorAnterior]"
+                      name="ProveedorAnterior"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniAnterior]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUniAnterior]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniAnterior]"
+                      name="PrecioUniAnterior"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioNegocia]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicioNegocia]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioNegocia]"
+                      name="FechaInicioNegocia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinNegocia]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinNegocia]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinNegocia]"
+                      name="FechaFinNegocia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[VigenciaMesesNegocia]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[VigenciaMesesNegocia]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[VigenciaMesesNegocia]"
+                      name="VigenciaMesesNegocia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniProyectado]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUniProyectado]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniProyectado]"
+                      name="PrecioUniProyectado"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoProyectado]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MontoProyectado]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoProyectado]"
+                      name="MontoProyectado"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[EstadoNegociacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[EstadoNegociacion]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[EstadoNegociacion]"
+                      name="EstadoNegociacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioRealNegociacion]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicioRealNegociacion]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioRealNegociacion]"
+                      name="FechaInicioRealNegociacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinRealNegociacion]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinRealNegociacion]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinRealNegociacion]"
+                      name="FechaFinRealNegociacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioReal]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicioReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaInicioReal]"
+                      name="FechaInicioReal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]"
+                      name="FechaFinReal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[VigenciaReal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[VigenciaReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[VigenciaReal]"
+                      name="VigenciaReal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[DifPrecioUni]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[DifPrecioUni]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[DifPrecioUni]"
+                      name="DifPrecioUni"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoReal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MontoReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[MontoReal]"
+                      name="MontoReal"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[ProveedorNuevo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ProveedorNuevo]"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[ProveedorNuevo]"
+                      name="ProveedorNuevo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniReal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUniReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[PrecioUniReal]"
+                      name="PrecioUniReal"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CantidadReal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[CantidadReal]"
+                      name="CantidadReal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[BeneficioReal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[BeneficioReal]"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].Columns[BeneficioReal]"
+                      name="BeneficioReal"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="200"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CentroTrabajo]"
+                      dataType="wstr"
+                      length="100"
+                      name="CentroTrabajo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Analista]"
+                      dataType="wstr"
+                      length="30"
+                      name="Analista" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      dataType="wstr"
+                      length="20"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CodArticulo]"
+                      dataType="wstr"
+                      length="30"
+                      name="CodArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreEvento]"
+                      dataType="wstr"
+                      length="50"
+                      name="NombreEvento" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Articulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Articulo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Categoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Subcategoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="Subcategoria" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[id]"
+                      dataType="i4"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[TipoProceso]"
+                      dataType="wstr"
+                      length="20"
+                      name="TipoProceso" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[AnioNegociacion]"
+                      dataType="i4"
+                      name="AnioNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MontoAnterior]"
+                      dataType="numeric"
+                      name="MontoAnterior"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ProveedorAnterior]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProveedorAnterior" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUniAnterior]"
+                      dataType="numeric"
+                      name="PrecioUniAnterior"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="i4"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicioNegocia]"
+                      dataType="dbDate"
+                      name="FechaInicioNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinNegocia]"
+                      dataType="dbDate"
+                      name="FechaFinNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[VigenciaMesesNegocia]"
+                      dataType="i4"
+                      name="VigenciaMesesNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUniProyectado]"
+                      dataType="numeric"
+                      name="PrecioUniProyectado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MontoProyectado]"
+                      dataType="numeric"
+                      name="MontoProyectado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[EstadoNegociacion]"
+                      dataType="wstr"
+                      length="50"
+                      name="EstadoNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicioRealNegociacion]"
+                      dataType="dbDate"
+                      name="FechaInicioRealNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinRealNegociacion]"
+                      dataType="dbDate"
+                      name="FechaFinRealNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicioReal]"
+                      dataType="dbDate"
+                      name="FechaInicioReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[VigenciaReal]"
+                      dataType="i4"
+                      name="VigenciaReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[DifPrecioUni]"
+                      dataType="numeric"
+                      name="DifPrecioUni"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[MontoReal]"
+                      dataType="numeric"
+                      name="MontoReal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[ProveedorNuevo]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProveedorNuevo" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUniReal]"
+                      dataType="numeric"
+                      name="PrecioUniReal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadReal]"
+                      dataType="i4"
+                      name="CantidadReal" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB].ExternalColumns[BeneficioReal]"
+                      dataType="numeric"
+                      name="BeneficioReal"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[CentroTrabajo]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[CentroTrabajo]"
+                      name="CentroTrabajo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Analista]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Analista]"
+                      name="Analista" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[CodArticulo]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[CodArticulo]"
+                      name="CodArticulo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[NombreEvento]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[NombreEvento]"
+                      name="NombreEvento" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Articulo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Articulo]"
+                      name="Articulo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Categoria]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Categoria]"
+                      name="Categoria" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Subcategoria]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Subcategoria]"
+                      name="Subcategoria" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[id]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[id]"
+                      name="id" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[TipoProceso]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[TipoProceso]"
+                      name="TipoProceso" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[AnioNegociacion]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[AnioNegociacion]"
+                      name="AnioNegociacion" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[MontoAnterior]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[MontoAnterior]"
+                      name="MontoAnterior"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ProveedorAnterior]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ProveedorAnterior]"
+                      name="ProveedorAnterior" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUniAnterior]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUniAnterior]"
+                      name="PrecioUniAnterior"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicioNegocia]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicioNegocia]"
+                      name="FechaInicioNegocia" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinNegocia]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinNegocia]"
+                      name="FechaFinNegocia" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[VigenciaMesesNegocia]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[VigenciaMesesNegocia]"
+                      name="VigenciaMesesNegocia" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUniProyectado]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUniProyectado]"
+                      name="PrecioUniProyectado"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[MontoProyectado]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[MontoProyectado]"
+                      name="MontoProyectado"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[EstadoNegociacion]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[EstadoNegociacion]"
+                      name="EstadoNegociacion" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicioRealNegociacion]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicioRealNegociacion]"
+                      name="FechaInicioRealNegociacion" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinRealNegociacion]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinRealNegociacion]"
+                      name="FechaFinRealNegociacion" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicioReal]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicioReal]"
+                      name="FechaInicioReal" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinReal]"
+                      dataType="dbDate"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinReal]"
+                      name="FechaFinReal" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[VigenciaReal]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[VigenciaReal]"
+                      name="VigenciaReal" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[DifPrecioUni]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[DifPrecioUni]"
+                      name="DifPrecioUni"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[MontoReal]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[MontoReal]"
+                      name="MontoReal"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ProveedorNuevo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ProveedorNuevo]"
+                      name="ProveedorNuevo" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUniReal]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUniReal]"
+                      name="PrecioUniReal"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[CantidadReal]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[CantidadReal]"
+                      name="CantidadReal" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[BeneficioReal]"
+                      dataType="numeric"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[BeneficioReal]"
+                      name="BeneficioReal"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Genera y Carga FactComprasPlanNegociacion.Paths[Salida de origen de OLE DB]"
+              endId="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia FactComprasPlanNegociacion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{B727F942-7D3B-4147-989A-2F26876FB5D6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia FactComprasPlanNegociacion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactComprasPlanNegociacion;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{0714868C-97C3-4907-BC13-AA30FA21286D}"
+      DTS:From="Package\Limpia FactComprasPlanNegociacion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Genera y Carga FactComprasPlanNegociacion" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="293,42"
+          Id="Package\Genera y Carga FactComprasPlanNegociacion"
+          TopLeft="94.5,159.5" />
+        <NodeLayout
+          Size="250,42"
+          Id="Package\Limpia FactComprasPlanNegociacion"
+          TopLeft="102.5,33.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="227.5,75.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.5,84"
+              Start="0,0"
+              End="13.5,76.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38"
+                    Point2="0,42"
+                    Point3="4,42" />
+                  <mssgle:LineSegment
+                    End="9.5,42" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.5,42"
+                    Point2="13.5,42"
+                    Point3="13.5,46" />
+                  <mssgle:LineSegment
+                    End="13.5,76.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Genera y Carga FactComprasPlanNegociacion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="253,42"
+          Id="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion"
+          TopLeft="192.5,17.5" />
+        <NodeLayout
+          Size="247,42"
+          Id="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion"
+          TopLeft="184.5,117.5" />
+        <EdgeLayout
+          Id="Package\Genera y Carga FactComprasPlanNegociacion.Paths[Salida de origen de OLE DB]"
+          TopLeft="319,59.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11,58"
+              Start="0,0"
+              End="-11,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="-4,29" />
+                  <mssgle:LineSegment
+                    End="-7,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7,29"
+                    Point2="-11,29"
+                    Point3="-11,33" />
+                  <mssgle:LineSegment
+                    End="-11,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga FactComprasPlanNegociacion\Carga FactComprasPlanNegociacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga FactComprasPlanNegociacion\Genera FactComprasPlanNegociacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

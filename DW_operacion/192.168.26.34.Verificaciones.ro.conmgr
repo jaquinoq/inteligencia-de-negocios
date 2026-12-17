@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="192.168.26.32.Verificaciones.ro"
+  DTS:DTSID="{643FFE86-6736-4852-8AC2-B72BF8771A4D}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=192.168.26.34;User ID=bi;Initial Catalog=Verificaciones;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-{643FFE86-6736-4852-8AC2-B72BF8771A4D}192.168.26.32.Verificaciones.ro;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAokFRXZaJe0m4JeEY29XqtgAAAAACAAAAAAAQZgAAAAEAACAAAABMJiBtaz78wMxcDVW/5lkiRaAb0YBD7hmKnTIqLb8y/QAAAAAOgAAAAAIAACAAAACxvCUWNSpFtUsmOK8RNHCyT0qfNy4zx95XCsSbl6S1voAAAAASE1x5J9w8dxaT5avAUv24BG3/0Gq59uswByU69tifgmjhh8MWw4BGbSKpJ94zTBzOOU7T93wLYwb7Bbb2OAH7d8wB0Sb7L3A/cVdhiVxcB58VkD7OikNJTmmUoZGorSfBsG9fKnkPwvypoM2XFfuXqyllyxCmsrO6GsIdtybbNEAAAAC6NwcXKRj8NR7XMSLIA2Q/6K1pGT96m8rAABUvZBaKL8//HkAuAfJs3a0U47SmOplcPaFDcvuZbelAahlv3BhA</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

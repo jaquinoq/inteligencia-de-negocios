@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/.vs/
+
+*.log
+*.tmp
+*.cache
+Model.bim_*
+/DW_operacion/SAP-CASERVER5.conmgr
+/DW_operacion/STG_GCA.conmgr
+AS_GCA/
+ETL_Kaxin/
+SSAS_COMERCIAL/

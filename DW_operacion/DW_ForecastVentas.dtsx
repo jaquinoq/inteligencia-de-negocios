@@ -1,0 +1,1028 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/5/2020 7:54:45 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{C5C066D0-05E9-4984-984E-84FA2651516E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_ForecastVentas"
+  DTS:PackageType="5"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{E1419D0C-8108-458F-9E64-3668446C1134}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga ForecastVentas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{D7C088BA-4D6A-4220-9B25-1ED62585D2D1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga ForecastVentas"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga ForecastVentas\Genera FactForecastVentas"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera FactForecastVentas"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[CatalogoSucursales]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 	
+	(SELECT IDEMPRESA FROM DW_GCA..DimEmpresa B WHERE A.EMPRESA=B.NombreCorto)IdEmpresa
+	,CONCAT((SELECT IDEMPRESA FROM DW_GCA..DimEmpresa B WHERE A.EMPRESA=B.NombreCorto),CodigoArticulo)IdCodigoArticulo
+	,(SELECT IdSucursal FROM DW_GCA..DimSucursales B WHERE A.Sucursal=B.Sucursal)IdSucursal
+	,*
+FROM STG_GCA.STG.ForecastVentas A</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      length="62"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[EMPRESA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[EMPRESA]"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[EMPRESA]"
+                      name="EMPRESA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[Sucursal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[Sucursal]"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[Sucursal]"
+                      name="Sucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[UM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[UM]"
+                      length="20"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[UM]"
+                      name="UM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[Clasificacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[Clasificacion]"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[Clasificacion]"
+                      name="Clasificacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[CodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoArticulo]"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[CodigoArticulo]"
+                      name="CodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[NombreArticuloExcel]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreArticuloExcel]"
+                      length="200"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[NombreArticuloExcel]"
+                      name="NombreArticuloExcel"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[PrecioUNI]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUNI]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[PrecioUNI]"
+                      name="PrecioUNI"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[CostoUNI]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[CostoUNI]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[CostoUNI]"
+                      name="CostoUNI"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[GBUNI]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[GBUNI]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[GBUNI]"
+                      name="GBUNI"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[MB]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[MB]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[MB]"
+                      name="MB"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[VolumenProdcuto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[VolumenProdcuto]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[VolumenProdcuto]"
+                      name="VolumenProdcuto"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[datekey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[datekey]"
+                      length="15"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[datekey]"
+                      name="datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdSemana]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSemana]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdSemana]"
+                      name="IdSemana"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[EMPRESA]"
+                      dataType="wstr"
+                      length="50"
+                      name="EMPRESA" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[Sucursal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[UM]"
+                      dataType="wstr"
+                      length="20"
+                      name="UM" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[Clasificacion]"
+                      dataType="wstr"
+                      length="50"
+                      name="Clasificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreArticuloExcel]"
+                      dataType="wstr"
+                      length="200"
+                      name="NombreArticuloExcel" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[PrecioUNI]"
+                      dataType="numeric"
+                      name="PrecioUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[CostoUNI]"
+                      dataType="numeric"
+                      name="CostoUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[GBUNI]"
+                      dataType="numeric"
+                      name="GBUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[MB]"
+                      dataType="numeric"
+                      name="MB"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[VolumenProdcuto]"
+                      dataType="numeric"
+                      name="VolumenProdcuto"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[datekey]"
+                      dataType="wstr"
+                      length="15"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSemana]"
+                      dataType="i4"
+                      name="IdSemana" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[EMPRESA]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[EMPRESA]"
+                      name="EMPRESA" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[Sucursal]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[Sucursal]"
+                      name="Sucursal" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[UM]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[UM]"
+                      name="UM" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[Clasificacion]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[Clasificacion]"
+                      name="Clasificacion" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[CodigoArticulo]"
+                      name="CodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[NombreArticuloExcel]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[NombreArticuloExcel]"
+                      name="NombreArticuloExcel" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUNI]"
+                      dataType="numeric"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[PrecioUNI]"
+                      name="PrecioUNI"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[CostoUNI]"
+                      dataType="numeric"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[CostoUNI]"
+                      name="CostoUNI"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[GBUNI]"
+                      dataType="numeric"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[GBUNI]"
+                      name="GBUNI"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[MB]"
+                      dataType="numeric"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[MB]"
+                      name="MB"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[VolumenProdcuto]"
+                      dataType="numeric"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[VolumenProdcuto]"
+                      name="VolumenProdcuto"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[datekey]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[datekey]"
+                      name="datekey" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdSemana]"
+                      dataType="i4"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[IdSemana]"
+                      name="IdSemana" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga ForecastVentas\Guarda FactForecastVentas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Guarda FactForecastVentas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactForecastVentas]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="62"
+                      cachedName="IdCodigoArticulo"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdCodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[EMPRESA]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="EMPRESA"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[EMPRESA]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[EMPRESA]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[Sucursal]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Sucursal"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Sucursal]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[Sucursal]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[UM]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="UM"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[UM]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[UM]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[Clasificacion]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Clasificacion"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Clasificacion]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[Clasificacion]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[CodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CodigoArticulo"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticulo]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[CodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[NombreArticuloExcel]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="NombreArticuloExcel"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreArticuloExcel]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[NombreArticuloExcel]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[PrecioUNI]"
+                      cachedDataType="numeric"
+                      cachedName="PrecioUNI"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUNI]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[PrecioUNI]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[CostoUNI]"
+                      cachedDataType="numeric"
+                      cachedName="CostoUNI"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[CostoUNI]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[CostoUNI]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[GBUNI]"
+                      cachedDataType="numeric"
+                      cachedName="GBUNI"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[GBUNI]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[GBUNI]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[MB]"
+                      cachedDataType="numeric"
+                      cachedName="MB"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[MB]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[MB]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[VolumenProdcuto]"
+                      cachedDataType="numeric"
+                      cachedName="VolumenProdcuto"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[VolumenProdcuto]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[VolumenProdcuto]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[datekey]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="datekey"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[datekey]" />
+                    <inputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].Columns[IdSemana]"
+                      cachedDataType="i4"
+                      cachedName="IdSemana"
+                      externalMetadataColumnId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSemana]"
+                      lineageId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB].Columns[IdSemana]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[EMPRESA]"
+                      dataType="wstr"
+                      length="50"
+                      name="EMPRESA" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Sucursal]"
+                      dataType="wstr"
+                      length="50"
+                      name="Sucursal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[UM]"
+                      dataType="wstr"
+                      length="20"
+                      name="UM" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Clasificacion]"
+                      dataType="wstr"
+                      length="50"
+                      name="Clasificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreArticuloExcel]"
+                      dataType="wstr"
+                      length="200"
+                      name="NombreArticuloExcel" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUNI]"
+                      dataType="numeric"
+                      name="PrecioUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[CostoUNI]"
+                      dataType="numeric"
+                      name="CostoUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[GBUNI]"
+                      dataType="numeric"
+                      name="GBUNI"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[MB]"
+                      dataType="numeric"
+                      name="MB"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[VolumenProdcuto]"
+                      dataType="numeric"
+                      name="VolumenProdcuto"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[datekey]"
+                      dataType="wstr"
+                      length="15"
+                      name="datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSemana]"
+                      dataType="i4"
+                      name="IdSemana" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga ForecastVentas.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga ForecastVentas\Guarda FactForecastVentas.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga ForecastVentas\Genera FactForecastVentas.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Inserta registros de Ingresos por servicios, extraidos del ER Forecast por cuenta"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{7F36B465-CB49-49D4-B56E-EB8AE49FCCBD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Inserta registros de Ingresos por servicios, extraidos del ER Forecast por cuenta"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="INSERT INTO DW_GCA.DBO.FactForecastVentas&#xA;SELECT  &#xA; IdEmpresa&#xA; ,CONCAT(IdEmpresa,'SERVICIO')IdCodigoArticulo&#xA; ,IdSucursal&#xA; ,(SELECT NombreCorto FROM DimEmpresa X WHERE Y.IdEmpresa=X.IdEmpresa) EMPRESA&#xA; ,(SELECT Sucursal FROM DimSucursales X WHERE Y.IdSucursal=X.IdSucursal) Sucursal&#xA; ,'Servicio' UM&#xA; ,'Local' Clasificacion&#xA; ,'SERVICIO' CodigoArticulo&#xA; ,'SERVICIO' NombreArticuloExcel&#xA; ,Monto PrecioUni&#xA; ,0 CostoUNI&#xA; ,Monto GBUNI&#xA; ,0&#xA; ,1&#xA; ,FORMAT(DATEKEY,'yyyyMMdd')Datekey&#xA; ,1&#xA;FROM FactEstadoResultadosForecast Y&#xA;WHERE Nivel_5='VENTAS POR SERVICIOS'&#xA;AND IdEmpresa=?&#xA;UNION ALL&#xA;SELECT  &#xA; IdEmpresa&#xA; ,CONCAT(IdEmpresa,'SERVICIO')IdCodigoArticulo&#xA; ,IdSucursal&#xA; ,(SELECT NombreCorto FROM DimEmpresa X WHERE Y.IdEmpresa=X.IdEmpresa) EMPRESA&#xA; ,(SELECT Sucursal FROM DimSucursales X WHERE Y.IdSucursal=X.IdSucursal) Sucursal&#xA; ,'Servicio' UM&#xA; ,'Local' Clasificacion&#xA; ,'SERVICIO' CodigoArticulo&#xA; ,'SERVICIO' NombreArticuloExcel&#xA; ,Monto PrecioUni&#xA; ,0 CostoUNI&#xA; ,Monto GBUNI&#xA; ,0&#xA; ,1&#xA; ,FORMAT(DATEKEY,'yyyyMMdd')Datekey&#xA; ,2&#xA;FROM FactEstadoResultadosForecast Y&#xA;WHERE Nivel_5='VENTAS POR SERVICIOS'&#xA;AND IdEmpresa=?&#xA;UNION ALL&#xA;SELECT  &#xA; IdEmpresa&#xA; ,CONCAT(IdEmpresa,'SERVICIO')IdCodigoArticulo&#xA; ,IdSucursal&#xA; ,(SELECT NombreCorto FROM DimEmpresa X WHERE Y.IdEmpresa=X.IdEmpresa) EMPRESA&#xA; ,(SELECT Sucursal FROM DimSucursales X WHERE Y.IdSucursal=X.IdSucursal) Sucursal&#xA; ,'Servicio' UM&#xA; ,'Local' Clasificacion&#xA; ,'SERVICIO' CodigoArticulo&#xA; ,'SERVICIO' NombreArticuloExcel&#xA; ,Monto PrecioUni&#xA; ,0 CostoUNI&#xA; ,Monto GBUNI&#xA; ,0&#xA; ,1&#xA; ,FORMAT(DATEKEY,'yyyyMMdd')Datekey&#xA; ,3&#xA;FROM FactEstadoResultadosForecast Y&#xA;WHERE Nivel_5='VENTAS POR SERVICIOS'&#xA;AND IdEmpresa=?&#xA;UNION ALL&#xA;SELECT  &#xA; IdEmpresa&#xA; ,CONCAT(IdEmpresa,'SERVICIO')IdCodigoArticulo&#xA; ,IdSucursal&#xA; ,(SELECT NombreCorto FROM DimEmpresa X WHERE Y.IdEmpresa=X.IdEmpresa) EMPRESA&#xA; ,(SELECT Sucursal FROM DimSucursales X WHERE Y.IdSucursal=X.IdSucursal) Sucursal&#xA; ,'Servicio' UM&#xA; ,'Local' Clasificacion&#xA; ,'SERVICIO' CodigoArticulo&#xA; ,'SERVICIO' NombreArticuloExcel&#xA; ,Monto PrecioUni&#xA; ,0 CostoUNI&#xA; ,Monto GBUNI&#xA; ,0&#xA; ,1&#xA; ,FORMAT(DATEKEY,'yyyyMMdd')Datekey&#xA; ,4&#xA;FROM FactEstadoResultadosForecast Y&#xA;WHERE Nivel_5='VENTAS POR SERVICIOS'&#xA;AND IdEmpresa=?&#xA;UNION ALL&#xA;SELECT  &#xA; IdEmpresa&#xA; ,CONCAT(IdEmpresa,'SERVICIO')IdCodigoArticulo&#xA; ,IdSucursal&#xA; ,(SELECT NombreCorto FROM DimEmpresa X WHERE Y.IdEmpresa=X.IdEmpresa) EMPRESA&#xA; ,(SELECT Sucursal FROM DimSucursales X WHERE Y.IdSucursal=X.IdSucursal) Sucursal&#xA; ,'Servicio' UM&#xA; ,'Local' Clasificacion&#xA; ,'SERVICIO' CodigoArticulo&#xA; ,'SERVICIO' NombreArticuloExcel&#xA; ,Monto PrecioUni&#xA; ,0 CostoUNI&#xA; ,Monto GBUNI&#xA; ,0&#xA; ,1&#xA; ,FORMAT(DATEKEY,'yyyyMMdd')Datekey&#xA; ,5&#xA;FROM FactEstadoResultadosForecast Y&#xA;WHERE Nivel_5='VENTAS POR SERVICIOS'&#xA;AND IdEmpresa=?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia DW ForecastVentas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{CA8223CF-6779-422B-B0F7-5A592ACC7004}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia DW ForecastVentas"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM FactForecastVentas WHERE IDEMPRESA=?&#xA;AND SUBSTRING(DATEKEY,1,4)=(SELECT TOP 1 SUBSTRING(DATEKEY,1,4) ANIO FROM STG_GCA.STG.ForecastVentas);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{178FE641-D609-42E6-90DB-74AF3DFE6204}"
+      DTS:From="Package\Carga ForecastVentas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Inserta registros de Ingresos por servicios, extraidos del ER Forecast por cuenta" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{E6989002-CE57-4E1D-A633-B397B90C5336}"
+      DTS:From="Package\Limpia DW ForecastVentas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga ForecastVentas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="181,42"
+          Id="Package\Carga ForecastVentas"
+          TopLeft="100.5,103.5" />
+        <NodeLayout
+          Size="205,42"
+          Id="Package\Limpia DW ForecastVentas"
+          TopLeft="73.5,14.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="176,56.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15,47"
+              Start="0,0"
+              End="15,39.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.5"
+                    Point2="0,23.5"
+                    Point3="4,23.5" />
+                  <mssgle:LineSegment
+                    End="11,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11,23.5"
+                    Point2="15,23.5"
+                    Point3="15,27.5" />
+                  <mssgle:LineSegment
+                    End="15,39.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="456,42"
+          Id="Package\Inserta registros de Ingresos por servicios, extraidos del ER Forecast por cuenta"
+          TopLeft="34.5,214.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="191,145.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="71.5,69"
+              Start="0,0"
+              End="71.5,61.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.5"
+                    Point2="0,34.5"
+                    Point3="4,34.5" />
+                  <mssgle:LineSegment
+                    End="67.5,34.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="67.5,34.5"
+                    Point2="71.5,34.5"
+                    Point3="71.5,38.5" />
+                  <mssgle:LineSegment
+                    End="71.5,61.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga ForecastVentas">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="208,42"
+          Id="Package\Carga ForecastVentas\Guarda FactForecastVentas"
+          TopLeft="172.5,179.5" />
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Carga ForecastVentas\Genera FactForecastVentas"
+          TopLeft="168.5,89.5" />
+        <EdgeLayout
+          Id="Package\Carga ForecastVentas.Paths[Salida de origen de OLE DB]"
+          TopLeft="274.25,131.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48"
+              Start="0,0"
+              End="0,40.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga ForecastVentas\Genera FactForecastVentas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga ForecastVentas\Guarda FactForecastVentas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

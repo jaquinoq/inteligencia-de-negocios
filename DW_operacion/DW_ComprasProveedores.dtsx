@@ -1,0 +1,2139 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:44:18 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{0C7DEA87-2BB8-4E95-8675-B341437608BC}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_ComprasProveedores"
+  DTS:PackageType="5"
+  DTS:VersionBuild="63"
+  DTS:VersionGUID="{0F8FD517-D43E-4DEC-86EE-496C33B64270}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E2CD8D87-DA2E-47A9-8526-5AF4341D9F99}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{84EB9712-6295-40B1-AEF6-84D65C4C4981}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Limpia FactCompras"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{38C9A9D0-1CC7-4EE5-A8C2-A2E84799A304}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Limpia FactCompras"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="delete from FactCompras where FechaCreacion between ? and ? and IdEmpresa=? ;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::FechaInicial"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::FechaFinal"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW selecciona fecha"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{C5C85B07-B8B0-49A1-9631-B851D1DFD566}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW selecciona fecha"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="select Fecha_Inicial, Fecha_Final from Ctr_ActTablas&#xA; where IdEmpresa = ?  and Nombre='OINV';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial"
+            SQLTask:DtsVariableName="User::FechaInicial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final"
+            SQLTask:DtsVariableName="User::FechaFinal" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW_FactCompras"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{90591FDE-99B6-4245-93AA-384039B4CB46}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW_FactCompras"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW_FactCompras\Carga FactCompras"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga FactCompras"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactCompras]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃ¡ticamente en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃ¡pida. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃ¡ndo se emiten confirmaciones durante la inserciÃ³n de datos. El valor 0 especifica que se emitirÃ¡ una confirmaciÃ³n al final de la inserciÃ³n de datos. Solo se aplica si estÃ¡ activada la carga rÃ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_FactCompras\Carga FactCompras.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CantidadOriginal]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadOriginal"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadOriginal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadOriginal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[UnidadMedidaOriginal]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="UnidadMedidaOriginal"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[UnidadMedidaOriginal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[UnidadMedidaOriginal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CantidadTM]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadTM"
+                      cachedPrecision="16"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadTM]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadTM]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CodigoMonedaLocal]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CodigoMonedaLocal"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoMonedaLocal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CodigoMonedaLocal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CodigoMonedaSistema]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="CodigoMonedaSistema"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoMonedaSistema]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CodigoMonedaSistema]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[IdSucursal]"
+                      cachedDataType="i4"
+                      cachedName="IdSucursal"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[IdCoordenada]"
+                      cachedDataType="i4"
+                      cachedName="IdCoordenada"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCoordenada]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdCoordenada]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[DocEntry]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocEntry]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="13"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CantidadKG]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadKG"
+                      cachedPrecision="16"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadKG]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadKG]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[U_FEL_UUID]"
+                      cachedDataType="wstr"
+                      cachedLength="60"
+                      cachedName="U_FEL_UUID"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[U_FEL_UUID]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_FEL_UUID]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[U_FEL_UUID_BASE]"
+                      cachedDataType="wstr"
+                      cachedLength="60"
+                      cachedName="U_FEL_UUID_BASE"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[U_FEL_UUID_BASE]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_FEL_UUID_BASE]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[NumAtCard]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NumAtCard"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[NumAtCard]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[NumAtCard]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[U_OL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="U_OL"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[U_OL]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_OL]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[Tipo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="Tipo"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Tipo]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[LineNum]"
+                      cachedDataType="i4"
+                      cachedName="LineNum"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineNum]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[LineNum]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CardCode]"
+                      cachedDataType="wstr"
+                      cachedLength="27"
+                      cachedName="CardCode"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CardCode]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CardCodeOri]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="CardCodeOri"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoCliente]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CardCodeOri]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[DocDate]"
+                      cachedDataType="dbDate"
+                      cachedName="DocDate"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocDate]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[DocTime]"
+                      cachedDataType="i2"
+                      cachedName="DocTime"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Hora]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocTime]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[SlpCode3]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="SlpCode3"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SlpCode3]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[SlpCodeOri]"
+                      cachedDataType="i4"
+                      cachedName="SlpCodeOri"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoVendedor]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SlpCodeOri]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[Series]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="Series"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Serie]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Series]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="62"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[ItemCodeOri]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCodeOri"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticulo]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[ItemCodeOri]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[DescriptionItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="DescriptionItemCode"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticuloDescripcion]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DescriptionItemCode]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[VatSumSy]"
+                      cachedDataType="numeric"
+                      cachedName="VatSumSy"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoImpuestoSistema]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[VatSumSy]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[TotalSumSy]"
+                      cachedDataType="numeric"
+                      cachedName="TotalSumSy"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaNetaSistema]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[TotalSumSy]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[GTotalSC]"
+                      cachedDataType="numeric"
+                      cachedName="GTotalSC"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaSistema]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[GTotalSC]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[StockPriceSyFinal]"
+                      cachedDataType="numeric"
+                      cachedName="StockPriceSyFinal"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoCostoSistema]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceSyFinal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[StockPriceFinal]"
+                      cachedDataType="numeric"
+                      cachedName="StockPriceFinal"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoCostoLocal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceFinal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[VatSum]"
+                      cachedDataType="numeric"
+                      cachedName="VatSum"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoImpuestoLocal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[VatSum]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[LineTotal]"
+                      cachedDataType="numeric"
+                      cachedName="LineTotal"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaNetaLocal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[LineTotal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[GTotal]"
+                      cachedDataType="numeric"
+                      cachedName="GTotal"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaLocal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[GTotal]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[SysRate]"
+                      cachedDataType="numeric"
+                      cachedName="SysRate"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[TasaCambio]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SysRate]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[WhsCode]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="WhsCode"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoAlmacen]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[WhsCode]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[WhsCodeOri]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="WhsCodeOri"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoAlmacen]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[WhsCodeOri]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[AcctCode]"
+                      cachedDataType="wstr"
+                      cachedLength="27"
+                      cachedName="AcctCode"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCuentaContable]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[AcctCode]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[OcrCode]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="OcrCode"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoNormaReparto]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[OcrCode]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[OcrCodeOri]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="OcrCodeOri"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoNormaReparto]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[OcrCodeOri]" />
+                    <inputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].Columns[CreateDate]"
+                      cachedDataType="dbDate"
+                      cachedName="CreateDate"
+                      externalMetadataColumnId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCreacion]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CreateDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadOriginal]"
+                      dataType="numeric"
+                      name="CantidadOriginal"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      length="100"
+                      name="UnidadMedidaOriginal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadTM]"
+                      dataType="numeric"
+                      name="CantidadTM"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaLocal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaSistema" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCoordenada]"
+                      dataType="i4"
+                      name="IdCoordenada" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadKG]"
+                      dataType="numeric"
+                      name="CantidadKG"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[U_FEL_UUID]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID_BASE" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[NumAtCard]"
+                      dataType="wstr"
+                      length="100"
+                      name="NumAtCard" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[U_OL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="U_OL" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineNum]"
+                      dataType="i4"
+                      name="LineNum" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoCliente]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdCodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoCliente]"
+                      dataType="wstr"
+                      length="15"
+                      name="CodigoCliente" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Hora]"
+                      dataType="i2"
+                      name="Hora" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="25"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoVendedor]"
+                      dataType="i4"
+                      name="CodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[Serie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="Serie" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoArticuloDescripcion]"
+                      dataType="wstr"
+                      length="100"
+                      name="CodigoArticuloDescripcion" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoCostoSistema]"
+                      dataType="numeric"
+                      name="MontoCostoSistema"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoImpuestoSistema]"
+                      dataType="numeric"
+                      name="MontoImpuestoSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaNetaSistema]"
+                      dataType="numeric"
+                      name="MontoVentaNetaSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaSistema]"
+                      dataType="numeric"
+                      name="MontoVentaSistema"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoCostoLocal]"
+                      dataType="numeric"
+                      name="MontoCostoLocal"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoImpuestoLocal]"
+                      dataType="numeric"
+                      name="MontoImpuestoLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaNetaLocal]"
+                      dataType="numeric"
+                      name="MontoVentaNetaLocal"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoVentaLocal]"
+                      dataType="numeric"
+                      name="MontoVentaLocal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[TasaCambio]"
+                      dataType="numeric"
+                      name="TasaCambio"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoAlmacen]"
+                      dataType="wstr"
+                      length="20"
+                      name="CodigoAlmacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoAlmacen]"
+                      dataType="wstr"
+                      length="8"
+                      name="IdCodigoAlmacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCuentaContable]"
+                      dataType="wstr"
+                      length="27"
+                      name="IdCuentaContable" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoNormaReparto]"
+                      dataType="wstr"
+                      length="20"
+                      name="CodigoNormaReparto" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoNormaReparto]"
+                      dataType="wstr"
+                      length="8"
+                      name="IdCodigoNormaReparto" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaCreacion]"
+                      dataType="dbDate"
+                      name="FechaCreacion" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW_FactCompras\Carga FactCompras.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Carga FactCompras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Carga FactCompras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Carga FactCompras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW_FactCompras\Genera FactCompras"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera FactCompras"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">--Facturas de proveedores
+DECLARE @Empresa VARCHAR(3);
+SET @Empresa = ?
+
+select
+	'Factura' Tipo,
+	concat(@Empresa, a.CardCode) CardCode,
+	a.CardCode CardCodeOri,
+	cast (a.DocDate as date)DocDate,
+	a.DocTime,
+	CAST(concat(@Empresa , a.SlpCode) AS NVARCHAR(10))SlpCode3,
+	a.SlpCode SlpCodeOri,
+	concat(@Empresa, a.Series) Series,
+	concat(@Empresa, isnull(b.ItemCode,'SERVICIO')) ItemCode,
+	isnull(b.ItemCode,'SERVICIO') ItemCodeOri,
+	isnull(b.Dscription,'') DescriptionItemCode,
+	b.Quantity,
+	isnull(b.unitMsr,'Servicio')unitMsr,
+	b.NumPerMsr,
+	isnull(b.unitMsr2,'Servicio')unitMsr2,
+	b.NumPerMsr2,
+	(b.Quantity * b.NumPerMsr) CantidadOriginal,
+	isnull(b.unitMsr2,'Servicio') UnidadMedidaOriginal,
+	(stg.fnConvertirUoM(b.unitMsr2, 'TM', (b.Quantity * b.NumPerMsr))) CantidadTM, -- Parametros: Origen, Destino, Cantidad
+	(stg.fnConvertirUoM(b.unitMsr2, 'Kg', (b.Quantity * b.NumPerMsr))) CantidadKG, -- Parametros: Origen, Destino, Cantidad
+	(select SysCurrncy from stg.OADM) CodigoMonedaSistema,
+	case when b.StockPrice&gt; 0 then (b.StockPrice / a.SysRate) else 0 end StockPriceSy,
+	((b.Quantity * b.NumPerMsr )*(case when b.StockPrice &gt;0 then (b.StockPrice / a.SysRate) else 0 end)/ case when b.NumPerMsr =0 then 1 else b.NumPerMsr end) StockPriceSyFinal,
+	b.VatSumSy,
+	b.TotalSumSy,
+	b.GTotalSC,
+	(select MainCurncy from stg.OADM) CodigoMonedaLocal,
+	b.StockPrice,
+	((b.Quantity * b.NumPerMsr )*(case when b.StockPrice &gt; 0 then (b.StockPrice /case when b.NumPerMsr= 0 then 1 else b.NumPerMsr end ) else 0 end)) StockPriceFinal,
+	b.VatSum,
+	b.LineTotal - ((b.LineTotal * a.DiscPrcnt)/100) LineTotal,
+	b.GTotal,
+	(a.SysRate),
+	concat(@Empresa, b.WhsCode) WhsCode,
+	isnull(b.WhsCode,'') WhsCodeOri,
+	concat(@Empresa, b.AcctCode) AcctCode,
+	concat(@Empresa, b.OcrCode) OcrCode,
+	b.OcrCode OcrCodeOri,
+	isnull((select IdSucursal from DW_GCA..DimCatalogoSucursales where TipoReferencia='NormasReparto' and  CodigoReferenciaSAP=concat(@Empresa, b.OcrCode)),isnull((select top 1 0 idSucursal from stg.NormasAgroCentral where centro_beneficio_SAP collate SQL_Latin1_General_CP850_CI_AS = b.ocrcode) ,-1 * (@Empresa))) IdSucursal
+	,0 IdCoordenada
+	,a.DocEntry
+	,b.LineNum
+	,cast (a.CreateDate as date)CreateDate
+	,concat(@Empresa,'') IdEmpresa
+	,U_FEL_UUID
+	,U_FEL_UUID_BASE
+	,NumAtCard
+	,''U_OL
+from stg.OPCH a
+inner join stg.PCH1 b on a.DocEntry=b.DocEntry
+
+--Notas de crÃ©dito de proveedores
+UNION ALL
+
+
+select
+	'NC' Tipo,
+	concat(@Empresa, a.CardCode) CardCode,
+	a.CardCode CardCodeOri,
+	cast (a.DocDate as date)DocDate,
+	a.DocTime,
+	CAST(concat(@Empresa , a.SlpCode) AS NVARCHAR(10))SlpCode3,
+	a.SlpCode SlpCodeOri,
+	concat(@Empresa, a.Series) Series,
+	concat(@Empresa, b.ItemCode) ItemCode,
+	isnull(b.ItemCode,'') ItemCodeOri,
+	isnull(b.Dscription,'') DescriptionItemCode,
+	b.Quantity,
+	isnull(b.unitMsr,'')unitMsr,
+	b.NumPerMsr,
+	isnull(b.unitMsr2,'')unitMsr2,
+	b.NumPerMsr2,
+	(b.Quantity * b.NumPerMsr)*-1 CantidadOriginal,
+	isnull(b.unitMsr2,'') UnidadMedidaOriginal,
+	(stg.fnConvertirUoM(b.unitMsr2, 'TM', (b.Quantity * b.NumPerMsr *-1))) CantidadTM, -- Parametros: Origen, Destino, Cantidad
+	(stg.fnConvertirUoM(b.unitMsr2, 'Kg', (b.Quantity * b.NumPerMsr *-1))) CantidadKG, -- Parametros: Origen, Destino, Cantidad
+	(select SysCurrncy from stg.OADM) CodigoMonedaSistema,
+	case when b.StockPrice&gt; 0 then (b.StockPrice / a.SysRate) else 0 end StockPriceSy,
+	((b.Quantity * b.NumPerMsr *-1)*(case when b.StockPrice &gt;0 then (b.StockPrice / a.SysRate) else 0 end)/ case when b.NumPerMsr =0 then 1 else b.NumPerMsr end) StockPriceSyFinal,
+	b.VatSumSy *-1 VatSumSy,
+	b.TotalSumSy *-1 TotalSumSy,
+	b.GTotalSC *-1 GTotalSC,
+	(select MainCurncy from stg.OADM) CodigoMonedaLocal,
+	b.StockPrice *-1 StockPrice,
+	((b.Quantity * b.NumPerMsr *-1 )*(case when b.StockPrice &gt; 0 then (b.StockPrice /case when b.NumPerMsr= 0 then 1 else b.NumPerMsr end ) else 0 end)) StockPriceFinal,
+	b.VatSum *-1 VatSum,
+	((b.LineTotal) - ((b.LineTotal * a.DiscPrcnt)/100) ) *-1 LineTotal,
+	b.GTotal *-1 GTotal,
+	(a.SysRate),
+	concat(@Empresa, b.WhsCode) WhsCode,
+	isnull(b.WhsCode,'') WhsCodeOri,
+	concat(@Empresa, b.AcctCode) AcctCode,
+	concat(@Empresa, b.OcrCode) OcrCode,
+	b.OcrCode OcrCodeOri,
+	isnull((select IdSucursal from DW_GCA..DimCatalogoSucursales where TipoReferencia='NormasReparto' and  CodigoReferenciaSAP=concat(@Empresa, b.OcrCode)),isnull((select top 1 0 idSucursal from stg.NormasAgroCentral where centro_beneficio_SAP collate SQL_Latin1_General_CP850_CI_AS = b.ocrcode) ,-1 * (@Empresa))) IdSucursal
+	,0 IdCoordenada
+	,a.DocEntry
+	,b.LineNum
+	,cast (a.CreateDate as date)CreateDate
+	,concat(@Empresa,'') IdEmpresa
+	,U_FEL_UUID
+	,U_FEL_UUID_BASE
+	,NumAtCard
+	,'' U_OL
+from stg.ORPC a
+inner join stg.RPC1 b on a.DocEntry=b.DocEntry</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃ¡gina de cÃ³digos de columna para utilizar cuando la informaciÃ³n de pÃ¡gina de cÃ³digos no estÃ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW_FactCompras\Genera FactCompras.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃ³n de tiempo de ejecuciÃ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      length="7"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      length="27"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CardCodeOri]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCodeOri]"
+                      length="15"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CardCodeOri]"
+                      name="CardCodeOri"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DocDate]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocDate]"
+                      name="DocDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocTime]"
+                      dataType="i2"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DocTime]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocTime]"
+                      name="DocTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SlpCodeOri]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[SlpCodeOri]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SlpCodeOri]"
+                      name="SlpCodeOri"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Series]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[Series]"
+                      length="18"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Series]"
+                      name="Series"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="62"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[ItemCodeOri]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCodeOri]"
+                      length="50"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[ItemCodeOri]"
+                      name="ItemCodeOri"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DescriptionItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DescriptionItemCode]"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DescriptionItemCode]"
+                      name="DescriptionItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[unitMsr]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[unitMsr]"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[unitMsr]"
+                      name="unitMsr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[NumPerMsr]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[NumPerMsr]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[NumPerMsr]"
+                      name="NumPerMsr"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[unitMsr2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[unitMsr2]"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[unitMsr2]"
+                      name="unitMsr2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[NumPerMsr2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[NumPerMsr2]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[NumPerMsr2]"
+                      name="NumPerMsr2"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadOriginal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadOriginal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadOriginal]"
+                      name="CantidadOriginal"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[UnidadMedidaOriginal]"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[UnidadMedidaOriginal]"
+                      name="UnidadMedidaOriginal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadTM]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadTM]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadTM]"
+                      name="CantidadTM"
+                      precision="16"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadKG]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadKG]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CantidadKG]"
+                      name="CantidadKG"
+                      precision="16"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoMonedaSistema]"
+                      length="3"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CodigoMonedaSistema]"
+                      name="CodigoMonedaSistema"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceSy]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPriceSy]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceSy]"
+                      name="StockPriceSy"
+                      precision="38"
+                      scale="19"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceSyFinal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPriceSyFinal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceSyFinal]"
+                      name="StockPriceSyFinal"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[VatSumSy]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[VatSumSy]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[VatSumSy]"
+                      name="VatSumSy"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[TotalSumSy]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[TotalSumSy]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[TotalSumSy]"
+                      name="TotalSumSy"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[GTotalSC]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[GTotalSC]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[GTotalSC]"
+                      name="GTotalSC"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoMonedaLocal]"
+                      length="3"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CodigoMonedaLocal]"
+                      name="CodigoMonedaLocal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPrice]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPrice]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPrice]"
+                      name="StockPrice"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceFinal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPriceFinal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[StockPriceFinal]"
+                      name="StockPriceFinal"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[VatSum]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[VatSum]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[VatSum]"
+                      name="VatSum"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[LineTotal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[LineTotal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[LineTotal]"
+                      name="LineTotal"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[GTotal]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[GTotal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[GTotal]"
+                      name="GTotal"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SysRate]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[SysRate]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SysRate]"
+                      name="SysRate"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[WhsCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[WhsCode]"
+                      length="20"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[WhsCode]"
+                      name="WhsCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[WhsCodeOri]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[WhsCodeOri]"
+                      length="8"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[WhsCodeOri]"
+                      name="WhsCodeOri"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[AcctCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctCode]"
+                      length="27"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[AcctCode]"
+                      name="AcctCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[OcrCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrCode]"
+                      length="20"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[OcrCode]"
+                      name="OcrCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[OcrCodeOri]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrCodeOri]"
+                      length="8"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[OcrCodeOri]"
+                      name="OcrCodeOri"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdCoordenada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCoordenada]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdCoordenada]"
+                      name="IdCoordenada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[LineNum]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[LineNum]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[LineNum]"
+                      name="LineNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CreateDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CreateDate]"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[CreateDate]"
+                      name="CreateDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="13"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_FEL_UUID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[U_FEL_UUID]"
+                      length="60"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_FEL_UUID]"
+                      name="U_FEL_UUID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[U_FEL_UUID_BASE]"
+                      length="60"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_FEL_UUID_BASE]"
+                      name="U_FEL_UUID_BASE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[NumAtCard]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[NumAtCard]"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[NumAtCard]"
+                      name="NumAtCard"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_OL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[U_OL]"
+                      length="1"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[U_OL]"
+                      name="U_OL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SlpCode3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[SlpCode3]"
+                      length="10"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].Columns[SlpCode3]"
+                      name="SlpCode3"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCode]"
+                      dataType="wstr"
+                      length="18"
+                      name="CardCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CardCodeOri]"
+                      dataType="wstr"
+                      length="15"
+                      name="CardCodeOri" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DocDate]"
+                      dataType="dbDate"
+                      name="DocDate" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DocTime]"
+                      dataType="i2"
+                      name="DocTime" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[SlpCodeOri]"
+                      dataType="i4"
+                      name="SlpCodeOri" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[Series]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      name="Series" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="53"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCodeOri]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCodeOri" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DescriptionItemCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="DescriptionItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[Quantity]"
+                      dataType="numeric"
+                      name="Quantity"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[unitMsr]"
+                      dataType="wstr"
+                      length="100"
+                      name="unitMsr" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[NumPerMsr]"
+                      dataType="numeric"
+                      name="NumPerMsr"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[unitMsr2]"
+                      dataType="wstr"
+                      length="100"
+                      name="unitMsr2" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[NumPerMsr2]"
+                      dataType="numeric"
+                      name="NumPerMsr2"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadOriginal]"
+                      dataType="numeric"
+                      name="CantidadOriginal"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      length="100"
+                      name="UnidadMedidaOriginal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadTM]"
+                      dataType="numeric"
+                      name="CantidadTM"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadKG]"
+                      dataType="numeric"
+                      name="CantidadKG"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaSistema" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPriceSy]"
+                      dataType="numeric"
+                      name="StockPriceSy"
+                      precision="38"
+                      scale="19" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPriceSyFinal]"
+                      dataType="numeric"
+                      name="StockPriceSyFinal"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[VatSumSy]"
+                      dataType="numeric"
+                      name="VatSumSy"
+                      precision="21"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[TotalSumSy]"
+                      dataType="numeric"
+                      name="TotalSumSy"
+                      precision="21"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[GTotalSC]"
+                      dataType="numeric"
+                      name="GTotalSC"
+                      precision="21"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      length="3"
+                      name="CodigoMonedaLocal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPrice]"
+                      dataType="numeric"
+                      name="StockPrice"
+                      precision="21"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[StockPriceFinal]"
+                      dataType="numeric"
+                      name="StockPriceFinal"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[VatSum]"
+                      dataType="numeric"
+                      name="VatSum"
+                      precision="21"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[LineTotal]"
+                      dataType="numeric"
+                      name="LineTotal"
+                      precision="38"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[GTotal]"
+                      dataType="numeric"
+                      name="GTotal"
+                      precision="21"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[SysRate]"
+                      dataType="numeric"
+                      name="SysRate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[WhsCode]"
+                      dataType="wstr"
+                      length="11"
+                      name="WhsCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[WhsCodeOri]"
+                      dataType="wstr"
+                      length="8"
+                      name="WhsCodeOri" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[AcctCode]"
+                      dataType="wstr"
+                      length="18"
+                      name="AcctCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrCode]"
+                      dataType="wstr"
+                      length="11"
+                      name="OcrCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[OcrCodeOri]"
+                      dataType="wstr"
+                      length="8"
+                      name="OcrCodeOri" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[IdSucursal]"
+                      dataType="i4"
+                      name="IdSucursal" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCoordenada]"
+                      dataType="i4"
+                      name="IdCoordenada" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry]"
+                      dataType="i4"
+                      name="DocEntry" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[LineNum]"
+                      dataType="i4"
+                      name="LineNum" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[CreateDate]"
+                      dataType="dbDate"
+                      name="CreateDate" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[U_FEL_UUID]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      length="60"
+                      name="U_FEL_UUID_BASE" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[NumAtCard]"
+                      dataType="wstr"
+                      length="100"
+                      name="NumAtCard" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[U_OL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="U_OL" />
+                    <externalMetadataColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB].ExternalColumns[SlpCode3]"
+                      dataType="wstr"
+                      length="10"
+                      name="SlpCode3" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      dataType="wstr"
+                      length="18"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CardCode]"
+                      name="CardCode" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CardCodeOri]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CardCodeOri]"
+                      name="CardCodeOri" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DocDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DocDate]"
+                      name="DocDate" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DocTime]"
+                      dataType="i2"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DocTime]"
+                      name="DocTime" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[SlpCode3]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[SlpCode3]"
+                      name="SlpCode3" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[SlpCodeOri]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[SlpCodeOri]"
+                      name="SlpCodeOri" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[Series]"
+                      codePage="1252"
+                      dataType="str"
+                      length="9"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[Series]"
+                      name="Series" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="53"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ItemCodeOri]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ItemCodeOri]"
+                      name="ItemCodeOri" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DescriptionItemCode]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DescriptionItemCode]"
+                      name="DescriptionItemCode" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[Quantity]"
+                      name="Quantity"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[unitMsr]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[unitMsr]"
+                      name="unitMsr" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[NumPerMsr]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[NumPerMsr]"
+                      name="NumPerMsr"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[unitMsr2]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[unitMsr2]"
+                      name="unitMsr2" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[NumPerMsr2]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[NumPerMsr2]"
+                      name="NumPerMsr2"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CantidadOriginal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CantidadOriginal]"
+                      name="CantidadOriginal"
+                      precision="38"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[UnidadMedidaOriginal]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[UnidadMedidaOriginal]"
+                      name="UnidadMedidaOriginal" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CantidadTM]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CantidadTM]"
+                      name="CantidadTM"
+                      precision="16"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CantidadKG]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CantidadKG]"
+                      name="CantidadKG"
+                      precision="16"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CodigoMonedaSistema]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CodigoMonedaSistema]"
+                      name="CodigoMonedaSistema" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPriceSy]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPriceSy]"
+                      name="StockPriceSy"
+                      precision="38"
+                      scale="19" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPriceSyFinal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPriceSyFinal]"
+                      name="StockPriceSyFinal"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[VatSumSy]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[VatSumSy]"
+                      name="VatSumSy"
+                      precision="21"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[TotalSumSy]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[TotalSumSy]"
+                      name="TotalSumSy"
+                      precision="21"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[GTotalSC]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[GTotalSC]"
+                      name="GTotalSC"
+                      precision="21"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CodigoMonedaLocal]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CodigoMonedaLocal]"
+                      name="CodigoMonedaLocal" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPrice]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPrice]"
+                      name="StockPrice"
+                      precision="21"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPriceFinal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[StockPriceFinal]"
+                      name="StockPriceFinal"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[VatSum]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[VatSum]"
+                      name="VatSum"
+                      precision="21"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[LineTotal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[LineTotal]"
+                      name="LineTotal"
+                      precision="38"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[GTotal]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[GTotal]"
+                      name="GTotal"
+                      precision="21"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[SysRate]"
+                      dataType="numeric"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[SysRate]"
+                      name="SysRate"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[WhsCode]"
+                      dataType="wstr"
+                      length="11"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[WhsCode]"
+                      name="WhsCode" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[WhsCodeOri]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[WhsCodeOri]"
+                      name="WhsCodeOri" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[AcctCode]"
+                      dataType="wstr"
+                      length="18"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[AcctCode]"
+                      name="AcctCode" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[OcrCode]"
+                      dataType="wstr"
+                      length="11"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[OcrCode]"
+                      name="OcrCode" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[OcrCodeOri]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[OcrCodeOri]"
+                      name="OcrCodeOri" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[IdSucursal]"
+                      name="IdSucursal" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[IdCoordenada]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[IdCoordenada]"
+                      name="IdCoordenada" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry]"
+                      name="DocEntry" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[LineNum]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[LineNum]"
+                      name="LineNum" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CreateDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[CreateDate]"
+                      name="CreateDate" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[U_FEL_UUID]"
+                      dataType="wstr"
+                      length="60"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[U_FEL_UUID]"
+                      name="U_FEL_UUID" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[U_FEL_UUID_BASE]"
+                      dataType="wstr"
+                      length="60"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[U_FEL_UUID_BASE]"
+                      name="U_FEL_UUID_BASE" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[NumAtCard]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[NumAtCard]"
+                      name="NumAtCard" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[U_OL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[U_OL]"
+                      name="U_OL" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW_FactCompras.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW_FactCompras\Carga FactCompras.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW_FactCompras\Genera FactCompras.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{0C166EE0-CDDB-448C-B60D-CE6CB1A0D09D}"
+      DTS:From="Package\DW selecciona fecha"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n"
+      DTS:To="Package\DW Limpia FactCompras" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{A7AD47A5-2139-48B6-BDF5-79D5251223C7}"
+      DTS:From="Package\DW Limpia FactCompras"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n 1"
+      DTS:To="Package\DW_FactCompras" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta secciÃ³n CDATA contiene la informaciÃ³n de diseÃ±o del paquete. Esta secciÃ³n incluye informaciÃ³n como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta secciÃ³n y comete un error, puede eliminarlo. -->
+<!--El paquete podrÃ¡ cargarse normalmente, pero se perderÃ¡ la informaciÃ³n de diseÃ±o anterior y el diseÃ±ador reorganizarÃ¡ los elementos automÃ¡ticamente en la superficie de diseÃ±o.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecuciÃ³n.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="194,42"
+          Id="Package\DW Limpia FactCompras"
+          TopLeft="204.5,159.5" />
+        <NodeLayout
+          Size="176,42"
+          Id="Package\DW selecciona fecha"
+          TopLeft="217.5,83.5" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\DW_FactCompras"
+          TopLeft="221.5,237.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n]"
+          TopLeft="303.5,125.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34"
+              Start="0,0"
+              End="0,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n 1]"
+          TopLeft="302.25,201.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36"
+              Start="0,0"
+              End="0,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW_FactCompras">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DW_FactCompras\Genera FactCompras"
+          TopLeft="119.5,18.5" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DW_FactCompras\Carga FactCompras"
+          TopLeft="117.5,169.5" />
+        <EdgeLayout
+          Id="Package\DW_FactCompras.Paths[Salida de origen de OLE DB]"
+          TopLeft="205.5,60.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,109"
+              Start="0,0"
+              End="0,101.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,101.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_FactCompras\Carga FactCompras">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW_FactCompras\Genera FactCompras">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

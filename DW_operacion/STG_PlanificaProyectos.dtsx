@@ -1,0 +1,1609 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/27/2022 2:13:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{4774EF6D-01DF-4357-BC9F-62BC79410856}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_PlanificaProyectos"
+  DTS:PackageType="5"
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{A26FC904-5E5C-408D-8E98-B27D41ACC31C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Administrador de conexiones con Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{39374BDD-1FE4-4491-9678-87B8DE384114}"
+      DTS:ObjectName="Administrador de conexiones con Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\BDD\Proyectos IT\ProyectosIT.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Excel Planifica Proyectos x Tarea"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{B081832F-1AA9-4FB8-8810-F4BD164EED77}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Excel Planifica Proyectos x Tarea"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[PlanificacionProyectos]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Gerencia]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Gerencia"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Gerencia]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Gerencia]" />
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Departamento]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Departamento"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Departamento]" />
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Proyecto]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Proyecto"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Proyecto]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Proyecto]" />
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Tarea]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Tarea"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tarea]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Tarea]" />
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Fecha Inicio]"
+                      cachedDataType="date"
+                      cachedName="Fecha Inicio"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicio]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Inicio]" />
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Fecha Fin]"
+                      cachedDataType="date"
+                      cachedName="Fecha Fin"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFin]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Fin]" />
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Porcentaje avance]"
+                      cachedDataType="r8"
+                      cachedName="Porcentaje avance"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Porcentaje avance]" />
+                    <inputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Fecha Fin Real]"
+                      cachedDataType="date"
+                      cachedName="Fecha Fin Real"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Fin Real]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Gerencia]"
+                      dataType="wstr"
+                      length="50"
+                      name="Gerencia" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      dataType="wstr"
+                      length="100"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Proyecto]"
+                      dataType="wstr"
+                      length="200"
+                      name="Proyecto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tarea]"
+                      dataType="wstr"
+                      length="200"
+                      name="Tarea" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicio]"
+                      dataType="dbDate"
+                      name="FechaInicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFin]"
+                      dataType="dbDate"
+                      name="FechaFin" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      dataType="i4"
+                      name="PorcentajeAvance" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Origen de Excel"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">data$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Administrador de conexiones con Excel]"
+                  connectionManagerRefId="Package.ConnectionManagers[Administrador de conexiones con Excel]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Gerencia]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Gerencia]"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Gerencia]"
+                      name="Gerencia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Departamento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Departamento]"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Departamento]"
+                      name="Departamento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Proyecto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Proyecto]"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Proyecto]"
+                      name="Proyecto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Tarea]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Tarea]"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Tarea]"
+                      name="Tarea"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Inicio]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Inicio]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Inicio]"
+                      name="Fecha Inicio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Fin]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Fin]"
+                      name="Fecha Fin"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Porcentaje avance]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Porcentaje avance]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Porcentaje avance]"
+                      name="Porcentaje avance"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Fin Real]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin Real]"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].Columns[Fecha Fin Real]"
+                      name="Fecha Fin Real"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Gerencia]"
+                      dataType="wstr"
+                      length="255"
+                      name="Gerencia" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Departamento]"
+                      dataType="wstr"
+                      length="255"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Proyecto]"
+                      dataType="wstr"
+                      length="255"
+                      name="Proyecto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Tarea]"
+                      dataType="wstr"
+                      length="255"
+                      name="Tarea" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Inicio]"
+                      dataType="date"
+                      name="Fecha Inicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin]"
+                      dataType="date"
+                      name="Fecha Fin" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Porcentaje avance]"
+                      dataType="r8"
+                      name="Porcentaje avance" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin Real]"
+                      dataType="date"
+                      name="Fecha Fin Real" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Gerencia]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Gerencia]"
+                      name="Gerencia" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Departamento]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Departamento]"
+                      name="Departamento" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Proyecto]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Proyecto]"
+                      name="Proyecto" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Tarea]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Tarea]"
+                      name="Tarea" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Fecha Inicio]"
+                      dataType="date"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Fecha Inicio]"
+                      name="Fecha Inicio" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin]"
+                      dataType="date"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin]"
+                      name="Fecha Fin" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin Real]"
+                      dataType="date"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin Real]"
+                      name="Fecha Fin Real" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Porcentaje avance]"
+                      dataType="r8"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[Porcentaje avance]"
+                      name="Porcentaje avance" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Excel Planifica Proyectos x Tarea.Paths[Salida de origen de Excel]"
+              endId="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel.Outputs[Salida de origen de Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Carga Planifica x Depto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{edcc7508-89b9-4103-804e-f81c0f6d1455}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Planifica x Depto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Planifica x Depto\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[PlanificacionProyectosXDepto]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Planifica x Depto\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Departamento]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Departamento"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Departamento]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PorcentajeAvance]"
+                      cachedDataType="i4"
+                      cachedName="PorcentajeAvance"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PorcentajeAvance]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FechaFinReal]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaFinReal"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FechaFin]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaFin"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFin]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFin]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FechaInicio]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaInicio"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicio]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaInicio]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      dataType="wstr"
+                      length="100"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicio]"
+                      dataType="dbDate"
+                      name="FechaInicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFin]"
+                      dataType="dbDate"
+                      name="FechaFin" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      dataType="i4"
+                      name="PorcentajeAvance" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Planifica x Depto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Depto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Depto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Planifica x Depto\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+Departamento, min(FechaInicio)FechaInicio, max(FechaFin)FechaFin,max(FechaFinReal)FechaFinReal, avg(PorcentajeAvance)PorcentajeAvance
+--into stg.PlanificacionProyectosXDepto
+from stg.PlanificacionProyectos
+group by Departamento</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"ParÃƒÂ¡metro0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"ParÃƒÂ¡metro1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter2:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter3:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Planifica x Depto\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Departamento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento]"
+                      length="100"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Departamento]"
+                      name="Departamento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaInicio]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicio]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaInicio]"
+                      name="FechaInicio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFin]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFin]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFin]"
+                      name="FechaFin"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]"
+                      name="FechaFinReal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PorcentajeAvance]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PorcentajeAvance]"
+                      name="PorcentajeAvance"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento]"
+                      dataType="wstr"
+                      length="100"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicio]"
+                      dataType="dbDate"
+                      name="FechaInicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFin]"
+                      dataType="dbDate"
+                      name="FechaFin" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      dataType="i4"
+                      name="PorcentajeAvance" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Departamento]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Departamento]"
+                      name="Departamento" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicio]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicio]"
+                      name="FechaInicio" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFin]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFin]"
+                      name="FechaFin" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinReal]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinReal]"
+                      name="FechaFinReal" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PorcentajeAvance]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PorcentajeAvance]"
+                      name="PorcentajeAvance" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Planifica x Depto.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga Planifica x Depto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga Planifica x Depto\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Carga Planifica x Proyecto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{fb14ceba-f82b-4d19-b100-87344f75a3be}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Planifica x Proyecto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Planifica x Proyecto\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[PlanificacionProyectosXProyecto]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Departamento]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Departamento"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Departamento]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[PorcentajeAvance]"
+                      cachedDataType="i4"
+                      cachedName="PorcentajeAvance"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PorcentajeAvance]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FechaFinReal]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaFinReal"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FechaFin]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaFin"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFin]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFin]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[FechaInicio]"
+                      cachedDataType="dbDate"
+                      cachedName="FechaInicio"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicio]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaInicio]" />
+                    <inputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[Proyecto]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="Proyecto"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Proyecto]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Proyecto]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Departamento]"
+                      dataType="wstr"
+                      length="100"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicio]"
+                      dataType="dbDate"
+                      name="FechaInicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFin]"
+                      dataType="dbDate"
+                      name="FechaFin" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      dataType="i4"
+                      name="PorcentajeAvance" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[Proyecto]"
+                      dataType="wstr"
+                      length="200"
+                      name="Proyecto" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Planifica x Proyecto\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+(select top 1 Departamento from stg.PlanificacionProyectos b where a.Proyecto=b.Proyecto)Departamento,Proyecto, min(FechaInicio)FechaInicio, max(FechaFin)FechaFin,max(FechaFinReal)FechaFinReal, avg(PorcentajeAvance)PorcentajeAvance
+--into stg.PlanificacionProyectosXProyecto
+from stg.PlanificacionProyectos a
+group by Proyecto</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"ParÃƒÂ¡metro0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"ParÃƒÂ¡metro1:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter2:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};"Parameter3:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Departamento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento]"
+                      length="100"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Departamento]"
+                      name="Departamento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaInicio]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicio]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaInicio]"
+                      name="FechaInicio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFin]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFin]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFin]"
+                      name="FechaFin"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[FechaFinReal]"
+                      name="FechaFinReal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PorcentajeAvance]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[PorcentajeAvance]"
+                      name="PorcentajeAvance"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Proyecto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Proyecto]"
+                      length="200"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[Proyecto]"
+                      name="Proyecto"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Departamento]"
+                      dataType="wstr"
+                      length="100"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaInicio]"
+                      dataType="dbDate"
+                      name="FechaInicio" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFin]"
+                      dataType="dbDate"
+                      name="FechaFin" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[PorcentajeAvance]"
+                      dataType="i4"
+                      name="PorcentajeAvance" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[Proyecto]"
+                      dataType="wstr"
+                      length="200"
+                      name="Proyecto" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Departamento]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Departamento]"
+                      name="Departamento" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Proyecto]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[Proyecto]"
+                      name="Proyecto" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicio]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaInicio]"
+                      name="FechaInicio" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFin]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFin]"
+                      name="FechaFin" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinReal]"
+                      dataType="dbDate"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[FechaFinReal]"
+                      name="FechaFinReal" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PorcentajeAvance]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[PorcentajeAvance]"
+                      name="PorcentajeAvance" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Planifica x Proyecto.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga Planifica x Proyecto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga Planifica x Proyecto\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia STG Planifica proyectos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{23D4FE77-337C-44DD-A743-155079EAE9BC}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia STG Planifica proyectos"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; Ã‚Â© 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table stg.PlanificacionProyectos;&#xA;truncate table stg.PlanificacionProyectosXDepto;&#xA;truncate table stg.PlanificacionProyectosXProyecto;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{6878A6E1-F549-470C-AD78-568A48CE10FF}"
+      DTS:From="Package\Carga Excel Planifica Proyectos x Tarea"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Carga Planifica x Depto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{05D7D27C-394D-4235-BD2E-390DB9037461}"
+      DTS:From="Package\Carga Planifica x Depto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Carga Planifica x Proyecto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{2A7E7EA1-6FED-4040-BCDF-CEEA8E02557C}"
+      DTS:From="Package\Limpia STG Planifica proyectos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga Excel Planifica Proyectos x Tarea" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="264,42"
+          Id="Package\Carga Excel Planifica Proyectos x Tarea"
+          TopLeft="207,230" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\Carga Planifica x Depto"
+          TopLeft="561,241" />
+        <NodeLayout
+          Size="201,42"
+          Id="Package\Carga Planifica x Proyecto"
+          TopLeft="840.5,237" />
+        <NodeLayout
+          Size="223,42"
+          Id="Package\Limpia STG Planifica proyectos"
+          TopLeft="200.5,98.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="471,251">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="90,11"
+              Start="0,0"
+              End="82.5,11">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="41,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="41,0"
+                    Point2="45,0"
+                    Point3="45,4" />
+                  <mssgle:LineSegment
+                    End="45,7" />
+                  <mssgle:CubicBezierSegment
+                    Point1="45,7"
+                    Point2="45,11"
+                    Point3="49,11" />
+                  <mssgle:LineSegment
+                    End="82.5,11" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="749,260">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="91.5,0"
+              Start="0,0"
+              End="84,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="84,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="312,140.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="27,89.5"
+              Start="0,0"
+              End="27,82">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,40.75"
+                    Point2="0,44.75"
+                    Point3="4,44.75" />
+                  <mssgle:LineSegment
+                    End="23,44.75" />
+                  <mssgle:CubicBezierSegment
+                    Point1="23,44.75"
+                    Point2="27,44.75"
+                    Point3="27,48.75" />
+                  <mssgle:LineSegment
+                    End="27,82" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Excel Planifica Proyectos x Tarea">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB"
+          TopLeft="152,168" />
+        <NodeLayout
+          Size="153,42"
+          Id="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel"
+          TopLeft="143.5,25.5" />
+        <EdgeLayout
+          Id="Package\Carga Excel Planifica Proyectos x Tarea.Paths[Salida de origen de Excel]"
+          TopLeft="220,67.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="16,100.5"
+              Start="0,0"
+              End="16,93">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,46.25"
+                    Point2="0,50.25"
+                    Point3="4,50.25" />
+                  <mssgle:LineSegment
+                    End="12,50.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12,50.25"
+                    Point2="16,50.25"
+                    Point3="16,54.25" />
+                  <mssgle:LineSegment
+                    End="16,93" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Excel Planifica Proyectos x Tarea\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Excel Planifica Proyectos x Tarea\Origen de Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carga Planifica x Depto">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga Planifica x Depto\Destino de OLE DB"
+          TopLeft="175,171" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga Planifica x Depto\Origen de OLE DB"
+          TopLeft="182.5,40" />
+        <EdgeLayout
+          Id="Package\Carga Planifica x Depto.Paths[Salida de origen de OLE DB]"
+          TopLeft="261.75,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,89"
+              Start="0,0"
+              End="0,81.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Planifica x Depto\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Planifica x Depto\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carga Planifica x Proyecto">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\Carga Planifica x Proyecto\Origen de OLE DB"
+          TopLeft="182.5,40" />
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Carga Planifica x Proyecto\Destino de OLE DB"
+          TopLeft="175,171" />
+        <EdgeLayout
+          Id="Package\Carga Planifica x Proyecto.Paths[Salida de origen de OLE DB]"
+          TopLeft="261.75,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,89"
+              Start="0,0"
+              End="0,81.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Planifica x Proyecto\Destino de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Planifica x Proyecto\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

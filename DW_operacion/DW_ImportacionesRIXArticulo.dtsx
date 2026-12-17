@@ -1,0 +1,656 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{829F70EB-FA61-49A3-BE27-511D6FA64FCB}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_ImportacionesRIXArticulo"
+  DTS:PackageType="5"
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{16A5C8BC-C740-470F-B0C5-38DA9CE69AC1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Carga RIxArticulo"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{EAC26720-E44F-474F-9646-F9CFCFCADDA8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Carga RIxArticulo"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DW carga RI x Articulo"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactGastosImportacionesRIxArticulo]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].Columns[Importacion]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="Importacion"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]" />
+                    <inputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].Columns[RAjuste]"
+                      cachedDataType="numeric"
+                      cachedName="RAjuste"
+                      cachedPrecision="20"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[RAjuste]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[RAjuste]" />
+                    <inputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].Columns[RAjusteUSD]"
+                      cachedDataType="numeric"
+                      cachedName="RAjusteUSD"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[RAjusteUSD]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[RAjusteUSD]" />
+                    <inputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="62"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].Columns[CantidadStock]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadStock"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadArticuloStock]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[CantidadStock]" />
+                    <inputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].Columns[LineRAjusteUSD]"
+                      cachedDataType="numeric"
+                      cachedName="LineRAjusteUSD"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineRAjusteUSD]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[LineRAjusteUSD]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="62"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[RAjuste]"
+                      dataType="numeric"
+                      name="RAjuste"
+                      precision="20"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rate]"
+                      dataType="numeric"
+                      name="Rate"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[RAjusteUSD]"
+                      dataType="numeric"
+                      name="RAjusteUSD"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadArticuloStock]"
+                      dataType="numeric"
+                      name="CantidadArticuloStock"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineRAjusteUSD]"
+                      dataType="numeric"
+                      name="LineRAjusteUSD"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (RI x Articulo)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+sum(RAjuste)RAjuste,
+a.ItemCode,
+a.Importacion,
+--a.Rate,
+sum(RAjusteUSD)RAjusteUSD
+,sum(a.RToStock)CantidadStock
+,sum(a.LineRAjusteUSD) LineRAjusteUSD
+,concat(?,'') dummy
+from stg.ImportacionesRIxArticulo a
+GROUP BY a.ItemCode,a.Importacion
+--,a.Rate</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      length="4000"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="62"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[RAjuste]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[RAjuste]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[RAjuste]"
+                      name="RAjuste"
+                      precision="20"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[RAjusteUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[RAjusteUSD]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[RAjusteUSD]"
+                      name="RAjusteUSD"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[dummy]"
+                      length="8000"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[dummy]"
+                      name="dummy"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[CantidadStock]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadStock]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[CantidadStock]"
+                      name="CantidadStock"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[LineRAjusteUSD]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[LineRAjusteUSD]"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].Columns[LineRAjusteUSD]"
+                      name="LineRAjusteUSD"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="62"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[RAjuste]"
+                      dataType="numeric"
+                      name="RAjuste"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[RAjusteUSD]"
+                      dataType="numeric"
+                      name="RAjusteUSD"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="dummy" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadStock]"
+                      dataType="numeric"
+                      name="CantidadStock"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB].ExternalColumns[LineRAjusteUSD]"
+                      dataType="numeric"
+                      name="LineRAjusteUSD"
+                      precision="38"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[RAjuste]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[RAjuste]"
+                      name="RAjuste"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[Importacion]"
+                      name="Importacion" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="62"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[RAjusteUSD]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[RAjusteUSD]"
+                      name="RAjusteUSD"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[CantidadStock]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[CantidadStock]"
+                      name="CantidadStock"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[LineRAjusteUSD]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[LineRAjusteUSD]"
+                      name="LineRAjusteUSD"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[dummy]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[dummy]"
+                      name="dummy" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW Carga RIxArticulo.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW Carga RIxArticulo\DW carga RI x Articulo.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo).Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW limpia ImportacionesRIXArticulo"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{923CBC3D-8563-46C4-A53D-DABA5140F6C1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW limpia ImportacionesRIXArticulo"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactGastosImportacionesRIxArticulo;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{0293DF22-336F-4F67-96DD-7B39427B1698}"
+      DTS:From="Package\DW limpia ImportacionesRIXArticulo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\DW Carga RIxArticulo" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="181,42"
+          Id="Package\DW Carga RIxArticulo"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="250,42"
+          Id="Package\DW limpia ImportacionesRIXArticulo"
+          TopLeft="143.5,50.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="268.5,92.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-26.5,70"
+              Start="0,0"
+              End="-26.5,62.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31"
+                    Point2="0,35"
+                    Point3="-4,35" />
+                  <mssgle:LineSegment
+                    End="-22.5,35" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,35"
+                    Point2="-26.5,35"
+                    Point3="-26.5,39" />
+                  <mssgle:LineSegment
+                    End="-26.5,62.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW Carga RIxArticulo">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="234,42"
+          Id="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo)"
+          TopLeft="119.5,45.5" />
+        <NodeLayout
+          Size="186,42"
+          Id="Package\DW Carga RIxArticulo\DW carga RI x Articulo"
+          TopLeft="71.5,160.5" />
+        <EdgeLayout
+          Id="Package\DW Carga RIxArticulo.Paths[Salida de origen de OLE DB]"
+          TopLeft="236.5,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-72,73"
+              Start="0,0"
+              End="-72,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-68,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-68,36.5"
+                    Point2="-72,36.5"
+                    Point3="-72,40.5" />
+                  <mssgle:LineSegment
+                    End="-72,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga RIxArticulo\DW carga RI x Articulo">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga RIxArticulo\Origen de OLE DB (RI x Articulo)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

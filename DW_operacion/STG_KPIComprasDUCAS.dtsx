@@ -1,0 +1,732 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2022 7:34:50 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{E7FD9FAE-D9EA-423F-85D3-066AD7B757D2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{2AA6F7FE-DE65-4880-B45C-952294816307}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{83FAE4F4-6F9B-4602-B141-33DD19885E4C}"
+      DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Compras - DUCAS 2022 ACTUALIZADAS - new.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Lee y carga XLS DUCAS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{D3E284BE-297B-410B-8E5B-404C76F99912}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Lee y carga XLS DUCAS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga XSL DUCAS"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ComprasDUCAS]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[EMPRESA]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="EMPRESA"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[EMPRESA]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[DATEKEY]"
+                      cachedDataType="date"
+                      cachedName="DATEKEY"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[DATEKEY]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[SELECTIVO]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SELECTIVO"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Selectivo]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[SELECTIVO]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[AGENTE]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AGENTE"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[AGENTE]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[RECTIFICADA]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="RECTIFICADA"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rectificada]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[RECTIFICADA]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[ORIGEN]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ORIGEN"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Origen]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[ORIGEN]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[MOTIVO]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MOTIVO"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Motivo]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[MOTIVO]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[OBSERVACIONES]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="OBSERVACIONES"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Observaciones]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[OBSERVACIONES]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[NO# IMP]"
+                      cachedDataType="r8"
+                      cachedName="NO# IMP"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[NO# IMP]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].Columns[REF# DUCA]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="REF# DUCA"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[ReferenciaDuca]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[REF# DUCA]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Importacion]"
+                      dataType="i4"
+                      name="Importacion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="300"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Selectivo]"
+                      dataType="wstr"
+                      length="20"
+                      name="Selectivo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[ReferenciaDuca]"
+                      dataType="wstr"
+                      length="20"
+                      name="ReferenciaDuca" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Agente]"
+                      dataType="wstr"
+                      length="20"
+                      name="Agente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rectificada]"
+                      dataType="wstr"
+                      length="2"
+                      name="Rectificada" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Origen]"
+                      dataType="wstr"
+                      length="50"
+                      name="Origen" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Motivo]"
+                      dataType="wstr"
+                      length="200"
+                      name="Motivo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB].ExternalColumns[Observaciones]"
+                      dataType="wstr"
+                      length="300"
+                      name="Observaciones" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS DUCAS"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">DUCAS$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[NO# IMP]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[NO# IMP]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[NO# IMP]"
+                      name="NO# IMP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[EMPRESA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[EMPRESA]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[EMPRESA]"
+                      name="EMPRESA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[MES]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[MES]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[MES]"
+                      name="MES"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[DATEKEY]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[DATEKEY]"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[DATEKEY]"
+                      name="DATEKEY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[SELECTIVO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[SELECTIVO]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[SELECTIVO]"
+                      name="SELECTIVO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[REF# DUCA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[REF# DUCA]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[REF# DUCA]"
+                      name="REF# DUCA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[AGENTE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[AGENTE]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[AGENTE]"
+                      name="AGENTE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[RECTIFICADA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[RECTIFICADA]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[RECTIFICADA]"
+                      name="RECTIFICADA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[ORIGEN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[ORIGEN]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[ORIGEN]"
+                      name="ORIGEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[MOTIVO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[MOTIVO]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[MOTIVO]"
+                      name="MOTIVO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[OBSERVACIONES]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[OBSERVACIONES]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].Columns[OBSERVACIONES]"
+                      name="OBSERVACIONES"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[NO# IMP]"
+                      dataType="r8"
+                      name="NO# IMP" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[EMPRESA]"
+                      dataType="wstr"
+                      length="255"
+                      name="EMPRESA" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[MES]"
+                      dataType="wstr"
+                      length="255"
+                      name="MES" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[DATEKEY]"
+                      dataType="date"
+                      name="DATEKEY" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[SELECTIVO]"
+                      dataType="wstr"
+                      length="255"
+                      name="SELECTIVO" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[REF# DUCA]"
+                      dataType="wstr"
+                      length="255"
+                      name="REF# DUCA" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[AGENTE]"
+                      dataType="wstr"
+                      length="255"
+                      name="AGENTE" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[RECTIFICADA]"
+                      dataType="wstr"
+                      length="255"
+                      name="RECTIFICADA" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[ORIGEN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ORIGEN" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[MOTIVO]"
+                      dataType="wstr"
+                      length="255"
+                      name="MOTIVO" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel].ExternalColumns[OBSERVACIONES]"
+                      dataType="wstr"
+                      length="255"
+                      name="OBSERVACIONES" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[NO# IMP]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[NO# IMP]"
+                      name="NO# IMP" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[EMPRESA]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[EMPRESA]"
+                      name="EMPRESA" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[MES]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[MES]"
+                      name="MES" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[DATEKEY]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[DATEKEY]"
+                      name="DATEKEY" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[SELECTIVO]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[SELECTIVO]"
+                      name="SELECTIVO" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[REF# DUCA]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[REF# DUCA]"
+                      name="REF# DUCA" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[AGENTE]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[AGENTE]"
+                      name="AGENTE" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[RECTIFICADA]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[RECTIFICADA]"
+                      name="RECTIFICADA" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[ORIGEN]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[ORIGEN]"
+                      name="ORIGEN" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[MOTIVO]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[MOTIVO]"
+                      name="MOTIVO" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[OBSERVACIONES]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[OBSERVACIONES]"
+                      name="OBSERVACIONES" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Lee y carga XLS DUCAS.Paths[Salida de origen de Excel]"
+              endId="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS.Outputs[Salida de origen de Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia STG ComprasDUCAS"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{9C988DB7-35B1-40AE-9A77-1E4529BE5151}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia STG ComprasDUCAS"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table STG.ComprasDUCAS;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{3E86D4BF-A39E-43D9-9EBD-F90F12D48493}"
+      DTS:From="Package\Limpia STG ComprasDUCAS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Lee y carga XLS DUCAS" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="190,42"
+          Id="Package\Lee y carga XLS DUCAS"
+          TopLeft="94.5,109.5" />
+        <NodeLayout
+          Size="210,42"
+          Id="Package\Limpia STG ComprasDUCAS"
+          TopLeft="91.5,24.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="193,66.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,43"
+              Start="0,0"
+              End="0,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Lee y carga XLS DUCAS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="153,42"
+          Id="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS"
+          TopLeft="120.5,34.5" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS"
+          TopLeft="126.5,149.5" />
+        <EdgeLayout
+          Id="Package\Lee y carga XLS DUCAS.Paths[Salida de origen de Excel]"
+          TopLeft="197,76.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="11,73"
+              Start="0,0"
+              End="11,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="4,36.5" />
+                  <mssgle:LineSegment
+                    End="7,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7,36.5"
+                    Point2="11,36.5"
+                    Point3="11,40.5" />
+                  <mssgle:LineSegment
+                    End="11,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS DUCAS\Carga XSL DUCAS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS DUCAS\Lee XLS DUCAS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

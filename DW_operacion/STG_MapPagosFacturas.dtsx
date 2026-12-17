@@ -1,0 +1,944 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/27/2022 2:13:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{99EA06C3-76E1-4B5D-825D-F49056627135}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_MapPagosFacturas"
+  DTS:PackageType="5"
+  DTS:VersionBuild="33"
+  DTS:VersionGUID="{2141B1A5-5646-4B57-B077-3785575451F5}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga STG MapPagosFacturas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{B1FF5F46-D522-4970-9F7B-94506FC60858}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga STG MapPagosFacturas"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga MapPagosFacturas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[MapPagosFacturas]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[IdEmpresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[ReconNum]"
+                      cachedDataType="i4"
+                      cachedName="ReconNum"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[ReconNum]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[ReconNum]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[LineSeq]"
+                      cachedDataType="i4"
+                      cachedName="LineSeq"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineSeq]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[LineSeq]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[IdAsiento]"
+                      cachedDataType="i4"
+                      cachedName="IdAsiento"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdAsiento]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[IdAsiento]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Tipo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="21"
+                      cachedName="Tipo"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Tipo]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[DocEntry Factura]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry Factura"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry Factura]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[DocEntry Factura]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[DocEntry Pago]"
+                      cachedDataType="i4"
+                      cachedName="DocEntry Pago"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry Pago]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[DocEntry Pago]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Monto reconciliado]"
+                      cachedDataType="numeric"
+                      cachedName="Monto reconciliado"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto reconciliado]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Monto reconciliado]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Monto Pago]"
+                      cachedDataType="numeric"
+                      cachedName="Monto Pago"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto Pago]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Monto Pago]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Fecha Pago]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha Pago"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Pago]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Pago]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Pago cancelado]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Pago cancelado"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Pago cancelado]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Pago cancelado]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Account]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Account"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Account]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Account]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[CuentaContable]"
+                      cachedDataType="wstr"
+                      cachedLength="223"
+                      cachedName="CuentaContable"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[CuentaContable]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[CuentaContable]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Fecha Creacion]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha Creacion"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Creación]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Creacion]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Fecha Reconciliacion]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Fecha Reconciliacion"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Reconciliación]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Reconciliacion]" />
+                    <inputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].Columns[Reconcilacion cancelada]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="Reconcilacion cancelada"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Reconcilación cancelada]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Reconcilacion cancelada]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[ReconNum]"
+                      dataType="i4"
+                      name="ReconNum" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[LineSeq]"
+                      dataType="i4"
+                      name="LineSeq" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdAsiento]"
+                      dataType="i4"
+                      name="IdAsiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="21"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry Factura]"
+                      dataType="i4"
+                      name="DocEntry Factura" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[DocEntry Pago]"
+                      dataType="i4"
+                      name="DocEntry Pago" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto reconciliado]"
+                      dataType="numeric"
+                      name="Monto reconciliado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto Pago]"
+                      dataType="numeric"
+                      name="Monto Pago"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Pago]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Pago" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Pago cancelado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Pago cancelado" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Account]"
+                      dataType="wstr"
+                      length="15"
+                      name="Account" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[CuentaContable]"
+                      dataType="wstr"
+                      length="123"
+                      name="CuentaContable" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Creación]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Creación" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Fecha Reconciliación]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Reconciliación" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB].ExternalColumns[Reconcilación cancelada]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Reconcilación cancelada" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Lee MapPagosFacturas"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">DECLARE @empresa INT = ?;
+SELECT 
+	CONCAT(@empresa,'')IdEmpresa,
+	a.ReconNum
+	,A.LineSeq
+	,A.TransId IdAsiento
+	,'Reconciliacion Manual' Tipo
+	,A.SrcObjAbs [DocEntry Factura]
+	--,0
+	,AA.SrcObjAbs [DocEntry Pago]
+	,A.ReconSum [Monto reconciliado]
+	,Aa.ReconSum [Monto Pago]
+	--,0
+	,B.CreateDate [Fecha Creacion]
+	,b.ReconDate [Fecha Reconciliacion]
+	,C.DocDate [Fecha Pago]
+	,B.Canceled [Reconcilacion cancelada]	
+	,C.Canceled [Pago cancelado]
+	,A.Account
+	,(SELECT CONCAT(AcctName,' (',SEGMENT_0,')') FROM OACT WHERE ACCTCODE=A.Account) CuentaContable
+FROM ITR1 A
+	INNER JOIN OITR B ON A.ReconNum=B.ReconNum	
+	INNER JOIN ITR1 AA ON AA.ReconNum=A.ReconNum AND AA.SrcObjTyp=24	
+	INNER JOIN ORCT C ON AA.SrcObjAbs=C.DocEntry	
+WHERE
+	ReconType=0
+	AND a.SrcObjTyp IN (13)
+	AND B.CreateDate&gt;='2025-01-01'
+UNION ALL
+--&gt;&gt; Pagos aplicados directo a la factura (reconciliacion automatica)
+SELECT 
+		CONCAT(@empresa,'')IdEmpresa,
+		a.DocEntry AS DocEntryPago, 
+		B.DocLine,
+		a.DocEntry AS IdAsiento, 
+		'Pago Directo' Tipo,
+		c.DocEntry AS DocEntryFac, 
+		a.DocEntry DocEntryPago,
+		B.SumApplied [Monto Reconciliado],
+		a.DocTotal [Monto Pago],
+		a.CreateDate AS FechaCreacion, 
+		ISNULL(TrsfrDate,a.DocDate) AS FechaPago,
+		a.DocDate AS FechaPago,
+		a.Canceled AS PagoCancelado,
+		a.Canceled AS PagoCancelado
+		,''
+		,''
+FROM ORCT a, RCT2 b, OINV c, OSLP d
+WHERE b.InvType = 13
+AND c.DocEntry = b.DocEntry
+AND a.DocEntry = b.DocNum
+AND d.SlpCode = c.SlpCode
+AND A.DocDate &gt;='2025-01-01'</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.34.Agro Importaciones]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      length="8000"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[ReconNum]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[ReconNum]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[ReconNum]"
+                      name="ReconNum"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[LineSeq]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[LineSeq]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[LineSeq]"
+                      name="LineSeq"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[IdAsiento]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdAsiento]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[IdAsiento]"
+                      name="IdAsiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      length="21"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[DocEntry Factura]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry Factura]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[DocEntry Factura]"
+                      name="DocEntry Factura"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[DocEntry Pago]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry Pago]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[DocEntry Pago]"
+                      name="DocEntry Pago"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Monto reconciliado]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto reconciliado]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Monto reconciliado]"
+                      name="Monto reconciliado"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Monto Pago]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto Pago]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Monto Pago]"
+                      name="Monto Pago"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Pago]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Pago]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Pago]"
+                      name="Fecha Pago"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Pago cancelado]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Pago cancelado]"
+                      length="1"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Pago cancelado]"
+                      name="Pago cancelado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Account]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Account]"
+                      length="15"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Account]"
+                      name="Account"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[CuentaContable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[CuentaContable]"
+                      length="223"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[CuentaContable]"
+                      name="CuentaContable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Creacion]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Creacion]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Creacion]"
+                      name="Fecha Creacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Reconciliacion]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Reconciliacion]"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Fecha Reconciliacion]"
+                      name="Fecha Reconciliacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Reconcilacion cancelada]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Reconcilacion cancelada]"
+                      length="1"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].Columns[Reconcilacion cancelada]"
+                      name="Reconcilacion cancelada"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[ReconNum]"
+                      dataType="i4"
+                      name="ReconNum" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[LineSeq]"
+                      dataType="i4"
+                      name="LineSeq" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[IdAsiento]"
+                      dataType="i4"
+                      name="IdAsiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="21"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry Factura]"
+                      dataType="i4"
+                      name="DocEntry Factura" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[DocEntry Pago]"
+                      dataType="i4"
+                      name="DocEntry Pago" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto reconciliado]"
+                      dataType="numeric"
+                      name="Monto reconciliado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto Pago]"
+                      dataType="numeric"
+                      name="Monto Pago"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Pago]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Pago" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Pago cancelado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Pago cancelado" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Account]"
+                      dataType="wstr"
+                      length="15"
+                      name="Account" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[CuentaContable]"
+                      dataType="wstr"
+                      length="223"
+                      name="CuentaContable" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Creacion]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Creacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Fecha Reconciliacion]"
+                      dataType="dbTimeStamp"
+                      name="Fecha Reconciliacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB].ExternalColumns[Reconcilacion cancelada]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="Reconcilacion cancelada" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[ReconNum]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[ReconNum]"
+                      name="ReconNum" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[LineSeq]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[LineSeq]"
+                      name="LineSeq" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[IdAsiento]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[IdAsiento]"
+                      name="IdAsiento" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="21"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Tipo]"
+                      name="Tipo" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry Factura]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry Factura]"
+                      name="DocEntry Factura" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry Pago]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[DocEntry Pago]"
+                      name="DocEntry Pago" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Monto reconciliado]"
+                      dataType="numeric"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Monto reconciliado]"
+                      name="Monto reconciliado"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Monto Pago]"
+                      dataType="numeric"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Monto Pago]"
+                      name="Monto Pago"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Fecha Creacion]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Fecha Creacion]"
+                      name="Fecha Creacion" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Fecha Reconciliacion]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Fecha Reconciliacion]"
+                      name="Fecha Reconciliacion" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Fecha Pago]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Fecha Pago]"
+                      name="Fecha Pago" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Reconcilacion cancelada]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Reconcilacion cancelada]"
+                      name="Reconcilacion cancelada" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Pago cancelado]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Pago cancelado]"
+                      name="Pago cancelado" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Account]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[Account]"
+                      name="Account" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[CuentaContable]"
+                      dataType="wstr"
+                      length="223"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[CuentaContable]"
+                      name="CuentaContable" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga STG MapPagosFacturas.Paths[Salida de origen de OLE DB]"
+              endId="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia STG MapPagosFacturas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{E089EB7E-01D1-44EF-82D0-7508001B7D31}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia STG MapPagosFacturas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; Ã‚Â© 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="DELETE FROM stg.MapPagosFacturas WHERE IdEmpresa=?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{C22FEB7B-FD1D-48D9-82D0-3C075BB69274}"
+      DTS:From="Package\Limpia STG MapPagosFacturas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\Carga STG MapPagosFacturas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="220,42"
+          Id="Package\Carga STG MapPagosFacturas"
+          TopLeft="207,230" />
+        <NodeLayout
+          Size="223,42"
+          Id="Package\Limpia STG MapPagosFacturas"
+          TopLeft="200.5,98.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="314.5,140.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,89.5"
+              Start="0,0"
+              End="0,82">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,82" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga STG MapPagosFacturas">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas"
+          TopLeft="297.5,118.5" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas"
+          TopLeft="285.5,235.5" />
+        <EdgeLayout
+          Id="Package\Carga STG MapPagosFacturas.Paths[Salida de origen de OLE DB]"
+          TopLeft="387.25,160.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,75"
+              Start="0,0"
+              End="0,67.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga STG MapPagosFacturas\Carga MapPagosFacturas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga STG MapPagosFacturas\Lee MapPagosFacturas">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

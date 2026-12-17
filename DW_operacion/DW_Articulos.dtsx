@@ -1,0 +1,2086 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/11/2020 5:20:03 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{391C7BD1-2ECF-4E74-83B0-12692E9BBC78}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="55"
+  DTS:VersionGUID="{232D0B5F-A284-4350-A35E-715D949C4DD3}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carga Articulos DW"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{C3833246-1E2C-4D58-B827-B2198DE4E572}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carga Articulos DW"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carga Articulos DW\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimArticulos]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Articulos DW\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdEmpresa]"
+                      cachedDataType="i4"
+                      cachedName="IdEmpresa"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IdCodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="62"
+                      cachedName="IdCodigoArticulo"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre_Extranjero]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nombre_Extranjero"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Extranjero]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre_Extranjero]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Grupo_Articulos]"
+                      cachedDataType="wstr"
+                      cachedLength="80"
+                      cachedName="Grupo_Articulos"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Grupo_Articulos]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Grupo_Articulos]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CostoPromedio]"
+                      cachedDataType="numeric"
+                      cachedName="CostoPromedio"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CostoPromedio]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CostoPromedio]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Activo]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="Activo"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Activo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Activo]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[GrupoUMedida]"
+                      cachedDataType="wstr"
+                      cachedLength="80"
+                      cachedName="GrupoUMedida"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GrupoUMedida]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[GrupoUMedida]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SeCompra]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SeCompra"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SeCompra]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[SeCompra]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SeVende]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SeVende"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SeVende]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[SeVende]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CntlInventario]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="CntlInventario"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CntlInventario]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CntlInventario]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FechaCreacion]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FechaCreacion"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCreacion]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaCreacion]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MetodoContabilizacion]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="MetodoContabilizacion"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MetodoContabilizacion]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MetodoContabilizacion]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UMedidaCompra]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="UMedidaCompra"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UMedidaCompra]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaCompra]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UMedidaVenta]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="UMedidaVenta"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UMedidaVenta]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaVenta]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UMedidaInventario]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="UMedidaInventario"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UMedidaInventario]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaInventario]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MtdPlanificacion]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="MtdPlanificacion"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MtdPlanificacion]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MtdPlanificacion]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MtdAbastecimiento]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="MtdAbastecimiento"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MtdAbastecimiento]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MtdAbastecimiento]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IntervaloPedido]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="IntervaloPedido"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IntervaloPedido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IntervaloPedido]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MultiploPedido]"
+                      cachedDataType="numeric"
+                      cachedName="MultiploPedido"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MultiploPedido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MultiploPedido]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CntdMinimaPedido]"
+                      cachedDataType="numeric"
+                      cachedName="CntdMinimaPedido"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CntdMinimaPedido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CntdMinimaPedido]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LeadTime]"
+                      cachedDataType="numeric"
+                      cachedName="LeadTime"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LeadTime]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[LeadTime]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DiasTolerancia]"
+                      cachedDataType="numeric"
+                      cachedName="DiasTolerancia"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiasTolerancia]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiasTolerancia]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[StockActual]"
+                      cachedDataType="numeric"
+                      cachedName="StockActual"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockActual]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockActual]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[InvtComprometido]"
+                      cachedDataType="numeric"
+                      cachedName="InvtComprometido"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvtComprometido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[InvtComprometido]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[InvtPedido]"
+                      cachedDataType="numeric"
+                      cachedName="InvtPedido"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvtPedido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[InvtPedido]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[GstnStockXAlmcn]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="GstnStockXAlmcn"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GstnStockXAlmcn]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[GstnStockXAlmcn]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[StockNecesario]"
+                      cachedDataType="numeric"
+                      cachedName="StockNecesario"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockNecesario]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockNecesario]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[StockMinimo]"
+                      cachedDataType="numeric"
+                      cachedName="StockMinimo"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockMinimo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockMinimo]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[StockMaximo]"
+                      cachedDataType="numeric"
+                      cachedName="StockMaximo"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockMaximo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockMaximo]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AlmcPredeterminado]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="AlmcPredeterminado"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AlmcPredeterminado]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[AlmcPredeterminado]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre_Corto]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Nombre_Corto"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Corto]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre_Corto]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CA_NIV1]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CA_NIV1"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV1]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV1]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CA_NIV2]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CA_NIV2"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV2]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV2]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CA_NIV3]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CA_NIV3"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV3]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV3]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CA_NIV4]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CA_NIV4"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV4]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV4]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CA_NIV5]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CA_NIV5"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV5]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV5]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CodigoArticulo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CodigoArticulo"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoArticulo]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_Etapa]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="U_Etapa"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Etapa]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Etapa]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_Especie]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="U_Especie"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Especie]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Especie]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_Mezcla]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="U_Mezcla"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mezcla]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Mezcla]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_UnidadBase]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="U_UnidadBase"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnidadBase]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_UnidadBase]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_Canal]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="U_Canal"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Canal]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Canal]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_Subgrupo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="U_Subgrupo"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Subgrupo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Subgrupo]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_Categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="U_Categoria"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Categoria]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Categoria]" />
+                    <inputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[U_UM2]"
+                      cachedDataType="numeric"
+                      cachedName="U_UM2"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HuevosPorCaja]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_UM2]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="20"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Codigo]"
+                      dataType="wstr"
+                      length="20"
+                      name="Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Extranjero]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre_Extranjero" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Grupo_Articulos]"
+                      dataType="wstr"
+                      length="80"
+                      name="Grupo_Articulos" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CostoPromedio]"
+                      dataType="numeric"
+                      name="CostoPromedio"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Activo]"
+                      dataType="wstr"
+                      length="4"
+                      name="Activo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GrupoUMedida]"
+                      dataType="wstr"
+                      length="25"
+                      name="GrupoUMedida" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SeCompra]"
+                      dataType="wstr"
+                      length="4"
+                      name="SeCompra" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SeVende]"
+                      dataType="wstr"
+                      length="4"
+                      name="SeVende" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CntlInventario]"
+                      dataType="wstr"
+                      length="4"
+                      name="CntlInventario" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FechaCreacion]"
+                      dataType="dbDate"
+                      name="FechaCreacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MetodoContabilizacion]"
+                      dataType="wstr"
+                      length="25"
+                      name="MetodoContabilizacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UMedidaCompra]"
+                      dataType="wstr"
+                      length="25"
+                      name="UMedidaCompra" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UMedidaVenta]"
+                      dataType="wstr"
+                      length="25"
+                      name="UMedidaVenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UMedidaInventario]"
+                      dataType="wstr"
+                      length="25"
+                      name="UMedidaInventario" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MtdPlanificacion]"
+                      dataType="wstr"
+                      length="25"
+                      name="MtdPlanificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MtdAbastecimiento]"
+                      dataType="wstr"
+                      length="25"
+                      name="MtdAbastecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IntervaloPedido]"
+                      dataType="wstr"
+                      length="20"
+                      name="IntervaloPedido" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MultiploPedido]"
+                      dataType="i4"
+                      name="MultiploPedido" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CntdMinimaPedido]"
+                      dataType="i4"
+                      name="CntdMinimaPedido" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LeadTime]"
+                      dataType="i4"
+                      name="LeadTime" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiasTolerancia]"
+                      dataType="i4"
+                      name="DiasTolerancia" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockActual]"
+                      dataType="numeric"
+                      name="StockActual"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvtComprometido]"
+                      dataType="numeric"
+                      name="InvtComprometido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[InvtPedido]"
+                      dataType="numeric"
+                      name="InvtPedido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GstnStockXAlmcn]"
+                      dataType="wstr"
+                      length="4"
+                      name="GstnStockXAlmcn" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockNecesario]"
+                      dataType="numeric"
+                      name="StockNecesario"
+                      precision="15"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockMinimo]"
+                      dataType="numeric"
+                      name="StockMinimo"
+                      precision="15"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[StockMaximo]"
+                      dataType="numeric"
+                      name="StockMaximo"
+                      precision="15"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AlmcPredeterminado]"
+                      dataType="wstr"
+                      length="25"
+                      name="AlmcPredeterminado" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre_Corto]"
+                      dataType="wstr"
+                      length="50"
+                      name="Nombre_Corto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV1]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV2]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV3]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV4]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV4" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CA_NIV5]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV5" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Subgrupo]"
+                      dataType="wstr"
+                      length="100"
+                      name="Subgrupo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Canal]"
+                      dataType="wstr"
+                      length="100"
+                      name="Canal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Categoria]"
+                      dataType="wstr"
+                      length="100"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnidadBase]"
+                      dataType="wstr"
+                      length="50"
+                      name="UnidadBase" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Color]"
+                      dataType="wstr"
+                      length="100"
+                      name="Color" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoteGallina]"
+                      dataType="wstr"
+                      length="100"
+                      name="LoteGallina" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Pelecha]"
+                      dataType="wstr"
+                      length="100"
+                      name="Pelecha" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Raza]"
+                      dataType="wstr"
+                      length="100"
+                      name="Raza" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Tamano]"
+                      dataType="wstr"
+                      length="100"
+                      name="Tamano" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Marca]"
+                      dataType="wstr"
+                      length="50"
+                      name="Marca" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Fecha_Ingreso]"
+                      dataType="dbTimeStamp"
+                      name="Fecha_Ingreso" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mezcla]"
+                      dataType="wstr"
+                      length="50"
+                      name="Mezcla" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Especie]"
+                      dataType="wstr"
+                      length="50"
+                      name="Especie" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Etapa]"
+                      dataType="wstr"
+                      length="50"
+                      name="Etapa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Agrupador]"
+                      dataType="wstr"
+                      length="100"
+                      name="Agrupador" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HuevosPorCaja]"
+                      dataType="numeric"
+                      name="HuevosPorCaja"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carga Articulos DW\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carga Articulos DW\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">DECLARE @Empresa INT = ?;
+
+SELECT
+	@Empresa AS IdEmpresa,
+	CONCAT(@Empresa,T0.Itemcode) AS [IdCodigoArticulo],
+	T0.Itemcode AS [CodigoArticulo],
+	T0.Itemname AS [Nombre],
+	CASE WHEN T0.FrgnName is NULL THEN T0.Itemname ELSE T0.FrgnName END [Nombre_Extranjero],
+	T0.Grup AS [Grupo_Articulos],
+	AvgPrice AS [CostoPromedio],
+	CAST(CASE WHEN [Active] ='Y' THEN 'Si' ELSE 'No' END AS NVARCHAR(4)) AS [Activo],
+	[UMsrGrp] AS [GrupoUMedida],
+	CAST(CASE WHEN [PrchseItem] ='Y' THEN 'Si' ELSE 'No' END AS NVARCHAR(4)) AS [SeCompra],
+	CAST(CASE WHEN [SellItem] ='Y' THEN 'Si' ELSE 'No' END AS NVARCHAR(4)) AS [SeVende],
+	CAST(CASE WHEN [InvntItem] ='Y' THEN 'Si' ELSE 'No' END AS NVARCHAR(4)) AS [CntlInventario],
+	[CreateDate] AS [FechaCreacion],
+	[GLMethod] AS [MetodoContabilizacion],
+	[BuyUnitMsr] AS [UMedidaCompra],
+	[SalUnitMsr] AS [UMedidaVenta],
+	[InvntryUom] AS [UMedidaInventario],
+	[PlaningSys] AS [MtdPlanificacion],
+	[PrcrmntMtd] AS [MtdAbastecimiento],
+	[OrdrIntrvl] AS [IntervaloPedido],
+	[OrdrMulti] AS [MultiploPedido],
+	[MinOrdrQty] AS [CntdMinimaPedido],
+	[LeadTime] AS [LeadTime],
+	[ToleranDay] AS [DiasTolerancia],
+	T0.OnHand AS [StockActual],
+	[IsCommited] AS [InvtComprometido],
+	[OnOrder] AS [InvtPedido],
+	CAST(CASE WHEN [ByWh] ='Y' THEN 'Si' ELSE 'No' END AS NVARCHAR(4)) AS [GstnStockXAlmcn],
+	[ReorderQty] AS [StockNecesario],
+	[MinLevel] AS [StockMinimo],
+	[MaxLevel] AS [StockMaximo],
+	[DfltWH] AS [AlmcPredeterminado],
+	[U_NOMBRE_CORTO] AS [Nombre_Corto],
+	[U_CLASIF_CA_NIV1] AS [CA_NIV1],
+	[U_CLASIF_CA_NIV2] AS [CA_NIV2],
+	[U_CLASIF_CA_NIV3] AS [CA_NIV3],
+	[U_CLASIF_CA_NIV4] AS [CA_NIV4],
+	[U_CLASIF_CA_NIV5] AS [CA_NIV5],
+
+	[U_Subgrupo] AS [U_Subgrupo],
+	[U_canal] AS [U_Canal],
+	[U_categoria] AS [U_Categoria],
+	[U_UnidadBase] AS [U_UnidadBase],
+	[U_Especie] AS [U_Especie],
+	[U_Mezcla] AS [U_Mezcla],
+	[U_Etapa] AS [U_Etapa],
+	[U_UM2] AS [U_UM2]
+FROM stg.OITM T0
+
+UNION ALL
+
+SELECT 
+	@Empresa AS IdEmpresa,
+	CONCAT(@Empresa,'SERVICIO') AS [IdCodigoArticulo],
+	'SERVICIO' AS [CodigoArticulo],
+	'SERVICIO' AS [Nombre],
+	'SERVICIO' AS [Nombre_Extranjero],
+	'SERVICIO' AS [Grupo_Articulos],
+	0 AS [CostoPromedio],
+	'Si' AS [Activo],
+	'' AS [GrupoUMedida],
+	'No' AS [SeCompra],
+	'Si' AS [SeVende],
+	'No' AS [CntlInventario],
+	'2017-01-01' [FechaCreacion],
+	'' AS [MetodoContabilizacion],
+	'' AS [UMedidaCompra],
+	'' AS [UMedidaVenta],
+	'' AS [UMedidaInventario],
+	'' AS [MtdPlanificacion],
+	'' AS [MtdAbastecimiento],
+	'' AS [IntervaloPedido],
+	0 AS [MultiploPedido],
+	0 AS [CntdMinimaPedido],
+	0 AS [LeadTime],
+	0 AS [DiasTolerancia],
+	0 AS [StockActual],
+	0 AS [InvtComprometido],
+	0 AS [InvtPedido],
+	'No' AS [GstnStockXAlmcn],
+	0 AS [StockNecesario],
+	0 AS [StockMinimo],
+	0 AS [StockMaximo],
+	'' AS [AlmcPredeterminado],
+	'' AS [Nombre_Corto],
+	'' AS [CA_NIV1],
+	'' AS [CA_NIV2],
+	'' AS [CA_NIV3],
+	'' AS [CA_NIV4],
+	'' AS [CA_NIV5],
+	'' AS [U_Subgrupo],
+	'' AS [U_Canal],
+	'' AS [U_Categoria],
+	'' AS [U_UnidadBase],
+	'' AS [U_Especie],
+	'' AS [U_Mezcla],
+	'' AS [U_Etapa],
+	0 AS [U_UM2]</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carga Articulos DW\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdEmpresa]"
+                      name="IdEmpresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoArticulo]"
+                      length="62"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoArticulo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoArticulo]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CodigoArticulo]"
+                      name="CodigoArticulo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="100"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre_Extranjero]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre_Extranjero]"
+                      length="100"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre_Extranjero]"
+                      name="Nombre_Extranjero"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Grupo_Articulos]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Grupo_Articulos]"
+                      length="80"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Grupo_Articulos]"
+                      name="Grupo_Articulos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CostoPromedio]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CostoPromedio]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CostoPromedio]"
+                      name="CostoPromedio"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Activo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Activo]"
+                      name="Activo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[GrupoUMedida]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GrupoUMedida]"
+                      length="80"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[GrupoUMedida]"
+                      name="GrupoUMedida"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[SeCompra]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SeCompra]"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[SeCompra]"
+                      name="SeCompra"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[SeVende]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SeVende]"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[SeVende]"
+                      name="SeVende"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CntlInventario]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CntlInventario]"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CntlInventario]"
+                      name="CntlInventario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaCreacion]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaCreacion]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[FechaCreacion]"
+                      name="FechaCreacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MetodoContabilizacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MetodoContabilizacion]"
+                      length="20"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MetodoContabilizacion]"
+                      name="MetodoContabilizacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaCompra]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UMedidaCompra]"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaCompra]"
+                      name="UMedidaCompra"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaVenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UMedidaVenta]"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaVenta]"
+                      name="UMedidaVenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaInventario]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UMedidaInventario]"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[UMedidaInventario]"
+                      name="UMedidaInventario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MtdPlanificacion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MtdPlanificacion]"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MtdPlanificacion]"
+                      name="MtdPlanificacion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MtdAbastecimiento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MtdAbastecimiento]"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MtdAbastecimiento]"
+                      name="MtdAbastecimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IntervaloPedido]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IntervaloPedido]"
+                      length="20"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[IntervaloPedido]"
+                      name="IntervaloPedido"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MultiploPedido]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MultiploPedido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[MultiploPedido]"
+                      name="MultiploPedido"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CntdMinimaPedido]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CntdMinimaPedido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CntdMinimaPedido]"
+                      name="CntdMinimaPedido"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[LeadTime]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LeadTime]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[LeadTime]"
+                      name="LeadTime"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiasTolerancia]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiasTolerancia]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiasTolerancia]"
+                      name="DiasTolerancia"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockActual]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockActual]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockActual]"
+                      name="StockActual"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[InvtComprometido]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[InvtComprometido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[InvtComprometido]"
+                      name="InvtComprometido"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[InvtPedido]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[InvtPedido]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[InvtPedido]"
+                      name="InvtPedido"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[GstnStockXAlmcn]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GstnStockXAlmcn]"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[GstnStockXAlmcn]"
+                      name="GstnStockXAlmcn"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockNecesario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockNecesario]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockNecesario]"
+                      name="StockNecesario"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockMinimo]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockMinimo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockMinimo]"
+                      name="StockMinimo"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockMaximo]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockMaximo]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[StockMaximo]"
+                      name="StockMaximo"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[AlmcPredeterminado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AlmcPredeterminado]"
+                      length="8"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[AlmcPredeterminado]"
+                      name="AlmcPredeterminado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre_Corto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre_Corto]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre_Corto]"
+                      name="Nombre_Corto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV1]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV1]"
+                      name="CA_NIV1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV2]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV2]"
+                      name="CA_NIV2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV3]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV3]"
+                      name="CA_NIV3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV4]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV4]"
+                      name="CA_NIV4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV5]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[CA_NIV5]"
+                      name="CA_NIV5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Subgrupo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Subgrupo]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Subgrupo]"
+                      name="U_Subgrupo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Canal]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Canal]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Canal]"
+                      name="U_Canal"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Categoria]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Categoria]"
+                      name="U_Categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_UnidadBase]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_UnidadBase]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_UnidadBase]"
+                      name="U_UnidadBase"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Especie]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Especie]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Especie]"
+                      name="U_Especie"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Mezcla]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Mezcla]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Mezcla]"
+                      name="U_Mezcla"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Etapa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Etapa]"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_Etapa]"
+                      name="U_Etapa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_UM2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_UM2]"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].Columns[U_UM2]"
+                      name="U_UM2"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      name="IdCodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="CodigoArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre_Extranjero]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre_Extranjero" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Grupo_Articulos]"
+                      dataType="wstr"
+                      length="80"
+                      name="Grupo_Articulos" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CostoPromedio]"
+                      dataType="numeric"
+                      name="CostoPromedio"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      dataType="wstr"
+                      length="4"
+                      name="Activo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GrupoUMedida]"
+                      dataType="wstr"
+                      length="80"
+                      name="GrupoUMedida" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SeCompra]"
+                      dataType="wstr"
+                      length="4"
+                      name="SeCompra" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[SeVende]"
+                      dataType="wstr"
+                      length="4"
+                      name="SeVende" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CntlInventario]"
+                      dataType="wstr"
+                      length="4"
+                      name="CntlInventario" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[FechaCreacion]"
+                      dataType="dbTimeStamp"
+                      name="FechaCreacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MetodoContabilizacion]"
+                      dataType="wstr"
+                      length="20"
+                      name="MetodoContabilizacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UMedidaCompra]"
+                      dataType="wstr"
+                      length="15"
+                      name="UMedidaCompra" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UMedidaVenta]"
+                      dataType="wstr"
+                      length="15"
+                      name="UMedidaVenta" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UMedidaInventario]"
+                      dataType="wstr"
+                      length="15"
+                      name="UMedidaInventario" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MtdPlanificacion]"
+                      dataType="wstr"
+                      length="15"
+                      name="MtdPlanificacion" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MtdAbastecimiento]"
+                      dataType="wstr"
+                      length="15"
+                      name="MtdAbastecimiento" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[IntervaloPedido]"
+                      dataType="wstr"
+                      length="20"
+                      name="IntervaloPedido" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[MultiploPedido]"
+                      dataType="numeric"
+                      name="MultiploPedido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CntdMinimaPedido]"
+                      dataType="numeric"
+                      name="CntdMinimaPedido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[LeadTime]"
+                      dataType="numeric"
+                      name="LeadTime"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiasTolerancia]"
+                      dataType="numeric"
+                      name="DiasTolerancia"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockActual]"
+                      dataType="numeric"
+                      name="StockActual"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[InvtComprometido]"
+                      dataType="numeric"
+                      name="InvtComprometido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[InvtPedido]"
+                      dataType="numeric"
+                      name="InvtPedido"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[GstnStockXAlmcn]"
+                      dataType="wstr"
+                      length="4"
+                      name="GstnStockXAlmcn" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockNecesario]"
+                      dataType="numeric"
+                      name="StockNecesario"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockMinimo]"
+                      dataType="numeric"
+                      name="StockMinimo"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[StockMaximo]"
+                      dataType="numeric"
+                      name="StockMaximo"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[AlmcPredeterminado]"
+                      dataType="wstr"
+                      length="8"
+                      name="AlmcPredeterminado" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre_Corto]"
+                      dataType="wstr"
+                      length="50"
+                      name="Nombre_Corto" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV1]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV1" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV2]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV2" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV3]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV3" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV4]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV4" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CA_NIV5]"
+                      dataType="wstr"
+                      length="50"
+                      name="CA_NIV5" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Subgrupo]"
+                      dataType="wstr"
+                      length="50"
+                      name="U_Subgrupo" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Canal]"
+                      dataType="wstr"
+                      length="50"
+                      name="U_Canal" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Categoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="U_Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_UnidadBase]"
+                      dataType="wstr"
+                      length="50"
+                      name="U_UnidadBase" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Especie]"
+                      dataType="wstr"
+                      length="50"
+                      name="U_Especie" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Mezcla]"
+                      dataType="wstr"
+                      length="50"
+                      name="U_Mezcla" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_Etapa]"
+                      dataType="wstr"
+                      length="50"
+                      name="U_Etapa" />
+                    <externalMetadataColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[U_UM2]"
+                      dataType="numeric"
+                      name="U_UM2"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      dataType="i4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdEmpresa]"
+                      name="IdEmpresa" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoArticulo]"
+                      dataType="wstr"
+                      length="62"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IdCodigoArticulo]"
+                      name="IdCodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoArticulo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CodigoArticulo]"
+                      name="CodigoArticulo" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre_Extranjero]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre_Extranjero]"
+                      name="Nombre_Extranjero" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Grupo_Articulos]"
+                      dataType="wstr"
+                      length="80"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Grupo_Articulos]"
+                      name="Grupo_Articulos" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CostoPromedio]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CostoPromedio]"
+                      name="CostoPromedio"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      name="Activo" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GrupoUMedida]"
+                      dataType="wstr"
+                      length="80"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GrupoUMedida]"
+                      name="GrupoUMedida" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SeCompra]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SeCompra]"
+                      name="SeCompra" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SeVende]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[SeVende]"
+                      name="SeVende" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CntlInventario]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CntlInventario]"
+                      name="CntlInventario" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaCreacion]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[FechaCreacion]"
+                      name="FechaCreacion" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MetodoContabilizacion]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MetodoContabilizacion]"
+                      name="MetodoContabilizacion" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UMedidaCompra]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UMedidaCompra]"
+                      name="UMedidaCompra" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UMedidaVenta]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UMedidaVenta]"
+                      name="UMedidaVenta" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UMedidaInventario]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UMedidaInventario]"
+                      name="UMedidaInventario" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MtdPlanificacion]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MtdPlanificacion]"
+                      name="MtdPlanificacion" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MtdAbastecimiento]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MtdAbastecimiento]"
+                      name="MtdAbastecimiento" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IntervaloPedido]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[IntervaloPedido]"
+                      name="IntervaloPedido" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MultiploPedido]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[MultiploPedido]"
+                      name="MultiploPedido"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CntdMinimaPedido]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CntdMinimaPedido]"
+                      name="CntdMinimaPedido"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LeadTime]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[LeadTime]"
+                      name="LeadTime"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiasTolerancia]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiasTolerancia]"
+                      name="DiasTolerancia"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockActual]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockActual]"
+                      name="StockActual"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[InvtComprometido]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[InvtComprometido]"
+                      name="InvtComprometido"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[InvtPedido]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[InvtPedido]"
+                      name="InvtPedido"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GstnStockXAlmcn]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[GstnStockXAlmcn]"
+                      name="GstnStockXAlmcn" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockNecesario]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockNecesario]"
+                      name="StockNecesario"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockMinimo]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockMinimo]"
+                      name="StockMinimo"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockMaximo]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[StockMaximo]"
+                      name="StockMaximo"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AlmcPredeterminado]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[AlmcPredeterminado]"
+                      name="AlmcPredeterminado" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre_Corto]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre_Corto]"
+                      name="Nombre_Corto" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV1]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV1]"
+                      name="CA_NIV1" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV2]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV2]"
+                      name="CA_NIV2" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV3]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV3]"
+                      name="CA_NIV3" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV4]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV4]"
+                      name="CA_NIV4" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV5]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CA_NIV5]"
+                      name="CA_NIV5" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Subgrupo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Subgrupo]"
+                      name="U_Subgrupo" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Canal]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Canal]"
+                      name="U_Canal" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Categoria]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Categoria]"
+                      name="U_Categoria" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_UnidadBase]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_UnidadBase]"
+                      name="U_UnidadBase" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Especie]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Especie]"
+                      name="U_Especie" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Mezcla]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Mezcla]"
+                      name="U_Mezcla" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Etapa]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_Etapa]"
+                      name="U_Etapa" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_UM2]"
+                      dataType="numeric"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[U_UM2]"
+                      name="U_UM2"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carga Articulos DW.Paths[OLE DB Source Output]"
+              endId="Package\Carga Articulos DW\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Carga Articulos DW\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia Articulos DW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4BDC5011-C1B1-45B8-94A0-ACAFD767C8C2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia Articulos DW"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="DELETE FROM DimArticulos WHERE IdEmpresa=? " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{7CD75BF2-79CD-42DE-B305-081DB934B809}"
+      DTS:From="Package\Limpia Articulos DW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃ³n"
+      DTS:To="Package\Carga Articulos DW" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Carga Articulos DW"
+          TopLeft="161.277777777778,132.277777777778" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\Limpia Articulos DW"
+          TopLeft="160.5,30.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃ³n]"
+          TopLeft="246.638888888889,72.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.777777777778"
+              Start="0,0"
+              End="0,52.277777777778">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.277777777778" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carga Articulos DW">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\Carga Articulos DW\OLE DB Source"
+          TopLeft="91,23" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Carga Articulos DW\OLE DB Destination"
+          TopLeft="168,133" />
+        <EdgeLayout
+          Id="Package\Carga Articulos DW.Paths[OLE DB Source Output]"
+          TopLeft="166,65">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.5,68"
+              Start="0,0"
+              End="87.5,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30"
+                    Point2="0,34"
+                    Point3="4,34" />
+                  <mssgle:LineSegment
+                    End="83.5,34" />
+                  <mssgle:CubicBezierSegment
+                    Point1="83.5,34"
+                    Point2="87.5,34"
+                    Point3="87.5,38" />
+                  <mssgle:LineSegment
+                    End="87.5,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Articulos DW\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carga Articulos DW\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

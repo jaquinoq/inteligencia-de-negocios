@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="192.168.26.34.sysCA"
+  DTS:DTSID="{18EE193B-A85D-4CF1-BA97-CB724061438B}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=192.168.26.34;User ID=bi;Initial Catalog=sysCA;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-{18EE193B-A85D-4CF1-BA97-CB724061438B}192.168.26.34.sysCA;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAokFRXZaJe0m4JeEY29XqtgAAAAACAAAAAAAQZgAAAAEAACAAAABhqMMG9ciupSkfmBnEWxjrJxGmKY2erC2mc4Z5jZi19QAAAAAOgAAAAAIAACAAAAB5afGkir5l/YNVlmkY8FPBrBW5PSaZBb0ZNM3SEYcfgoAAAACy2iYDMkibi3sZjTExiIpQqLhLrE0Gfw0kj3VGG2zgSK4NYodBS+JUQnsq/PcWRGABBNK2BXVObFWFv1gHUA+iZ5AmSIJdYv7MsPg6ZYsudieHOzFkzFAH+TM8ikOFPuBwwN3vdE77nJKxl3II1M5CtR4LCwMPK1dmguWj0paMNEAAAABjcnFf9KLMRp12mWDqWpDg9zXYg2CLYVIoJ+HZCZfE2DSgAEL1yXRraXol5RJbXhi3GvTHhDyvvXRq2oNuuAuC</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

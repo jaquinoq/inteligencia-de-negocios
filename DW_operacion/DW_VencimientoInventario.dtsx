@@ -1,0 +1,904 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{19201A17-45C4-4F50-AB02-005FDF83C13D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_VencimientoInventario"
+  DTS:PackageType="5"
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{4E96BB97-54CC-4E7E-82A9-CED9F391BACA}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW Carga Vencimiento Inventario"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{26C9338C-00F4-46B1-A31B-4E69F8E2C697}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Carga Vencimiento Inventario"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DW carga vencimiento inventario"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactVencimientoInventario]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[Almacen]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Almacen"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[Almacen]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[FechaIngreso]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaIngreso"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[FechaExpira]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaExpira"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[FechaExpira]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[DiasExpira]"
+                      cachedDataType="i4"
+                      cachedName="DiasExpira"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[DiasExpira]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[empresa]"
+                      cachedDataType="i4"
+                      cachedName="empresa"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[empresa]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[empresa]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[rango]"
+                      cachedDataType="i4"
+                      cachedName="rango"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[rango]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[rango]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[RangoName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="36"
+                      cachedName="RangoName"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[RangoName]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[RangoName]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[ItemDisplay]"
+                      cachedDataType="wstr"
+                      cachedLength="145"
+                      cachedName="ItemDisplay"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemDisplay]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[ItemDisplay]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[CantidadKg]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadKg"
+                      cachedPrecision="16"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadKg]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadKg]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[CantidadUnidades]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadUnidades"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadUnidades]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadUnidades]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[CantidadOri]"
+                      cachedDataType="numeric"
+                      cachedName="CantidadOri"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadOri]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadOri]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[UoMOri]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="UoMOri"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[UoMOri]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[UoMOri]" />
+                    <inputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].Columns[valor]"
+                      cachedDataType="numeric"
+                      cachedName="valor"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[valor]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[valor]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="62"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[empresa]"
+                      dataType="i4"
+                      name="empresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[rango]"
+                      dataType="i4"
+                      name="rango" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[RangoName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="33"
+                      name="RangoName" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemDisplay]"
+                      dataType="wstr"
+                      length="145"
+                      name="ItemDisplay" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadKg]"
+                      dataType="numeric"
+                      name="CantidadKg"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadUnidades]"
+                      dataType="numeric"
+                      name="CantidadUnidades"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadOri]"
+                      dataType="numeric"
+                      name="CantidadOri"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[UoMOri]"
+                      dataType="wstr"
+                      length="100"
+                      name="UoMOri" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB].ExternalColumns[valor]"
+                      dataType="numeric"
+                      name="valor"
+                      precision="38"
+                      scale="11" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario)"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (Vencimiento inventario)"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+empresa,
+rango,
+case rango 
+when 1 then 'Próximo a vencer'
+when 2 then 'Expirados menor o igual a 30 días'
+when 3 then 'Expirados más de 30 días'
+end RangoName,
+concat(?,itemcode)ItemCode,
+concat(Itemname,' (Lote: ',lote,')')ItemDisplay,
+Almacen,
+FechaIngreso,
+FechaExpira,
+DiasExpira,
+case 
+	when InvntryUom != 'Unidad' then stg.fnConvertirUoM(InvntryUom, 'Kg', Cantidad) 
+	else 0
+end CantidadKg,
+case 
+	when InvntryUom = 'Unidad' then Cantidad
+	else 0
+end CantidadUnidades,
+Cantidad CantidadOri,
+InvntryUom UoMOri,
+valor
+from stg.VencimientoInventario</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="4000"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      length="100"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      length="8000"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      length="8000"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[empresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[empresa]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[empresa]"
+                      name="empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[rango]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[rango]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[rango]"
+                      name="rango"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[RangoName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[RangoName]"
+                      length="36"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[RangoName]"
+                      name="RangoName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[ItemDisplay]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemDisplay]"
+                      length="145"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[ItemDisplay]"
+                      name="ItemDisplay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadKg]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadKg]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadKg]"
+                      name="CantidadKg"
+                      precision="16"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadUnidades]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadUnidades]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadUnidades]"
+                      name="CantidadUnidades"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadOri]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadOri]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[CantidadOri]"
+                      name="CantidadOri"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[UoMOri]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[UoMOri]"
+                      length="100"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[UoMOri]"
+                      name="UoMOri"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[valor]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[valor]"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].Columns[valor]"
+                      name="valor"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="4000"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[empresa]"
+                      dataType="i4"
+                      name="empresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[rango]"
+                      dataType="i4"
+                      name="rango" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[RangoName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="33"
+                      name="RangoName" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[ItemDisplay]"
+                      dataType="wstr"
+                      length="145"
+                      name="ItemDisplay" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadKg]"
+                      dataType="numeric"
+                      name="CantidadKg"
+                      precision="16"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadUnidades]"
+                      dataType="numeric"
+                      name="CantidadUnidades"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[CantidadOri]"
+                      dataType="numeric"
+                      name="CantidadOri"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[UoMOri]"
+                      dataType="wstr"
+                      length="100"
+                      name="UoMOri" />
+                    <externalMetadataColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB].ExternalColumns[valor]"
+                      dataType="numeric"
+                      name="valor"
+                      precision="38"
+                      scale="11" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[empresa]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[empresa]"
+                      name="empresa" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[rango]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[rango]"
+                      name="rango" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[RangoName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="33"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[RangoName]"
+                      name="RangoName" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ItemDisplay]"
+                      dataType="wstr"
+                      length="145"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ItemDisplay]"
+                      name="ItemDisplay" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[CantidadKg]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[CantidadKg]"
+                      name="CantidadKg"
+                      precision="16"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[CantidadUnidades]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[CantidadUnidades]"
+                      name="CantidadUnidades"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[CantidadOri]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[CantidadOri]"
+                      name="CantidadOri"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[UoMOri]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[UoMOri]"
+                      name="UoMOri" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[valor]"
+                      dataType="numeric"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[valor]"
+                      name="valor"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW Carga Vencimiento Inventario.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario).Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW limpia Vencimiento Inventarios"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{68D413D5-7457-4E89-94D4-AF67BEE59D2C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW limpia Vencimiento Inventarios"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="Truncate table FactVencimientoInventario;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{0A5CE064-1754-4308-A95E-13901F462141}"
+      DTS:From="Package\DW limpia Vencimiento Inventarios"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\DW Carga Vencimiento Inventario" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="239,42"
+          Id="Package\DW Carga Vencimiento Inventario"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="244,42"
+          Id="Package\DW limpia Vencimiento Inventarios"
+          TopLeft="176.5,46.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="298.5,88.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-27.5,74"
+              Start="0,0"
+              End="-27.5,66.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33"
+                    Point2="0,37"
+                    Point3="-4,37" />
+                  <mssgle:LineSegment
+                    End="-23.5,37" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-23.5,37"
+                    Point2="-27.5,37"
+                    Point3="-27.5,41" />
+                  <mssgle:LineSegment
+                    End="-27.5,66.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW Carga Vencimiento Inventario">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="283,42"
+          Id="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario)"
+          TopLeft="119.5,45.5" />
+        <NodeLayout
+          Size="235,42"
+          Id="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario"
+          TopLeft="71.5,160.5" />
+        <EdgeLayout
+          Id="Package\DW Carga Vencimiento Inventario.Paths[Salida de origen de OLE DB]"
+          TopLeft="261,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-72,73"
+              Start="0,0"
+              End="-72,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-68,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-68,36.5"
+                    Point2="-72,36.5"
+                    Point3="-72,40.5" />
+                  <mssgle:LineSegment
+                    End="-72,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga Vencimiento Inventario\DW carga vencimiento inventario">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW Carga Vencimiento Inventario\Origen de OLE DB (Vencimiento inventario)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

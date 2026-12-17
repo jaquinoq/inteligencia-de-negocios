@@ -1,0 +1,550 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/10/2022 1:50:04 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{33F62FBC-7398-4CED-B9C9-6CA8D40C6AEF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{1E77C782-00A1-4EA2-98B5-6EFD2F67A17C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\FIX de nombres distintos"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{3055A429-6A80-4DD0-9F9C-B3F9D9C49A21}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FIX de nombres distintos"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="UPDATE DimVendedoresCA SET NOMBREVENDEDOR = 'VÃƒÂ­ctor Marroquin'&#xA;WHERE IdCodigoVendedor='1032'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Genera y Carga DimVendedoresCA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{A867195E-E3D3-4971-A841-75E19AED5952}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Genera y Carga DimVendedoresCA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga DimVendedoresCA"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[DimVendedoresCA]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].Columns[IdCodigoVendedor]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="IdCodigoVendedor"
+                      externalMetadataColumnId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoVendedor]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].Columns[CodigoVendedor]"
+                      cachedDataType="i4"
+                      cachedName="CodigoVendedor"
+                      externalMetadataColumnId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoVendedor]"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[CodigoVendedor]" />
+                    <inputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].Columns[NombreVendedor]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NombreVendedor"
+                      externalMetadataColumnId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreVendedor]"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[NombreVendedor]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="15"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodigoVendedor]"
+                      dataType="i4"
+                      name="CodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreVendedor]"
+                      dataType="wstr"
+                      length="100"
+                      name="NombreVendedor" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Genera DimVendedoresCA"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+	* 
+
+FROM 
+	DIMVENDEDORES 
+
+UNION ALL
+
+SELECT 
+	
+	CONCAT(99,RIGHT(CONCAT('000',IDSUCURSAL),3))IdCodigoVendedorCA
+	,IdSucursal
+	,Sucursal
+FROM 
+	DimSucursales</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  connectionManagerRefId="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      length="15"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[CodigoVendedor]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoVendedor]"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[CodigoVendedor]"
+                      name="CodigoVendedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[NombreVendedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreVendedor]"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].Columns[NombreVendedor]"
+                      name="NombreVendedor"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].ExternalColumns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="15"
+                      name="IdCodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].ExternalColumns[CodigoVendedor]"
+                      dataType="i4"
+                      name="CodigoVendedor" />
+                    <externalMetadataColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB].ExternalColumns[NombreVendedor]"
+                      dataType="wstr"
+                      length="100"
+                      name="NombreVendedor" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[IdCodigoVendedor]"
+                      name="IdCodigoVendedor" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[CodigoVendedor]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[CodigoVendedor]"
+                      name="CodigoVendedor" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[NombreVendedor]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[NombreVendedor]"
+                      name="NombreVendedor" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Genera y Carga DimVendedoresCA.Paths[Salida de origen de OLE DB]"
+              endId="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia DimVendedoresCA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{5FD7E691-782E-4AA1-8038-4FD3AE123821}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia DimVendedoresCA"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE DIMVENDEDORESCA" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B3DD85C2-E036-496A-B975-35BC777C4FF9}"
+      DTS:From="Package\Limpia DimVendedoresCA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Genera y Carga DimVendedoresCA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{45403FC9-95E5-40F5-A34B-C0BC00A73914}"
+      DTS:From="Package\Genera y Carga DimVendedoresCA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\FIX de nombres distintos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="242,42"
+          Id="Package\Genera y Carga DimVendedoresCA"
+          TopLeft="95.5,125.5" />
+        <NodeLayout
+          Size="200,42"
+          Id="Package\Limpia DimVendedoresCA"
+          TopLeft="58.5,47.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="158.5,89.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="58,36"
+              Start="0,0"
+              End="58,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14"
+                    Point2="0,18"
+                    Point3="4,18" />
+                  <mssgle:LineSegment
+                    End="54,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="54,18"
+                    Point2="58,18"
+                    Point3="58,22" />
+                  <mssgle:LineSegment
+                    End="58,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196,42"
+          Id="Package\FIX de nombres distintos"
+          TopLeft="134.5,217.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="216.5,167.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="16,50"
+              Start="0,0"
+              End="16,42.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21"
+                    Point2="0,25"
+                    Point3="4,25" />
+                  <mssgle:LineSegment
+                    End="12,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12,25"
+                    Point2="16,25"
+                    Point3="16,29" />
+                  <mssgle:LineSegment
+                    End="16,42.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Genera y Carga DimVendedoresCA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="203,42"
+          Id="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA"
+          TopLeft="91.5,54.5" />
+        <NodeLayout
+          Size="196,42"
+          Id="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA"
+          TopLeft="91.5,161.5" />
+        <EdgeLayout
+          Id="Package\Genera y Carga DimVendedoresCA.Paths[Salida de origen de OLE DB]"
+          TopLeft="191.25,96.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,65"
+              Start="0,0"
+              End="0,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga DimVendedoresCA\Carga DimVendedoresCA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Genera y Carga DimVendedoresCA\Genera DimVendedoresCA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

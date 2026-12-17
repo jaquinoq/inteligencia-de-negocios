@@ -1,0 +1,1491 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/29/2022 7:34:50 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{A3FA4415-FAAA-414C-A14F-D697FB876106}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_KPIComprasPlanNegociacion"
+  DTS:PackageType="5"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{C2D9FCDD-3F3D-46D5-937E-72BD92D326E6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{6B645824-158E-40A1-A4BE-57960514BE46}"
+      DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\noe.puac\OneDrive - Central Agricola\Documentos\CargasInteligenciaNegocios\KPIs SH\Compras - Plan de Negociaciones 2022.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Lee y carga XLS PlanNegociacion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{25AE69AF-0EBD-44F5-941D-8EA423E42C73}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Lee y carga XLS PlanNegociacion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Carga XSL PlanNegociacion"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[ComprasPlanNegociacion]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Centro de Trabajo]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Centro de Trabajo"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroTrabajo]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Centro de Trabajo]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Analista Responsable]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Analista Responsable"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Analista]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Analista Responsable]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Tipo]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Tipo"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Tipo]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[CÃƒÂ³digo ArtÃƒÂ­culo]"
+                      cachedDataType="r8"
+                      cachedName="CÃƒÂ³digo ArtÃƒÂ­culo"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodArticulo]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[CÃƒÂ³digo ArtÃƒÂ­culo]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Nombre Evento]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nombre Evento"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreEvento]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Nombre Evento]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Nombre Producto/Servicio]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nombre Producto/Servicio"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Articulo]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Nombre Producto/Servicio]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[CategorÃƒÂ­a]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CategorÃƒÂ­a"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Categoria]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[CategorÃƒÂ­a]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[SubcategorÃƒÂ­a]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SubcategorÃƒÂ­a"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Subcategoria]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[SubcategorÃƒÂ­a]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[No# Correlativo]"
+                      cachedDataType="r8"
+                      cachedName="No# Correlativo"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[id]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[No# Correlativo]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Tipo De Proceso]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Tipo De Proceso"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoProceso]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Tipo De Proceso]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]"
+                      cachedDataType="r8"
+                      cachedName="AÃƒÂ±o Cierre NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[AnioNegociacion]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Monto a negociar por evento (Q)  (ANTERIOR)]"
+                      cachedDataType="cy"
+                      cachedName="Monto a negociar por evento (Q)  (ANTERIOR)"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoAnterior]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Monto a negociar por evento (Q)  (ANTERIOR)]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[PROVEEDOR ANTERIOR]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PROVEEDOR ANTERIOR"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorAnterior]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PROVEEDOR ANTERIOR]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[PRECIO UNITARIO ANTERIOR]"
+                      cachedDataType="cy"
+                      cachedName="PRECIO UNITARIO ANTERIOR"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniAnterior]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PRECIO UNITARIO ANTERIOR]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Cantidad a Negociar ]"
+                      cachedDataType="r8"
+                      cachedName="Cantidad a Negociar "
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Cantidad a Negociar ]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]"
+                      cachedDataType="date"
+                      cachedName="Fecha Inicio  Proceso NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioNegocia]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Fecha Fin  Proceso NegociaciÃƒÂ³n]"
+                      cachedDataType="date"
+                      cachedName="Fecha Fin  Proceso NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinNegocia]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin  Proceso NegociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Precio Proyectado ]"
+                      cachedDataType="r8"
+                      cachedName="Precio Proyectado "
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniProyectado]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Precio Proyectado ]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Beneficio Proyectado (Q) ]"
+                      cachedDataType="cy"
+                      cachedName="Beneficio Proyectado (Q) "
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoProyectado]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Beneficio Proyectado (Q) ]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Etapa Proceso NegociaciÃƒÂ³n]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Etapa Proceso NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[EstadoNegociacion]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Etapa Proceso NegociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]"
+                      cachedDataType="date"
+                      cachedName="Fecha Inicio Real  Proceso NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioRealNegociacion]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]"
+                      cachedDataType="date"
+                      cachedName="Fecha Fin Real Proceso NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinRealNegociacion]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Fecha inicio de negociaciÃƒÂ³n]"
+                      cachedDataType="date"
+                      cachedName="Fecha inicio de negociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioReal]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha inicio de negociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Fecha fin vigencia NegociaciÃƒÂ³n]"
+                      cachedDataType="date"
+                      cachedName="Fecha fin vigencia NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha fin vigencia NegociaciÃƒÂ³n]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Diferencia precio unitario anterior-actual]"
+                      cachedDataType="cy"
+                      cachedName="Diferencia precio unitario anterior-actual"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[DifPrecioUni]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Diferencia precio unitario anterior-actual]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Monto adjudicado Real con IMPUESTO (Q)]"
+                      cachedDataType="cy"
+                      cachedName="Monto adjudicado Real con IMPUESTO (Q)"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoReal]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Monto adjudicado Real con IMPUESTO (Q)]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[PROVEEDOR NEGOCIADO]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="PROVEEDOR NEGOCIADO"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorNuevo]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PROVEEDOR NEGOCIADO]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[PRECIO UNITARIO NEGOCIADO]"
+                      cachedDataType="cy"
+                      cachedName="PRECIO UNITARIO NEGOCIADO"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniReal]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PRECIO UNITARIO NEGOCIADO]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Cantidad Comprada Real 6 meses]"
+                      cachedDataType="r8"
+                      cachedName="Cantidad Comprada Real 6 meses"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadReal]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Cantidad Comprada Real 6 meses]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Beneficio Real  con IMPUESTO (Q)]"
+                      cachedDataType="cy"
+                      cachedName="Beneficio Real  con IMPUESTO (Q)"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[BeneficioReal]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Beneficio Real  con IMPUESTO (Q)]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Vigencia Meses NegociaciÃƒÂ³n Proyectado"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaMesesNegocia]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]" />
+                    <inputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].Columns[Vigencia Meses NegociaciÃƒÂ³n]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Vigencia Meses NegociaciÃƒÂ³n"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaReal]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="200"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CentroTrabajo]"
+                      dataType="wstr"
+                      length="100"
+                      name="CentroTrabajo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Analista]"
+                      dataType="wstr"
+                      length="30"
+                      name="Analista" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Tipo]"
+                      dataType="wstr"
+                      length="20"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CodArticulo]"
+                      dataType="wstr"
+                      length="30"
+                      name="CodArticulo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[NombreEvento]"
+                      dataType="wstr"
+                      length="50"
+                      name="NombreEvento" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Articulo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Articulo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Categoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Subcategoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="Subcategoria" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[id]"
+                      dataType="i4"
+                      name="id" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[TipoProceso]"
+                      dataType="wstr"
+                      length="20"
+                      name="TipoProceso" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[AnioNegociacion]"
+                      dataType="i4"
+                      name="AnioNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoAnterior]"
+                      dataType="numeric"
+                      name="MontoAnterior"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorAnterior]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProveedorAnterior" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniAnterior]"
+                      dataType="numeric"
+                      name="PrecioUniAnterior"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="i4"
+                      name="Cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioNegocia]"
+                      dataType="dbDate"
+                      name="FechaInicioNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinNegocia]"
+                      dataType="dbDate"
+                      name="FechaFinNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaMesesNegocia]"
+                      dataType="i4"
+                      name="VigenciaMesesNegocia" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniProyectado]"
+                      dataType="numeric"
+                      name="PrecioUniProyectado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoProyectado]"
+                      dataType="numeric"
+                      name="MontoProyectado"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[EstadoNegociacion]"
+                      dataType="wstr"
+                      length="50"
+                      name="EstadoNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioRealNegociacion]"
+                      dataType="dbDate"
+                      name="FechaInicioRealNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinRealNegociacion]"
+                      dataType="dbDate"
+                      name="FechaFinRealNegociacion" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaInicioReal]"
+                      dataType="dbDate"
+                      name="FechaInicioReal" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaFinReal]"
+                      dataType="dbDate"
+                      name="FechaFinReal" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[VigenciaReal]"
+                      dataType="i4"
+                      name="VigenciaReal" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[DifPrecioUni]"
+                      dataType="numeric"
+                      name="DifPrecioUni"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[MontoReal]"
+                      dataType="numeric"
+                      name="MontoReal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[ProveedorNuevo]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProveedorNuevo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[PrecioUniReal]"
+                      dataType="numeric"
+                      name="PrecioUniReal"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[CantidadReal]"
+                      dataType="i4"
+                      name="CantidadReal" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB].ExternalColumns[BeneficioReal]"
+                      dataType="numeric"
+                      name="BeneficioReal"
+                      precision="19"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Origen de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Origen de Excel"
+              name="Lee XLS PlanNegociacion"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">Negociaciones$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="La asignaciÃƒÂ³n de parÃƒÂ¡metros del comando SQL a variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 1]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel]"
+                  name="Salida de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Centro de Trabajo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Centro de Trabajo]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Centro de Trabajo]"
+                      name="Centro de Trabajo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Analista Responsable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Analista Responsable]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Analista Responsable]"
+                      name="Analista Responsable"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Tipo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Tipo]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Tipo]"
+                      name="Tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[CÃƒÂ³digo ArtÃƒÂ­culo]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[CÃƒÂ³digo ArtÃƒÂ­culo]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[CÃƒÂ³digo ArtÃƒÂ­culo]"
+                      name="CÃƒÂ³digo ArtÃƒÂ­culo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Nombre Evento]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Nombre Evento]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Nombre Evento]"
+                      name="Nombre Evento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Nombre Producto/Servicio]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Nombre Producto/Servicio]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Nombre Producto/Servicio]"
+                      name="Nombre Producto/Servicio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[CategorÃƒÂ­a]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[CategorÃƒÂ­a]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[CategorÃƒÂ­a]"
+                      name="CategorÃƒÂ­a"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[SubcategorÃƒÂ­a]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[SubcategorÃƒÂ­a]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[SubcategorÃƒÂ­a]"
+                      name="SubcategorÃƒÂ­a"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[No# Correlativo]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[No# Correlativo]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[No# Correlativo]"
+                      name="No# Correlativo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Tipo De Proceso]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Tipo De Proceso]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Tipo De Proceso]"
+                      name="Tipo De Proceso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]"
+                      name="AÃƒÂ±o Cierre NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Monto a negociar por evento (Q)  (ANTERIOR)]"
+                      dataType="cy"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Monto a negociar por evento (Q)  (ANTERIOR)]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Monto a negociar por evento (Q)  (ANTERIOR)]"
+                      name="Monto a negociar por evento (Q)  (ANTERIOR)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PROVEEDOR ANTERIOR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PROVEEDOR ANTERIOR]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PROVEEDOR ANTERIOR]"
+                      name="PROVEEDOR ANTERIOR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PRECIO UNITARIO ANTERIOR]"
+                      dataType="cy"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PRECIO UNITARIO ANTERIOR]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PRECIO UNITARIO ANTERIOR]"
+                      name="PRECIO UNITARIO ANTERIOR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Cantidad a Negociar ]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Cantidad a Negociar ]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Cantidad a Negociar ]"
+                      name="Cantidad a Negociar "
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin NegociaciÃƒÂ³n Vigente]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin NegociaciÃƒÂ³n Vigente]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin NegociaciÃƒÂ³n Vigente]"
+                      name="Fecha Fin NegociaciÃƒÂ³n Vigente"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Inicio  Proceso NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin  Proceso NegociaciÃƒÂ³n]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin  Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Fin  Proceso NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Vigencia Meses NegociaciÃƒÂ³n]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n]"
+                      name="Vigencia Meses NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Precio Proyectado ]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Precio Proyectado ]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Precio Proyectado ]"
+                      name="Precio Proyectado "
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Beneficio Proyectado (Q) ]"
+                      dataType="cy"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Beneficio Proyectado (Q) ]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Beneficio Proyectado (Q) ]"
+                      name="Beneficio Proyectado (Q) "
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Etapa Proceso NegociaciÃƒÂ³n]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Etapa Proceso NegociaciÃƒÂ³n]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Etapa Proceso NegociaciÃƒÂ³n]"
+                      name="Etapa Proceso NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Inicio Real  Proceso NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Fin Real Proceso NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha inicio de negociaciÃƒÂ³n]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha inicio de negociaciÃƒÂ³n]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha inicio de negociaciÃƒÂ³n]"
+                      name="Fecha inicio de negociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha fin vigencia NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha fin vigencia NegociaciÃƒÂ³n]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Fecha fin vigencia NegociaciÃƒÂ³n]"
+                      name="Fecha fin vigencia NegociaciÃƒÂ³n"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Diferencia precio unitario anterior-actual]"
+                      dataType="cy"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Diferencia precio unitario anterior-actual]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Diferencia precio unitario anterior-actual]"
+                      name="Diferencia precio unitario anterior-actual"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[% logrado por precio]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[% logrado por precio]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[% logrado por precio]"
+                      name="% logrado por precio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Monto adjudicado Real con IMPUESTO (Q)]"
+                      dataType="cy"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Monto adjudicado Real con IMPUESTO (Q)]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Monto adjudicado Real con IMPUESTO (Q)]"
+                      name="Monto adjudicado Real con IMPUESTO (Q)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PROVEEDOR NEGOCIADO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PROVEEDOR NEGOCIADO]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PROVEEDOR NEGOCIADO]"
+                      name="PROVEEDOR NEGOCIADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PRECIO UNITARIO NEGOCIADO]"
+                      dataType="cy"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PRECIO UNITARIO NEGOCIADO]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[PRECIO UNITARIO NEGOCIADO]"
+                      name="PRECIO UNITARIO NEGOCIADO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Cantidad Comprada Real 6 meses]"
+                      dataType="r8"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Cantidad Comprada Real 6 meses]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Cantidad Comprada Real 6 meses]"
+                      name="Cantidad Comprada Real 6 meses"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Beneficio Real  con IMPUESTO (Q)]"
+                      dataType="cy"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Beneficio Real  con IMPUESTO (Q)]"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Beneficio Real  con IMPUESTO (Q)]"
+                      name="Beneficio Real  con IMPUESTO (Q)"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[F37]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[F37]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[F37]"
+                      name="F37"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]"
+                      name="Vigencia Meses NegociaciÃƒÂ³n Proyectado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[F36]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[F36]"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].Columns[F36]"
+                      name="F36"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Centro de Trabajo]"
+                      dataType="wstr"
+                      length="255"
+                      name="Centro de Trabajo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Analista Responsable]"
+                      dataType="wstr"
+                      length="255"
+                      name="Analista Responsable" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Tipo]"
+                      dataType="wstr"
+                      length="255"
+                      name="Tipo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[CÃƒÂ³digo ArtÃƒÂ­culo]"
+                      dataType="r8"
+                      name="CÃƒÂ³digo ArtÃƒÂ­culo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Nombre Evento]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nombre Evento" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Nombre Producto/Servicio]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nombre Producto/Servicio" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[CategorÃƒÂ­a]"
+                      dataType="wstr"
+                      length="255"
+                      name="CategorÃƒÂ­a" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[SubcategorÃƒÂ­a]"
+                      dataType="wstr"
+                      length="255"
+                      name="SubcategorÃƒÂ­a" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[No# Correlativo]"
+                      dataType="r8"
+                      name="No# Correlativo" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Tipo De Proceso]"
+                      dataType="wstr"
+                      length="255"
+                      name="Tipo De Proceso" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]"
+                      dataType="r8"
+                      name="AÃƒÂ±o Cierre NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Monto a negociar por evento (Q)  (ANTERIOR)]"
+                      dataType="cy"
+                      name="Monto a negociar por evento (Q)  (ANTERIOR)" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PROVEEDOR ANTERIOR]"
+                      dataType="wstr"
+                      length="255"
+                      name="PROVEEDOR ANTERIOR" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PRECIO UNITARIO ANTERIOR]"
+                      dataType="cy"
+                      name="PRECIO UNITARIO ANTERIOR" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Cantidad a Negociar ]"
+                      dataType="r8"
+                      name="Cantidad a Negociar " />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin NegociaciÃƒÂ³n Vigente]"
+                      dataType="wstr"
+                      length="255"
+                      name="Fecha Fin NegociaciÃƒÂ³n Vigente" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      name="Fecha Inicio  Proceso NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      name="Fecha Fin  Proceso NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Vigencia Meses NegociaciÃƒÂ³n]"
+                      dataType="r8"
+                      name="Vigencia Meses NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Precio Proyectado ]"
+                      dataType="r8"
+                      name="Precio Proyectado " />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Beneficio Proyectado (Q) ]"
+                      dataType="cy"
+                      name="Beneficio Proyectado (Q) " />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Etapa Proceso NegociaciÃƒÂ³n]"
+                      dataType="wstr"
+                      length="255"
+                      name="Etapa Proceso NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      name="Fecha Inicio Real  Proceso NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      name="Fecha Fin Real Proceso NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha inicio de negociaciÃƒÂ³n]"
+                      dataType="date"
+                      name="Fecha inicio de negociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Fecha fin vigencia NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      name="Fecha fin vigencia NegociaciÃƒÂ³n" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Diferencia precio unitario anterior-actual]"
+                      dataType="cy"
+                      name="Diferencia precio unitario anterior-actual" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[% logrado por precio]"
+                      dataType="r8"
+                      name="% logrado por precio" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Monto adjudicado Real con IMPUESTO (Q)]"
+                      dataType="cy"
+                      name="Monto adjudicado Real con IMPUESTO (Q)" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PROVEEDOR NEGOCIADO]"
+                      dataType="wstr"
+                      length="255"
+                      name="PROVEEDOR NEGOCIADO" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[PRECIO UNITARIO NEGOCIADO]"
+                      dataType="cy"
+                      name="PRECIO UNITARIO NEGOCIADO" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Cantidad Comprada Real 6 meses]"
+                      dataType="r8"
+                      name="Cantidad Comprada Real 6 meses" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Beneficio Real  con IMPUESTO (Q)]"
+                      dataType="cy"
+                      name="Beneficio Real  con IMPUESTO (Q)" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[F37]"
+                      dataType="wstr"
+                      length="255"
+                      name="F37" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]"
+                      dataType="wstr"
+                      length="255"
+                      name="Vigencia Meses NegociaciÃƒÂ³n Proyectado" />
+                    <externalMetadataColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel].ExternalColumns[F36]"
+                      dataType="wstr"
+                      length="255"
+                      name="F36" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de Excel">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Centro de Trabajo]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Centro de Trabajo]"
+                      name="Centro de Trabajo" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Analista Responsable]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Analista Responsable]"
+                      name="Analista Responsable" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Tipo]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Tipo]"
+                      name="Tipo" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[CÃƒÂ³digo ArtÃƒÂ­culo]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[CÃƒÂ³digo ArtÃƒÂ­culo]"
+                      name="CÃƒÂ³digo ArtÃƒÂ­culo" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Nombre Evento]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Nombre Evento]"
+                      name="Nombre Evento" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Nombre Producto/Servicio]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Nombre Producto/Servicio]"
+                      name="Nombre Producto/Servicio" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[CategorÃƒÂ­a]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[CategorÃƒÂ­a]"
+                      name="CategorÃƒÂ­a" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[SubcategorÃƒÂ­a]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[SubcategorÃƒÂ­a]"
+                      name="SubcategorÃƒÂ­a" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[No# Correlativo]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[No# Correlativo]"
+                      name="No# Correlativo" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Tipo De Proceso]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Tipo De Proceso]"
+                      name="Tipo De Proceso" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[AÃƒÂ±o Cierre NegociaciÃƒÂ³n]"
+                      name="AÃƒÂ±o Cierre NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Monto a negociar por evento (Q)  (ANTERIOR)]"
+                      dataType="cy"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Monto a negociar por evento (Q)  (ANTERIOR)]"
+                      name="Monto a negociar por evento (Q)  (ANTERIOR)" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PROVEEDOR ANTERIOR]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PROVEEDOR ANTERIOR]"
+                      name="PROVEEDOR ANTERIOR" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PRECIO UNITARIO ANTERIOR]"
+                      dataType="cy"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PRECIO UNITARIO ANTERIOR]"
+                      name="PRECIO UNITARIO ANTERIOR" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Cantidad a Negociar ]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Cantidad a Negociar ]"
+                      name="Cantidad a Negociar " />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin NegociaciÃƒÂ³n Vigente]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin NegociaciÃƒÂ³n Vigente]"
+                      name="Fecha Fin NegociaciÃƒÂ³n Vigente" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Inicio  Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Inicio  Proceso NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin  Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Fin  Proceso NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n Proyectado]"
+                      name="Vigencia Meses NegociaciÃƒÂ³n Proyectado" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Vigencia Meses NegociaciÃƒÂ³n]"
+                      name="Vigencia Meses NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Precio Proyectado ]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Precio Proyectado ]"
+                      name="Precio Proyectado " />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Beneficio Proyectado (Q) ]"
+                      dataType="cy"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Beneficio Proyectado (Q) ]"
+                      name="Beneficio Proyectado (Q) " />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Etapa Proceso NegociaciÃƒÂ³n]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Etapa Proceso NegociaciÃƒÂ³n]"
+                      name="Etapa Proceso NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Inicio Real  Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Inicio Real  Proceso NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha Fin Real Proceso NegociaciÃƒÂ³n]"
+                      name="Fecha Fin Real Proceso NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha inicio de negociaciÃƒÂ³n]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha inicio de negociaciÃƒÂ³n]"
+                      name="Fecha inicio de negociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha fin vigencia NegociaciÃƒÂ³n]"
+                      dataType="date"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Fecha fin vigencia NegociaciÃƒÂ³n]"
+                      name="Fecha fin vigencia NegociaciÃƒÂ³n" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Diferencia precio unitario anterior-actual]"
+                      dataType="cy"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Diferencia precio unitario anterior-actual]"
+                      name="Diferencia precio unitario anterior-actual" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[% logrado por precio]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[% logrado por precio]"
+                      name="% logrado por precio" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Monto adjudicado Real con IMPUESTO (Q)]"
+                      dataType="cy"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Monto adjudicado Real con IMPUESTO (Q)]"
+                      name="Monto adjudicado Real con IMPUESTO (Q)" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PROVEEDOR NEGOCIADO]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PROVEEDOR NEGOCIADO]"
+                      name="PROVEEDOR NEGOCIADO" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PRECIO UNITARIO NEGOCIADO]"
+                      dataType="cy"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[PRECIO UNITARIO NEGOCIADO]"
+                      name="PRECIO UNITARIO NEGOCIADO" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Cantidad Comprada Real 6 meses]"
+                      dataType="r8"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Cantidad Comprada Real 6 meses]"
+                      name="Cantidad Comprada Real 6 meses" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Beneficio Real  con IMPUESTO (Q)]"
+                      dataType="cy"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[Beneficio Real  con IMPUESTO (Q)]"
+                      name="Beneficio Real  con IMPUESTO (Q)" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[F36]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[F36]"
+                      name="F36" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[F37]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[F37]"
+                      name="F37" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de error de origen de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Lee y carga XLS PlanNegociacion.Paths[Salida de origen de Excel]"
+              endId="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de Excel"
+              startId="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion.Outputs[Salida de origen de Excel]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpia STG PlanNegociacion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{EAA5D528-0DDC-4640-B06B-A53D3A0BB212}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpia STG PlanNegociacion"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="truncate table STG.ComprasPlanNegociacion;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{344F1B8C-0D93-4F97-9F73-EAFCB547E2E3}"
+      DTS:From="Package\Limpia STG PlanNegociacion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Lee y carga XLS PlanNegociacion" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="234,42"
+          Id="Package\Lee y carga XLS PlanNegociacion"
+          TopLeft="94.5,109.5" />
+        <NodeLayout
+          Size="212,42"
+          Id="Package\Limpia STG PlanNegociacion"
+          TopLeft="91.5,24.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="197.5,66.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="14,43"
+              Start="0,0"
+              End="14,35.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.5"
+                    Point2="0,21.5"
+                    Point3="4,21.5" />
+                  <mssgle:LineSegment
+                    End="10,21.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10,21.5"
+                    Point2="14,21.5"
+                    Point3="14,25.5" />
+                  <mssgle:LineSegment
+                    End="14,35.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Lee y carga XLS PlanNegociacion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion"
+          TopLeft="125.5,147.5" />
+        <NodeLayout
+          Size="196,42"
+          Id="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion"
+          TopLeft="120.5,34.5" />
+        <EdgeLayout
+          Id="Package\Lee y carga XLS PlanNegociacion.Paths[Salida de origen de Excel]"
+          TopLeft="218.5,76.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="10.5,71"
+              Start="0,0"
+              End="10.5,63.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.5"
+                    Point2="0,35.5"
+                    Point3="4,35.5" />
+                  <mssgle:LineSegment
+                    End="6.5,35.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.5,35.5"
+                    Point2="10.5,35.5"
+                    Point3="10.5,39.5" />
+                  <mssgle:LineSegment
+                    End="10.5,63.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS PlanNegociacion\Carga XSL PlanNegociacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Lee y carga XLS PlanNegociacion\Lee XLS PlanNegociacion">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

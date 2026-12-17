@@ -1,0 +1,1077 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/28/2020 1:44:18 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{43AB17A2-287A-416E-BCAB-DA6C16C45139}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="DW_BalanceGeneralN"
+  DTS:PackageType="5"
+  DTS:VersionBuild="55"
+  DTS:VersionGUID="{5D000049-9161-4C5F-A93A-58981763859F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4BCBB12D-9981-4F27-AFED-64887B30F49D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaFinal">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B379D903-DE68-4B8D-943E-66C436F8B0C4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FechaInicial">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve">
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C7271793-40D7-43DB-92DE-26D7C1FAD573}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Fecha_Final2">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:11:59 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0076FF31-1381-4BB8-9FF6-76270929E5D9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Fecha_Inicial2">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:12:09 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{423F9788-8D1A-4E08-98E2-CBA94C047B56}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxDate1">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:13:37 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FB63DE2B-2DB8-4F5D-807B-CF1AB4D4A7E2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MinDate1">
+      <DTS:VariableValue
+        DTS:DataType="7">1/12/2022 9:13:26 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DW FactBalanceGeneralN"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{F07F792F-67E9-4BA7-BC76-400CF84E3677}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW FactBalanceGeneralN"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[FactBalanceGeneralN]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Connections[OleDbConnection]"
+                  connectionManagerID="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.DW_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Periodo]"
+                      cachedDataType="wstr"
+                      cachedLength="4000"
+                      cachedName="Periodo"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[periodo]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Periodo]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Datekey]"
+                      cachedDataType="dbDate"
+                      cachedName="Datekey"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Datekey]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[sysCode]"
+                      cachedDataType="wstr"
+                      cachedLength="27"
+                      cachedName="sysCode"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Syscode]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[sysCode]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Cuenta]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Cuenta"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Cuenta]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Nivel_1]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nivel_1"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_1]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_1]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Nivel_2]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nivel_2"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_2]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_2]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Nivel_3]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nivel_3"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_3]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_3]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Nivel_4]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nivel_4"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_4]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_4]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Nivel_5]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nivel_5"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_5]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_5]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Monto]"
+                      cachedDataType="numeric"
+                      cachedName="Monto"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Monto]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[SysMonto]"
+                      cachedDataType="numeric"
+                      cachedName="SysMonto"
+                      cachedPrecision="38"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[SysMonto]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[SysMonto]" />
+                    <inputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedDataType="i4"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[periodo]"
+                      dataType="wstr"
+                      length="4000"
+                      name="periodo" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Syscode]"
+                      dataType="wstr"
+                      length="27"
+                      name="Syscode" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[SysMonto]"
+                      dataType="numeric"
+                      name="SysMonto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[IdEmpresa]"
+                      dataType="i4"
+                      name="IdEmpresa" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB 1"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[BalanceGeneral]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[192.168.26.32.STG_GCA.bi]"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Anio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Anio]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Anio]"
+                      name="Anio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Mes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Mes]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Periodo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Periodo]"
+                      length="4000"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Periodo]"
+                      name="Periodo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Datekey]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Datekey]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Datekey]"
+                      name="Datekey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[sysCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[sysCode]"
+                      length="27"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[sysCode]"
+                      name="sysCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      length="20"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_1]"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_1]"
+                      name="Nivel_1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_2]"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_2]"
+                      name="Nivel_2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_3]"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_3]"
+                      name="Nivel_3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_4]"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_4]"
+                      name="Nivel_4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_5]"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Nivel_5]"
+                      name="Nivel_5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Monto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[Monto]"
+                      name="Monto"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[SysMonto]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[SysMonto]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[SysMonto]"
+                      name="SysMonto"
+                      precision="38"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[CierreAnual]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[CierreAnual]"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].Columns[CierreAnual]"
+                      name="CierreAnual"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      dataType="i4"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Anio]"
+                      dataType="i4"
+                      name="Anio" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Mes]"
+                      dataType="i4"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Periodo]"
+                      dataType="wstr"
+                      length="4000"
+                      name="Periodo" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Datekey]"
+                      dataType="dbDate"
+                      name="Datekey" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[sysCode]"
+                      dataType="wstr"
+                      length="27"
+                      name="sysCode" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      name="Cuenta" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_1]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_1" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_2]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_2" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_3]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_3" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_4]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_4" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Nivel_5]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nivel_5" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Monto]"
+                      dataType="numeric"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[SysMonto]"
+                      dataType="numeric"
+                      name="SysMonto"
+                      precision="38"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB].ExternalColumns[CierreAnual]"
+                      dataType="i4"
+                      name="CierreAnual" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Anio]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Anio]"
+                      name="Anio" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Mes]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Periodo]"
+                      dataType="wstr"
+                      length="4000"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Periodo]"
+                      name="Periodo" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Datekey]"
+                      dataType="dbDate"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Datekey]"
+                      name="Datekey" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[sysCode]"
+                      dataType="wstr"
+                      length="27"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[sysCode]"
+                      name="sysCode" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Cuenta]"
+                      name="Cuenta" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_1]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_1]"
+                      name="Nivel_1" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_2]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_2]"
+                      name="Nivel_2" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_3]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_3]"
+                      name="Nivel_3" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_4]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_4]"
+                      name="Nivel_4" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_5]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Nivel_5]"
+                      name="Nivel_5" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Monto]"
+                      dataType="numeric"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[Monto]"
+                      name="Monto"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[SysMonto]"
+                      dataType="numeric"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[SysMonto]"
+                      name="SysMonto"
+                      precision="38"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[CierreAnual]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[CierreAnual]"
+                      name="CierreAnual" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DW FactBalanceGeneralN.Paths[Salida de origen de OLE DB]"
+              endId="Package\DW FactBalanceGeneralN\Destino de OLE DB 1.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DW FactBalanceGeneralN\Origen de OLE DB 1.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW Limpia FactBalanceGeneralN"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{2E05DB99-F690-41B8-9803-030193EE7160}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW Limpia FactBalanceGeneralN"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{42AA8B9D-7DD2-42A1-B36E-ADAAAE679899}"
+          SQLTask:SqlStatementSource="delete from FactBalanceGeneralN where (&#xA;FORMAT(datekey, 'yyyyMM') &gt;= FORMAT(cast(concat(?,'') as date), 'yyyyMM')&#xA;and&#xA;FORMAT(datekey, 'yyyyMM') &lt;= FORMAT(cast(concat(?,'') as date), 'yyyyMM')&#xA;&#xA;)and IdEmpresa=? ;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::MinDate1"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::MaxDate1"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW selecciona fecha que toca procesar"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{AE898727-99E3-4B80-9031-795E31918CDC}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW selecciona fecha que toca procesar"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="select Fecha_Inicial, Fecha_Inicial Fecha_Inicial2, Fecha_Final, Fecha_Final  Fecha_Final2  from Ctr_ActTablas&#xA; where IdEmpresa = ?  and Nombre='BalanceGeneral';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial"
+            SQLTask:DtsVariableName="User::FechaInicial" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final"
+            SQLTask:DtsVariableName="User::FechaFinal" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Inicial2"
+            SQLTask:DtsVariableName="User::Fecha_Inicial2" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="Fecha_Final2"
+            SQLTask:DtsVariableName="User::Fecha_Final2" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Project::IdEmpresa"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DW selecciona fechas afectadas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{A7E9FF95-3001-426D-8CCF-618871011C3B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DW selecciona fechas afectadas"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}"
+          SQLTask:SqlStatementSource="SELECT MIN(RefDate) MinDate, MAX(RefDate) MaxDate  FROM OJDT WHERE( UpdateDate between ? and ?) OR (CreateDate between ? and ?)"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="MinDate"
+            SQLTask:DtsVariableName="User::MinDate1" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="MaxDate"
+            SQLTask:DtsVariableName="User::MaxDate1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::FechaInicial"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::FechaFinal"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::Fecha_Inicial2"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::Fecha_Final2"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{BC24CA8E-E755-479A-87C2-10E8F4B0E248}"
+      DTS:From="Package\DW Limpia FactBalanceGeneralN"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 1"
+      DTS:To="Package\DW FactBalanceGeneralN" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{E3DCEC46-55CE-44A0-8559-ED963C2BD805}"
+      DTS:From="Package\DW selecciona fecha que toca procesar"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 2"
+      DTS:To="Package\DW selecciona fechas afectadas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{AF45E8ED-D976-4475-9873-9D8CA2337FCC}"
+      DTS:From="Package\DW selecciona fechas afectadas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n 3"
+      DTS:To="Package\DW Limpia FactBalanceGeneralN" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="199,42"
+          Id="Package\DW FactBalanceGeneralN"
+          TopLeft="178.5,317.5" />
+        <NodeLayout
+          Size="233,42"
+          Id="Package\DW Limpia FactBalanceGeneralN"
+          TopLeft="155.5,184.5" />
+        <NodeLayout
+          Size="264,42"
+          Id="Package\DW selecciona fecha que toca procesar"
+          TopLeft="121.5,5.5" />
+        <NodeLayout
+          Size="229,42"
+          Id="Package\DW selecciona fechas afectadas"
+          TopLeft="158.5,91.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 1]"
+          TopLeft="275,226.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,91"
+              Start="0,0"
+              End="0,83.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,83.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 2]"
+          TopLeft="253.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.5,44"
+              Start="0,0"
+              End="19.5,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18"
+                    Point2="0,22"
+                    Point3="4,22" />
+                  <mssgle:LineSegment
+                    End="15.5,22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.5,22"
+                    Point2="19.5,22"
+                    Point3="19.5,26" />
+                  <mssgle:LineSegment
+                    End="19.5,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n 3]"
+          TopLeft="272.5,133.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51"
+              Start="0,0"
+              End="0,43.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DW FactBalanceGeneralN">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DW FactBalanceGeneralN\Destino de OLE DB 1"
+          TopLeft="573.5,243.5" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\DW FactBalanceGeneralN\Origen de OLE DB 1"
+          TopLeft="408.5,65.5" />
+        <EdgeLayout
+          Id="Package\DW FactBalanceGeneralN.Paths[Salida de origen de OLE DB]"
+          TopLeft="495,107.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="167,136"
+              Start="0,0"
+              End="167,128.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,64" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,64"
+                    Point2="0,68"
+                    Point3="4,68" />
+                  <mssgle:LineSegment
+                    End="163,68" />
+                  <mssgle:CubicBezierSegment
+                    Point1="163,68"
+                    Point2="167,68"
+                    Point3="167,72" />
+                  <mssgle:LineSegment
+                    End="167,128.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW FactBalanceGeneralN\Destino de OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DW FactBalanceGeneralN\Origen de OLE DB 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

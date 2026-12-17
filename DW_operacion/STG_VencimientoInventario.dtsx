@@ -1,0 +1,2314 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/30/2020 12:30:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MGABRIELL-LAP"
+  DTS:CreatorName="GCA\manuel.gabriel"
+  DTS:DTSID="{6F8EE8AC-30B3-4435-A4CB-B8433CCA0E2F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="4106"
+  DTS:ObjectName="STG_VencimientoInventario"
+  DTS:PackageType="5"
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{75045C46-A64D-492A-ABD4-515A352D5264}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga Vencimiento Inventario Rango 1"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{27BB5CA7-0C5B-4915-9220-87E399F62511}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga Vencimiento Inventario Rango 1"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (Vencimiento inventario) Rango 1"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+concat(?,'') Empresa,
+1 Rango,
+T0.[ItemCode] AS [ItemCode], 
+T0.ItemName,
+T0.[BatchNum] AS [Lote], 
+T2.[WhsName] AS Almacen, 
+REPLACE(CONVERT(VARCHAR, T0.[InDate], 111), '/', '-') AS [FechaIngreso], 
+REPLACE(CONVERT(VARCHAR, T0.[ExpDate], 111), '/', '-') AS [FechaExpira], 
+--DATEDIFF(DD, T0.[ExpDate], getdate()) AS DiasExpira,
+DATEDIFF(DD, getdate(),T0.[ExpDate]) AS DiasExpira,
+T0.[Quantity] AS [Cantidad], T1.[InvntryUom],
+T1.[AvgPrice] * T0.[Quantity] AS [Valor] 
+--into STG_GCA.stg.VencimientoInventario
+FROM OIBT T0, 
+OITM T1, 
+OWHS T2 
+WHERE 
+--DATEDIFF(d,GETDATE(),ExpDate) &lt; 0 AND
+DATEDIFF(d,GETDATE(),ExpDate) &lt;= 180 AND DATEDIFF(d,GETDATE(),ExpDate) &gt; 0 AND
+T0.[Quantity] &gt; 0 AND T1.ItemCode = T0.ItemCode AND T2.WhsCode = T0.WhsCode 
+--and T0.WhsCode in (select id_almacen from sysca..PDV_almacenes_sucursales where id_sucursal=".$datatmp["id_sucursal"].")
+and ExpDate is not null
+ORDER BY [ExpDate] asc, T1.[AvgPrice] * T0.[Quantity] DESC, T0.[ItemCode] 
+--ORDER BY T1.QryGroup5 DESC, T0.[ExpDate]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Rango]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Rango]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Rango]"
+                      name="Rango"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      length="36"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      name="Lote"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[InvntryUom]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]"
+                      name="InvntryUom"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Valor]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Valor]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Valor]"
+                      name="Valor"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Rango]"
+                      dataType="i4"
+                      name="Rango" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      name="InvntryUom" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Valor]"
+                      dataType="numeric"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Rango]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Rango]"
+                      name="Rango" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      name="Lote" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[InvntryUom]"
+                      name="InvntryUom" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Valor]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[Valor]"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="STG carga vencimiento inventario Rango 1"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[VencimientoInventario]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[Rango]"
+                      cachedDataType="i4"
+                      cachedName="Rango"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rango]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Rango]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[Lote]"
+                      cachedDataType="wstr"
+                      cachedLength="36"
+                      cachedName="Lote"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Lote]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[Almacen]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Almacen"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Almacen]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[FechaIngreso]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaIngreso"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[FechaExpira]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaExpira"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[DiasExpira]"
+                      cachedDataType="i4"
+                      cachedName="DiasExpira"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[InvntryUom]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="InvntryUom"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[InvntryUom]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[Valor]"
+                      cachedDataType="numeric"
+                      cachedName="Valor"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[Valor]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].Columns[ItemName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ItemName"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB].Columns[ItemName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="i4"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rango]"
+                      dataType="i4"
+                      name="Rango" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      name="InvntryUom" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor]"
+                      dataType="numeric"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga Vencimiento Inventario Rango 1.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga Vencimiento Inventario Rango 2"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{9ba46300-a45e-4d52-a282-6d3ab76ae252}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga Vencimiento Inventario Rango 2"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (Vencimiento inventario) Rango 2"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+concat(?,'')Empresa,
+2 Rango,
+T0.[ItemCode] AS [ItemCode], 
+T0.ItemName,
+T0.[BatchNum] AS [Lote], 
+T2.[WhsName] AS Almacen, 
+REPLACE(CONVERT(VARCHAR, T0.[InDate], 111), '/', '-') AS [FechaIngreso], 
+REPLACE(CONVERT(VARCHAR, T0.[ExpDate], 111), '/', '-') AS [FechaExpira], 
+DATEDIFF(DD, T0.[ExpDate], getdate()) AS DiasExpira,
+--DATEDIFF(DD, getdate(),T0.[ExpDate]) AS DiasExpira,
+T0.[Quantity] AS [Cantidad], T1.[InvntryUom],
+T1.[AvgPrice] * T0.[Quantity] AS [Valor] 
+--into STG_GCA.stg.VencimientoInventario
+FROM OIBT T0, 
+OITM T1, 
+OWHS T2 
+WHERE 
+DATEDIFF(d,ExpDate,GETDATE()) &gt; 0 AND DATEDIFF(d,ExpDate,GETDATE()) &lt;= 30 AND
+--DATEDIFF(d,GETDATE(),ExpDate) &lt; 30 AND DATEDIFF(d,GETDATE(),ExpDate) &gt; 0 AND
+T0.[Quantity] &gt; 0 AND T1.ItemCode = T0.ItemCode AND T2.WhsCode = T0.WhsCode 
+--and T0.WhsCode in (select id_almacen from sysca..PDV_almacenes_sucursales where id_sucursal=".$datatmp["id_sucursal"].")
+and ExpDate is not null
+ORDER BY [ExpDate] asc, T1.[AvgPrice] * T0.[Quantity] DESC, T0.[ItemCode] 
+--ORDER BY T1.QryGroup5 DESC, T0.[ExpDate]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Rango]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Rango]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Rango]"
+                      name="Rango"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      length="36"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      name="Lote"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[InvntryUom]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]"
+                      name="InvntryUom"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Valor]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Valor]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Valor]"
+                      name="Valor"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Rango]"
+                      dataType="i4"
+                      name="Rango" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      name="InvntryUom" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Valor]"
+                      dataType="numeric"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Rango]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Rango]"
+                      name="Rango" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      name="Lote" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[InvntryUom]"
+                      name="InvntryUom" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Valor]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[Valor]"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="STG carga vencimiento inventario Rango 2"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[VencimientoInventario]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[Rango]"
+                      cachedDataType="i4"
+                      cachedName="Rango"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rango]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Rango]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[Lote]"
+                      cachedDataType="wstr"
+                      cachedLength="36"
+                      cachedName="Lote"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Lote]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[Almacen]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Almacen"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Almacen]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[FechaIngreso]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaIngreso"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[FechaExpira]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaExpira"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[DiasExpira]"
+                      cachedDataType="i4"
+                      cachedName="DiasExpira"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[InvntryUom]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="InvntryUom"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[InvntryUom]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[Valor]"
+                      cachedDataType="numeric"
+                      cachedName="Valor"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[Valor]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].Columns[ItemName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ItemName"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB].Columns[ItemName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="i4"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rango]"
+                      dataType="i4"
+                      name="Rango" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      name="InvntryUom" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor]"
+                      dataType="numeric"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga Vencimiento Inventario Rango 2.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG Carga Vencimiento Inventario Rango 3"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{70182f0d-03d0-44a8-af5b-4b3c94da7ac5}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG Carga Vencimiento Inventario Rango 3"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB (Vencimiento inventario) Rango 3"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[OSLP]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT 
+concat(?,'')Empresa,
+3 Rango,
+T0.[ItemCode] AS [ItemCode], 
+T0.ItemName,
+T0.[BatchNum] AS [Lote], 
+T2.[WhsName] AS Almacen, 
+REPLACE(CONVERT(VARCHAR, T0.[InDate], 111), '/', '-') AS [FechaIngreso], 
+REPLACE(CONVERT(VARCHAR, T0.[ExpDate], 111), '/', '-') AS [FechaExpira], 
+DATEDIFF(DD, T0.[ExpDate], getdate()) AS DiasExpira,
+--DATEDIFF(DD, getdate(),T0.[ExpDate]) AS DiasExpira,
+T0.[Quantity] AS [Cantidad], T1.[InvntryUom],
+T1.[AvgPrice] * T0.[Quantity] AS [Valor] 
+--into STG_GCA.stg.VencimientoInventario
+FROM OIBT T0, 
+OITM T1, 
+OWHS T2 
+WHERE 
+DATEDIFF(d,ExpDate,GETDATE()) &gt; 30 AND
+--DATEDIFF(d,GETDATE(),ExpDate) &lt; 30 AND DATEDIFF(d,GETDATE(),ExpDate) &gt; 0 AND
+T0.[Quantity] &gt; 0 AND T1.ItemCode = T0.ItemCode AND T2.WhsCode = T0.WhsCode 
+--and T0.WhsCode in (select id_almacen from sysca..PDV_almacenes_sucursales where id_sucursal=".$datatmp["id_sucursal"].")
+and ExpDate is not null
+ORDER BY [ExpDate] asc, T1.[AvgPrice] * T0.[Quantity] DESC, T0.[ItemCode] 
+--ORDER BY T1.QryGroup5 DESC, T0.[ExpDate]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parÃƒÂ¡metros del comando SQL y las variables."
+                  name="ParameterMapping">"Parameter0:Input",{47B38661-02F0-4EF5-BA06-CB45AAFEAE8A};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Connections[OleDbConnection]"
+                  connectionManagerID="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  connectionManagerRefId="{7A8C55D3-DFBF-4C01-8AD1-0D46901D2FA5}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      length="50"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Rango]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Rango]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Rango]"
+                      name="Rango"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      length="36"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Lote]"
+                      name="Lote"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[InvntryUom]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]"
+                      name="InvntryUom"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Valor]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Valor]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Valor]"
+                      name="Valor"
+                      precision="38"
+                      scale="11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="ConversiÃƒÂ³n"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Rango]"
+                      dataType="i4"
+                      name="Rango" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      name="InvntryUom" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Valor]"
+                      dataType="numeric"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Empresa]"
+                      name="Empresa" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Rango]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Rango]"
+                      name="Rango" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ItemCode]"
+                      name="ItemCode" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ItemName]"
+                      name="ItemName" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Lote]"
+                      name="Lote" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Almacen]"
+                      name="Almacen" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[FechaIngreso]"
+                      name="FechaIngreso" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[FechaExpira]"
+                      name="FechaExpira" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[DiasExpira]"
+                      name="DiasExpira" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Cantidad]"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[InvntryUom]"
+                      name="InvntryUom" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Valor]"
+                      dataType="numeric"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[Valor]"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="STG carga vencimiento inventario Rango 3"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="NÃƒÂºmero de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[stg].[VencimientoInventario]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la pÃƒÂ¡gina de cÃƒÂ³digos de columna para utilizar cuando la informaciÃƒÂ³n de pÃƒÂ¡gina de cÃƒÂ³digos no estÃƒÂ¡ disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automÃƒÂ¡ticamente en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrÃƒÂ¡n NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrÃƒÂ¡n sus valores predeterminados insertados en el destino. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rÃƒÂ¡pida. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuÃƒÂ¡ndo se emiten confirmaciones durante la inserciÃƒÂ³n de datos. El valor 0 especifica que se emitirÃƒÂ¡ una confirmaciÃƒÂ³n al final de la inserciÃƒÂ³n de datos. Solo se aplica si estÃƒÂ¡ activada la carga rÃƒÂ¡pida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Connections[OleDbConnection]"
+                  connectionManagerID="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  connectionManagerRefId="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}:invalid"
+                  description="La conexiÃƒÂ³n de tiempo de ejecuciÃƒÂ³n OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[ItemCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ItemCode"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[ItemCode]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[Empresa]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="Empresa"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Empresa]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[Rango]"
+                      cachedDataType="i4"
+                      cachedName="Rango"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rango]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Rango]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[Lote]"
+                      cachedDataType="wstr"
+                      cachedLength="36"
+                      cachedName="Lote"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Lote]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[Almacen]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Almacen"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Almacen]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[FechaIngreso]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaIngreso"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[FechaIngreso]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[FechaExpira]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="8000"
+                      cachedName="FechaExpira"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[FechaExpira]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[DiasExpira]"
+                      cachedDataType="i4"
+                      cachedName="DiasExpira"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[DiasExpira]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[Cantidad]"
+                      cachedDataType="numeric"
+                      cachedName="Cantidad"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Cantidad]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[InvntryUom]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="InvntryUom"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[InvntryUom]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[InvntryUom]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[Valor]"
+                      cachedDataType="numeric"
+                      cachedName="Valor"
+                      cachedPrecision="38"
+                      cachedScale="11"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[Valor]" />
+                    <inputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].Columns[ItemName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ItemName"
+                      externalMetadataColumnId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB].Columns[ItemName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="ItemCode" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Empresa]"
+                      dataType="i4"
+                      name="Empresa" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Rango]"
+                      dataType="i4"
+                      name="Rango" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Lote]"
+                      dataType="wstr"
+                      length="36"
+                      name="Lote" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Almacen]"
+                      dataType="wstr"
+                      length="100"
+                      name="Almacen" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaIngreso]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaIngreso" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[FechaExpira]"
+                      codePage="1252"
+                      dataType="str"
+                      length="8000"
+                      name="FechaExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[DiasExpira]"
+                      dataType="i4"
+                      name="DiasExpira" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Cantidad]"
+                      dataType="numeric"
+                      name="Cantidad"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[InvntryUom]"
+                      dataType="wstr"
+                      length="100"
+                      name="InvntryUom" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[Valor]"
+                      dataType="numeric"
+                      name="Valor"
+                      precision="38"
+                      scale="11" />
+                    <externalMetadataColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB].ExternalColumns[ItemName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ItemName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\STG Carga Vencimiento Inventario Rango 3.Paths[Salida de origen de OLE DB]"
+              endId="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\STG limpia Vencimiento Inventarios"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{ED1056E8-B536-4482-ACD8-BD04A345D056}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="STG limpia Vencimiento Inventarios"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FB3720E4-4288-4AF8-BFB1-2CBE63E81E6A}"
+          SQLTask:SqlStatementSource="Truncate table stg.VencimientoInventario;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{FDFB7729-B193-46B1-8309-CF6587DC42DF}"
+      DTS:From="Package\STG Carga Vencimiento Inventario Rango 1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\STG Carga Vencimiento Inventario Rango 2" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{6D590442-BBDD-4E55-9C18-970939728F6B}"
+      DTS:From="Package\STG Carga Vencimiento Inventario Rango 2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\STG Carga Vencimiento Inventario Rango 3" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+      DTS:CreationName=""
+      DTS:DTSID="{C5AAB7EE-2364-45DE-AC1B-909CC957EA6C}"
+      DTS:From="Package\STG limpia Vencimiento Inventarios"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="RestricciÃƒÂ³n"
+      DTS:To="Package\STG Carga Vencimiento Inventario Rango 1" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="284,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 1"
+          TopLeft="151.5,162.5" />
+        <NodeLayout
+          Size="284,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 2"
+          TopLeft="145.5,264.5" />
+        <NodeLayout
+          Size="284,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 3"
+          TopLeft="143.5,366.5" />
+        <NodeLayout
+          Size="246,42"
+          Id="Package\STG limpia Vencimiento Inventarios"
+          TopLeft="176.5,46.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="290.5,204.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="286.5,306.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[RestricciÃƒÂ³n]"
+          TopLeft="296.5,88.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74"
+              Start="0,0"
+              End="0,66.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,66.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 1">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="280,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1"
+          TopLeft="71.5,160.5" />
+        <NodeLayout
+          Size="325,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1"
+          TopLeft="119.5,45.5" />
+        <EdgeLayout
+          Id="Package\STG Carga Vencimiento Inventario Rango 1.Paths[Salida de origen de OLE DB]"
+          TopLeft="282,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-70.5,73"
+              Start="0,0"
+              End="-70.5,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-66.5,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-66.5,36.5"
+                    Point2="-70.5,36.5"
+                    Point3="-70.5,40.5" />
+                  <mssgle:LineSegment
+                    End="-70.5,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 1\Origen de OLE DB (Vencimiento inventario) Rango 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 1\STG carga vencimiento inventario Rango 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 2">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="325,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2"
+          TopLeft="119.5,45.5" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2"
+          TopLeft="71.5,160.5" />
+        <EdgeLayout
+          Id="Package\STG Carga Vencimiento Inventario Rango 2.Paths[Salida de origen de OLE DB]"
+          TopLeft="282,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-70.5,73"
+              Start="0,0"
+              End="-70.5,65.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5"
+                    Point2="0,36.5"
+                    Point3="-4,36.5" />
+                  <mssgle:LineSegment
+                    End="-66.5,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-66.5,36.5"
+                    Point2="-70.5,36.5"
+                    Point3="-70.5,40.5" />
+                  <mssgle:LineSegment
+                    End="-70.5,65.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 2\Origen de OLE DB (Vencimiento inventario) Rango 2">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 2\STG carga vencimiento inventario Rango 2">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 3">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="325,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3"
+          TopLeft="119.5,45.5" />
+        <NodeLayout
+          Size="280,42"
+          Id="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3"
+          TopLeft="147.5,149.5" />
+        <EdgeLayout
+          Id="Package\STG Carga Vencimiento Inventario Rango 3.Paths[Salida de origen de OLE DB]"
+          TopLeft="284.75,87.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,62"
+              Start="0,0"
+              End="0,54.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 3\Origen de OLE DB (Vencimiento inventario) Rango 3">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\STG Carga Vencimiento Inventario Rango 3\STG carga vencimiento inventario Rango 3">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
