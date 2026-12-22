@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">mgabriell-lap</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAokFRXZaJe0m4JeEY29XqtgAAAAACAAAAAAAQZgAAAAEAACAAAAAborP/vr/ui/OY7AQK/Lm26r4uk0c6RSH3yVjT0wbtyQAAAAAOgAAAAAIAACAAAABxiv6ROoLfPbm1+BlNjY/Wg5RrSU8CyLDcA8I61VhxFpAAAABKSS+a61R4t9kmDff1eveivXgm15Vc3SSBwgOBhdidSkctR6NPSBXlktYfz7wcA1HcXjyKdE5fvXTjGKvRCHAMRosb06JdT5zGF4lCER0vPLc4jN8mnzLHg5BTMtjIkk/eQimtOxwHhwiZ5Q7SmC6mbXRoBemOU8sA9IQoIFT2LDaya5zyP2rX/4l9uKOfchRAAAAAh/yQS/zKz4DSrH3hI4COVXqtMSbPuM00RBckBvHg0Wca7uEYC3geyQb1T63BcravTvPq9wjr+zX9DOjWNTXfKg==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAokFRXZaJe0m4JeEY29XqtgAAAAACAAAAAAAQZgAAAAEAACAAAADmAtG+GURcUCCleoIyhdjGwCuS66sHj2BmVx5g5cD2ZAAAAAAOgAAAAAIAACAAAADs6hu1Qc9uGf8nwioYLllSVl4Sxku8y1X72bdfIlWX4JAAAADnyJbplbethJRm/6b5q3lqVLmAZm81XIjJCmQOaLVtE4HNziMkSKSCX35hlE/XQDuORouw/WaXSAN/afKLv1NrAP2vSrgq4hk/WsRHxTf+mwFBPX+98a/JUIYpamaQBNWul9oNXSwSFQinEwqpaCs7ZlutU+Tt4+DsxMMHL+A94Bndox+f7cbWuRaY5Gl0YYBAAAAApiyCxsbj+zQiCI1ZV+Ssy0FMdjT/F6zJrdrqAcwpt/fHchsBCdeW0HQsb1e7ajgVJEw8ir7yHgOZJgmB+Xuzzg==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -100,13 +100,6 @@
           <SSIS:Package SSIS:Name="DW_TipoCambioEmpresa.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_TipoCambioEmpresa.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_ArticulosEquivalentes.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="STG_CA_NC_UB_DNA_AGRO.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="STG_CA_FAC_UB_DNA_AGRO.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="STG_CA_Clientes.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="DW_CA_clientes.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="STG_CA_Articulos.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="CA_procesos.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="DW_CA_Vendedores.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_OC_AnalisisTiempos.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="DW_OC_AnalisisTiempos.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="STG_KPIComprasDUCAS.dtsx" SSIS:EntryPoint="1" />
@@ -171,7 +164,6 @@
           <SSIS:Package SSIS:Name="DW_EstadoResultadosRealGASTOSDetalle.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="ProcesoComparativoResultadosPronostico.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="ProcesoComparativoResultadosPresupuesto.dtsx" SSIS:EntryPoint="1" />
-          <SSIS:Package SSIS:Name="DW_CA_articulos.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="DW_GCA.conmgr" />
@@ -2245,125 +2237,6 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{B56F71FD-7F26-4058-B5F7-A44BFB84131B}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="STG_CA_NC_UB_DNA_AGRO.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{5C4328C0-516C-4E0D-AE55-186722313CC1}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{7F5C4B1B-DEAD-4384-A559-50FAFF7EE77C}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="STG_CA_FAC_UB_DNA_AGRO.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{78222002-9F58-4C7F-93AA-7EBCA0D5DDD3}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">STG_FAC_UB_DNA_AGRO</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">28</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{393284FB-BEFA-4008-A3CD-4D8B2C5C5ECA}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="STG_CA_Clientes.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{B710D3A6-E0F1-400F-9CA2-E65903B558BC}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{7CE45A1B-B673-48A6-A539-A4AC06FED7A6}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="DW_CA_clientes.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{DFCA524B-F539-40F0-AE4D-3305DDB845F2}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{222262F0-0135-45FD-9B59-AE7FFE925F62}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="STG_CA_Articulos.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{C03B9A96-D3E1-46D9-BCB5-822BE4174C5A}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">21</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{3B8E1E27-43CE-4BE5-BD47-2DAF33B44355}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="CA_procesos.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{222E07AE-79C9-4C4B-BD42-090415E12914}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">12</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{EE110229-B8B2-4DE2-9A3D-EED2B2C05054}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="DW_CA_Vendedores.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{33F62FBC-7398-4CED-B9C9-6CA8D40C6AEF}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{1E77C782-00A1-4EA2-98B5-6EFD2F67A17C}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -5441,23 +5314,6 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{4622D1CA-2085-4C75-AA12-9C2631D697EA}</SSIS:Property>
-                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-                <SSIS:Property SSIS:Name="Description">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
-              </SSIS:Properties>
-              <SSIS:Parameters />
-            </SSIS:PackageMetaData>
-            <SSIS:PackageMetaData SSIS:Name="DW_CA_articulos.dtsx">
-              <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{D759B8FF-5EC7-47A9-BAA3-392A3374163D}</SSIS:Property>
-                <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">7</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionComments">
-                </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{9FB01B07-9D0E-44D6-8AF8-8F53F7839B35}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
